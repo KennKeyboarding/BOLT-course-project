@@ -1,0 +1,390 @@
+{
+  "probe": {
+    "symbol": "probe_dispatch",
+    "input_elf_sha256": "4676bde1a1abc6601b7e1bfab2030f6cf64f5d1511c0ff01526bd8c0b0df1649",
+    "datasets": {
+      "train-a": {
+        "records": 20000,
+        "zeros": 10200,
+        "ones": 9800,
+        "seed": 2026111900,
+        "sum_once": 141600,
+        "sha256": "ae2a36a89c64c8716f25179fe7074ee897cb9e68ec30d795fc4118c727a52cdf"
+      },
+      "train-b": {
+        "records": 20000,
+        "zeros": 9800,
+        "ones": 10200,
+        "seed": 2026111901,
+        "sum_once": 138400,
+        "sha256": "d707cdd750afa61cde289c6f05fdf0cdc87936118ca9eba1a5c3863095132dec"
+      },
+      "check": {
+        "records": 80000,
+        "zeros": 40000,
+        "ones": 40000,
+        "seed": 2026111910,
+        "sum_once": 560000,
+        "sha256": "bc0aa5d63404ff6c6059f38864d2194ec87cc1352a2fd62c729bf87164413ecc"
+      }
+    },
+    "branch_profiles": {
+      "train-a": {
+        "to_zero": 10200,
+        "to_one": 9800,
+        "sha256": "05eb74c9f8df036502b4bb81309516e68444db66586db94255163c205688aa6e"
+      },
+      "train-b": {
+        "to_zero": 9800,
+        "to_one": 10200,
+        "sha256": "ede2b7675dd1013716fe0ab883e15d5c7ad15d11f185b06918382d3d0bb8563b"
+      }
+    },
+    "layouts": {
+      "a-upstream": {
+        "fallthrough": "zero",
+        "binary_sha256": "154f3109a1cbe112f21b53b8b85e244250f26df1fc81298a1aa617d5e7bd0b71",
+        "agreement": null
+      },
+      "a-off": {
+        "fallthrough": "zero",
+        "binary_sha256": "6f26744cf9312a23bf6c93091f8992b504ed213560b1209ed2dc6b0e883711af",
+        "agreement": null
+      },
+      "a-on": {
+        "fallthrough": "one",
+        "binary_sha256": "cec1be4b9aa04e52234f836ae136544a4d171850135cdddd6eb756988e3ce1c0",
+        "agreement": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=1, preserved-missing-counts=0, skipped-no-swap=0",
+        "text_matches_off": false
+      },
+      "b-upstream": {
+        "fallthrough": "one",
+        "binary_sha256": "2dc459cd18ee56a6dd0b3c2d80f1d661c4508096873c0cbf6a870c2c683e3830",
+        "agreement": null
+      },
+      "b-off": {
+        "fallthrough": "one",
+        "binary_sha256": "2b71755e8fb269011e1bf463aa486497e634ee1625e2466cca342e9a54b62a72",
+        "agreement": null
+      },
+      "b-on": {
+        "fallthrough": "one",
+        "binary_sha256": "faf89a991582cf7b5addea0989d5feb3388e91202d86a91a3fb22627a93ac1e3",
+        "agreement": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=0, preserved-missing-counts=0, skipped-no-swap=1",
+        "text_matches_off": true
+      }
+    }
+  },
+  "disagreement": {
+    "symbol": "record_mix",
+    "input_elf_sha256": "aea33bca9a840151e82b7d9b3f18c5b3408da88d5587db70d313eaaf99541aa2",
+    "datasets": {
+      "train-a": {
+        "records": 20000,
+        "zeros": 10400,
+        "ones": 9600,
+        "seed": 2026112000,
+        "sum_once": 43055575039976,
+        "sha256": "7576bb3884fc749e66cf1eff74a6d2505aafa2b73e28579ece7b238f524dc75d"
+      },
+      "train-b": {
+        "records": 20000,
+        "zeros": 9800,
+        "ones": 10200,
+        "seed": 2026112001,
+        "sum_once": 43031696965235,
+        "sha256": "747e9a93781368afcf7c16b781489a211c379f9d838c2bc516e61191e7e52017"
+      },
+      "zero-heavy": {
+        "records": 80000,
+        "zeros": 42400,
+        "ones": 37600,
+        "seed": 2026112010,
+        "sum_once": 171871536446397,
+        "sha256": "4a3ec5c555471989b4ecc830add2191df3281cbd3bf83f4437ec6fa00acd4056"
+      },
+      "one-heavy": {
+        "records": 80000,
+        "zeros": 37600,
+        "ones": 42400,
+        "seed": 2026112011,
+        "sum_once": 171066282148392,
+        "sha256": "ef2d838d83c662e137da3d5b6839b137efbf379d55071868e24044f3b2eb5409"
+      }
+    },
+    "branch_profiles": {
+      "train-a": {
+        "to_zero": 10400,
+        "to_one": 9600,
+        "sha256": "8ddd0ae7c5c039930bb4e8ca8ccb7b50776e2882bfbd71a8a9c5168ca2671c41"
+      },
+      "train-b": {
+        "to_zero": 9800,
+        "to_one": 10200,
+        "sha256": "c47ba71307ef9fc1b123a6b7798a2d0a84603d7d31be10cbb129c9b7f9a947f1"
+      }
+    },
+    "layouts": {
+      "a-upstream": {
+        "fallthrough": "zero",
+        "binary_sha256": "520889a7bae87882e3d7083b58a98f4f9961ea6f1b6acd704eda6e114da20b2f",
+        "agreement": null
+      },
+      "a-off": {
+        "fallthrough": "zero",
+        "binary_sha256": "6e634e2df72a2dca2a65b14da76573840efdf119a58a63d18b1a4c688f3dfaf3",
+        "agreement": null
+      },
+      "a-on": {
+        "fallthrough": "one",
+        "binary_sha256": "2e43bae442d7ccd364bb51438c1884645f13b017ddf2c201d15eea9272e3a2ea",
+        "agreement": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=1, preserved-missing-counts=0, skipped-no-swap=0",
+        "text_matches_off": false
+      },
+      "b-upstream": {
+        "fallthrough": "one",
+        "binary_sha256": "8a34bf8870bae2f360cdc68dd7167b478fc8d8f5200d96fa3c3fc12c5d946ffa",
+        "agreement": null
+      },
+      "b-off": {
+        "fallthrough": "one",
+        "binary_sha256": "72b848f1c7096f7bbd80c2743a0697252b2adb66b35fd3f07b467fbf2cf551fa",
+        "agreement": null
+      },
+      "b-on": {
+        "fallthrough": "one",
+        "binary_sha256": "82022f39e5f528c21bd001e5a854ded8be010b0ed0d4e23fbd3ffb0295998371",
+        "agreement": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=0, preserved-missing-counts=0, skipped-no-swap=1",
+        "text_matches_off": true
+      }
+    }
+  },
+  "agreement": {
+    "symbol": "record_mix",
+    "input_elf_sha256": "aea33bca9a840151e82b7d9b3f18c5b3408da88d5587db70d313eaaf99541aa2",
+    "datasets": {
+      "train-a": {
+        "records": 20000,
+        "zeros": 19000,
+        "ones": 1000,
+        "seed": 2026112100,
+        "sum_once": 43015172509476,
+        "sha256": "a608d4e748c35275dddc2e6c3d34cd088de5f96ccf22480a18fbf56675fbcecf"
+      },
+      "train-b": {
+        "records": 20000,
+        "zeros": 18000,
+        "ones": 2000,
+        "seed": 2026112101,
+        "sum_once": 43000925509800,
+        "sha256": "90a659da90c275f7c2c8ef54785fbe338fb12ee71ef96bb074e29c7388f44a69"
+      },
+      "zero-heavy": {
+        "records": 80000,
+        "zeros": 74400,
+        "ones": 5600,
+        "seed": 2026112110,
+        "sum_once": 171987136891872,
+        "sha256": "a3168b05803bb2f9f49f81c54adb6638481ea8f52a1bdc45e9d2920f6e8307b3"
+      }
+    },
+    "branch_profiles": {
+      "train-a": {
+        "to_zero": 19000,
+        "to_one": 1000,
+        "sha256": "addbf70c53470efda9ee4c00e414b27252308657f5e4ea76c93efc72494bced0"
+      },
+      "train-b": {
+        "to_zero": 18000,
+        "to_one": 2000,
+        "sha256": "7ea4726e23bc3784890f054f65e73262717d78f7908de6c47d5336ba3270550c"
+      }
+    },
+    "layouts": {
+      "a-upstream": {
+        "fallthrough": "zero",
+        "binary_sha256": "159b539d2d626dc32bb9bb1dfc26ec7c90b7316edea11682127808ca17e4588c",
+        "agreement": null
+      },
+      "a-off": {
+        "fallthrough": "zero",
+        "binary_sha256": "f3d815097bbe345d5cc0e747581dd20932c799610b7a12694a27006cbe2b1e05",
+        "agreement": null
+      },
+      "a-on": {
+        "fallthrough": "zero",
+        "binary_sha256": "83e9f61e58fa524107ecfb3ee0d277e591627727b7947005367c28165f932dbe",
+        "agreement": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=1, preserved-disagreement=0, preserved-missing-counts=0, skipped-no-swap=0",
+        "text_matches_off": true
+      },
+      "b-upstream": {
+        "fallthrough": "zero",
+        "binary_sha256": "993de3dcb87ba8aca5af2c99514123332771986439c8759871723c18e93ac167",
+        "agreement": null
+      },
+      "b-off": {
+        "fallthrough": "zero",
+        "binary_sha256": "b76d178b709a11ff94cda4030391c8dd20c8c7d83bb33013fdd0d0c578aca1e9",
+        "agreement": null
+      },
+      "b-on": {
+        "fallthrough": "zero",
+        "binary_sha256": "c3777b32a33e106ea4ec6daecc899dbc29783f278a035b971c946d62f326ec9b",
+        "agreement": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=1, preserved-disagreement=0, preserved-missing-counts=0, skipped-no-swap=0",
+        "text_matches_off": true
+      }
+    }
+  },
+  "tie": {
+    "symbol": "record_mix",
+    "input_elf_sha256": "aea33bca9a840151e82b7d9b3f18c5b3408da88d5587db70d313eaaf99541aa2",
+    "datasets": {
+      "train-a": {
+        "records": 20000,
+        "zeros": 10400,
+        "ones": 9600,
+        "seed": 2026112200,
+        "sum_once": 43229788241048,
+        "sha256": "8cb1e0ca2bf435648d5267a4c6b055ecdfdfff27e55e50d7f21680f2741aec51"
+      },
+      "train-b": {
+        "records": 20000,
+        "zeros": 10000,
+        "ones": 10000,
+        "seed": 2026112201,
+        "sum_once": 42937350200662,
+        "sha256": "644bf2feddf9fcc7ef7218f7f34e2a01d9b1bebd0348cca3029103890374a6f9"
+      },
+      "one-heavy": {
+        "records": 80000,
+        "zeros": 38400,
+        "ones": 41600,
+        "seed": 2026112210,
+        "sum_once": 171383609595988,
+        "sha256": "eae1c51aeba62e441398aa0260060a27763886cebc63d7fa1f068fe939954454"
+      }
+    },
+    "branch_profiles": {
+      "train-a": {
+        "to_zero": 10400,
+        "to_one": 9600,
+        "sha256": "8ddd0ae7c5c039930bb4e8ca8ccb7b50776e2882bfbd71a8a9c5168ca2671c41"
+      },
+      "train-b": {
+        "to_zero": 10000,
+        "to_one": 10000,
+        "sha256": "b39ec6bc513680a851a0be5102ba2088d988c97659a037a1175caac3fcc70fca"
+      }
+    },
+    "layouts": {
+      "a-upstream": {
+        "fallthrough": "zero",
+        "binary_sha256": "6d4ecd58fbe0e0e2bfb0b43c1ef9fa7fdbb2692089559b74bc18978750cdb8d4",
+        "agreement": null
+      },
+      "a-off": {
+        "fallthrough": "zero",
+        "binary_sha256": "3751374f38f6e2bd1e034809176031f1579d0b47acca4de515cd4767250dd8a6",
+        "agreement": null
+      },
+      "a-on": {
+        "fallthrough": "one",
+        "binary_sha256": "9ff08e064c758c836b278fb4da706e53d9addd8dbeba13acff7b27ef0f46c688",
+        "agreement": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=1, preserved-missing-counts=0, skipped-no-swap=0",
+        "text_matches_off": false
+      },
+      "b-upstream": {
+        "fallthrough": "one",
+        "binary_sha256": "141febdf0a71a5c74a366c9ebc597432d46cbf3eecee09437ee5a7c8870c4614",
+        "agreement": null
+      },
+      "b-off": {
+        "fallthrough": "one",
+        "binary_sha256": "bc8c2e3366a4f605be0c4a4e030b5ae94254c1c30135374da5f44c4909bcc8cf",
+        "agreement": null
+      },
+      "b-on": {
+        "fallthrough": "one",
+        "binary_sha256": "c6139350075a657db70c91d1fccd94b54ebebd75952ffe89deed0ffd41c13481",
+        "agreement": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=0, preserved-missing-counts=0, skipped-no-swap=1",
+        "text_matches_off": true
+      }
+    }
+  },
+  "no-swap": {
+    "symbol": "record_mix",
+    "input_elf_sha256": "aea33bca9a840151e82b7d9b3f18c5b3408da88d5587db70d313eaaf99541aa2",
+    "datasets": {
+      "train-a": {
+        "records": 20000,
+        "zeros": 1000,
+        "ones": 19000,
+        "seed": 2026112300,
+        "sum_once": 42982039200662,
+        "sha256": "b4c2b14a75a1cd0bf52954239155a7bc1c1177cb0e4f6ce93c187eafae695c49"
+      },
+      "train-b": {
+        "records": 20000,
+        "zeros": 2000,
+        "ones": 18000,
+        "seed": 2026112301,
+        "sum_once": 43320654027317,
+        "sha256": "cfff9cc136da5e3bfadf89abfd1ced6e5d33b3fd5703f55e429afd0349fb2f3f"
+      },
+      "one-heavy": {
+        "records": 80000,
+        "zeros": 5600,
+        "ones": 74400,
+        "seed": 2026112310,
+        "sum_once": 171385467024338,
+        "sha256": "04d071a3744688470cc95faa36e70bb24052eac51a6b9d60bf15bd5122ff743a"
+      }
+    },
+    "branch_profiles": {
+      "train-a": {
+        "to_zero": 1000,
+        "to_one": 19000,
+        "sha256": "f56745c22e447c23b954e44a621cd6e28b677e851da1289bfcb64fa313b3274c"
+      },
+      "train-b": {
+        "to_zero": 2000,
+        "to_one": 18000,
+        "sha256": "55d66eea19f793bf58007e8adc26b0ae565791786e1f430fc90e287b30338d20"
+      }
+    },
+    "layouts": {
+      "a-upstream": {
+        "fallthrough": "one",
+        "binary_sha256": "252117af9711f5e31413aa389e622f033cc135c4ab71e2d2fb219e4e4023f20d",
+        "agreement": null
+      },
+      "a-off": {
+        "fallthrough": "one",
+        "binary_sha256": "ba0f517af1d1d3ff7c664af1e21d7c989e5fc16f7b5123f9600b6d5f7161b66f",
+        "agreement": null
+      },
+      "a-on": {
+        "fallthrough": "one",
+        "binary_sha256": "5765bc47661a25d897490d985dc6e2fb150d7ed5d1906e5fb3d76424eefa0471",
+        "agreement": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=0, preserved-missing-counts=0, skipped-no-swap=1",
+        "text_matches_off": true
+      },
+      "b-upstream": {
+        "fallthrough": "one",
+        "binary_sha256": "cae79504b98157236d8e7088b8d9b00213402ce10274950a466d8b5c4e91ab05",
+        "agreement": null
+      },
+      "b-off": {
+        "fallthrough": "one",
+        "binary_sha256": "bedc2b8a473cec97af8cb969aa5f73c60b3f3b6b93a4c9c034604f3559da25af",
+        "agreement": null
+      },
+      "b-on": {
+        "fallthrough": "one",
+        "binary_sha256": "ed88a4624bf130ebceba68fb53f1942a5e52f65f972faee5d12fbfaf0a5e4e66",
+        "agreement": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=0, preserved-missing-counts=0, skipped-no-swap=1",
+        "text_matches_off": true
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!patches/
+!patches/**
+!workloads/
+!workloads/**
+!scripts/
+!scripts/**
+!experiments/
+!experiments/near-tie/
+!experiments/near-tie/dispatch.S

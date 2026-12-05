@@ -1,0 +1,23 @@
+sha256:bbb5bfe9038f1cd158613425b0dcd23a877996e916d30e616788a2d17406acfd linux/arm64 88682645
+26bc47b2b4ba6aa11d9d8c3c80794971aadb287590d7cf86d32667f37372eed9  /mnt/project/bolt-layout-course-project-linux-arm64.tar.gz
+Untagged: bolt-layout-course-project:2026
+Deleted: sha256:bbb5bfe9038f1cd158613425b0dcd23a877996e916d30e616788a2d17406acfd
+Loaded image: bolt-layout-course-project:2026
+sha256:bbb5bfe9038f1cd158613425b0dcd23a877996e916d30e616788a2d17406acfd linux/arm64 88682645
+probe: zero -> one (preserved-disagreement=1)
+disagreement: zero -> one (preserved-disagreement=1)
+agreement: zero -> zero (accepted=1)
+tie: zero -> one (preserved-disagreement=1)
+no-swap: one -> one (skipped-no-swap=1)
+Verified outputs and wrote results to /tmp/bolt-results
+probe: zero -> one (preserved-disagreement=1)
+disagreement: zero -> one (preserved-disagreement=1)
+agreement: zero -> zero (accepted=1)
+tie: zero -> one (preserved-disagreement=1)
+no-swap: one -> one (skipped-no-swap=1)
+Timing batch 1 complete
+Timing batch 2 complete
+Verified outputs and wrote results to /results
+
+Evidence collection retried with read access to root-owned fdata; complete.
+Archive sha256sum -c: OK

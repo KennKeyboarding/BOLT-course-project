@@ -1,0 +1,8 @@
+{
+  "base_commit": "9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58",
+  "patch_sha256": "08167d0dd515ba6b5ebafd4b04df5bfaef39862ab130225c43a2253791fd5ef2",
+  "implementation_changed_since_previous_release": false,
+  "regression_test_files": 2,
+  "lit_tests_passed": 5,
+  "local_only": true
+}

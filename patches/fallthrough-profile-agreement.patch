@@ -1,0 +1,778 @@
+Subject: [PATCH] BOLT: require independent profile agreement for fallthrough swaps
+Base-commit: 9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58
+
+diff --git a/bolt/include/bolt/Passes/BinaryPasses.h b/bolt/include/bolt/Passes/BinaryPasses.h
+index b5971d315d76405453b4e0f7854438009586c56a..99d9af17feb7a8c34d640bc33a536b8237e2a98c 100644
+--- a/bolt/include/bolt/Passes/BinaryPasses.h
++++ b/bolt/include/bolt/Passes/BinaryPasses.h
+@@ -169,14 +169,17 @@ public:
+   };
+ 
+ private:
+-  /// Run the specified layout algorithm on the given function. Returns `true`
+-  /// if the order of blocks was changed.
+-  bool modifyFunctionLayout(BinaryFunction &Function, LayoutType Type,
+-                            bool MinBranchClusters) const;
++  StringRef PrimaryProfile;
++
++  /// Compute a candidate block order using the specified layout algorithm.
++  bool computeFunctionLayout(BinaryFunction &Function, LayoutType Type,
++                             bool MinBranchClusters,
++                             BinaryFunction::BasicBlockOrderType &Order) const;
+ 
+ public:
+-  explicit ReorderBasicBlocks(const cl::opt<bool> &PrintPass)
+-      : BinaryFunctionPass(PrintPass) {}
++  explicit ReorderBasicBlocks(const cl::opt<bool> &PrintPass,
++                              StringRef PrimaryProfile)
++      : BinaryFunctionPass(PrintPass), PrimaryProfile(PrimaryProfile) {}
+ 
+   bool shouldOptimize(const BinaryFunction &BF) const override;
+ 
+diff --git a/bolt/include/bolt/Profile/DataReader.h b/bolt/include/bolt/Profile/DataReader.h
+index b2b500e82bb6b737f5077e8dcdef7c694a7a8db6..ada8b49e2a0cebee19dbc44ee8ae38b6e5bf12f3 100644
+--- a/bolt/include/bolt/Profile/DataReader.h
++++ b/bolt/include/bolt/Profile/DataReader.h
+@@ -22,7 +22,9 @@
+ #include "llvm/Support/MemoryBuffer.h"
+ #include "llvm/Support/raw_ostream.h"
+ #include <map>
++#include <optional>
+ #include <unordered_map>
++#include <utility>
+ #include <vector>
+ 
+ namespace llvm {
+@@ -30,6 +32,7 @@ class MCSymbol;
+ 
+ namespace bolt {
+ 
++class BinaryBasicBlock;
+ class BinaryFunction;
+ 
+ struct Location {
+@@ -251,6 +254,15 @@ public:
+ 
+   Error readProfile(BinaryContext &BC) override;
+ 
++  /// Read an untransformed branch fdata file without modifying a CFG.
++  std::error_code loadDirectBranchProfile();
++
++  /// Look up two explicit edges from the same instruction in the original
++  /// block range. Missing or ambiguous records supply no counts.
++  std::optional<std::pair<uint64_t, uint64_t>>
++  getDirectBranchCounts(const BinaryBasicBlock &BB, uint32_t First,
++                        uint32_t Second) const;
++
+   bool hasLocalsWithFileName() const override;
+ 
+   bool mayHaveProfileData(const BinaryFunction &BF) override;
+diff --git a/bolt/include/bolt/Rewrite/BinaryPassManager.h b/bolt/include/bolt/Rewrite/BinaryPassManager.h
+index 2297c3bf52fd665fde96b90bc93af21a60702d6c..e63767235b153a4c2599db46046c1781e3c3e554 100644
+--- a/bolt/include/bolt/Rewrite/BinaryPassManager.h
++++ b/bolt/include/bolt/Rewrite/BinaryPassManager.h
+@@ -49,7 +49,7 @@ public:
+   Error runPasses();
+ 
+   /// Runs all enabled implemented passes on all functions.
+-  static Error runAllPasses(BinaryContext &BC);
++  static Error runAllPasses(BinaryContext &BC, StringRef PrimaryProfile);
+ };
+ 
+ } // namespace bolt
+diff --git a/bolt/include/bolt/Rewrite/RewriteInstance.h b/bolt/include/bolt/Rewrite/RewriteInstance.h
+index 551c0341b9946c65c318bb4626e9156b1cd855ac..eb9636291da4ae9f64cfa09313aeeae3aac24e74 100644
+--- a/bolt/include/bolt/Rewrite/RewriteInstance.h
++++ b/bolt/include/bolt/Rewrite/RewriteInstance.h
+@@ -187,7 +187,7 @@ private:
+   void runBinaryAnalyses();
+ 
+   /// Run optimizations that operate at the binary, or post-linker, level.
+-  void runOptimizationPasses();
++  void runOptimizationPasses(StringRef PrimaryProfile);
+ 
+   /// Write code and data into an intermediary object file, map virtual to real
+   /// addresses and link the object file, resolving all relocations and
+diff --git a/bolt/lib/Passes/BinaryPasses.cpp b/bolt/lib/Passes/BinaryPasses.cpp
+index 5c8208f96bc4abbce40038105e206f7afb040b9a..e6a86bb8d1b8d2f5e202766ed6f148fd0474c56a 100644
+--- a/bolt/lib/Passes/BinaryPasses.cpp
++++ b/bolt/lib/Passes/BinaryPasses.cpp
+@@ -17,14 +17,18 @@
+ #include "bolt/Passes/RegAnalysis.h"
+ #include "bolt/Passes/ReorderAlgorithm.h"
+ #include "bolt/Passes/ReorderFunctions.h"
++#include "bolt/Profile/DataReader.h"
+ #include "bolt/Utils/CommandLineOpts.h"
+ #include "llvm/ADT/STLExtras.h"
+ #include "llvm/Support/CommandLine.h"
++#include "llvm/Support/FileSystem.h"
++#include <array>
+ #include <atomic>
+ #include <cmath>
+ #include <mutex>
+ #include <numeric>
+ #include <optional>
++#include <set>
+ #include <vector>
+ 
+ #define DEBUG_TYPE "bolt-opts"
+@@ -174,6 +178,18 @@ cl::opt<bolt::ReorderBasicBlocks::LayoutType> ReorderBlocks(
+                    "cluster-shuffle", "perform random layout of clusters")),
+     cl::cat(BoltOptCategory));
+ 
++static cl::opt<bool> ReorderBlocksProfileAgreement(
++    "reorder-blocks-profile-agreement",
++    cl::desc("require all training profiles to favor the new fallthrough when "
++             "reordering two-way conditional branches"),
++    cl::init(false), cl::cat(BoltOptCategory));
++
++static cl::list<std::string> ReorderBlocksAgreementProfiles(
++    "reorder-blocks-agreement-profile",
++    cl::desc("additional independent branch fdata for fallthrough agreement "
++             "(repeatable; -data remains the layout profile)"),
++    cl::value_desc("file"), cl::cat(BoltOptCategory));
++
+ static cl::opt<unsigned> ReportBadLayout(
+     "report-bad-layout",
+     cl::desc("print top <uint> functions with suboptimal code layout on input"),
+@@ -407,6 +423,82 @@ bool ReorderBasicBlocks::shouldOptimize(const BinaryFunction &BF) const {
+   return BinaryFunctionPass::shouldOptimize(BF);
+ }
+ 
++using AgreementProfiles = SmallVector<std::unique_ptr<DataReader>, 2>;
++
++static Expected<AgreementProfiles>
++loadAgreementProfiles(StringRef PrimaryProfile, raw_ostream &Diag) {
++  if (PrimaryProfile.empty() || opts::ReorderBlocksAgreementProfiles.empty())
++    return AgreementProfiles();
++
++  SmallVector<StringRef, 2> Names{PrimaryProfile};
++  llvm::append_range(Names, opts::ReorderBlocksAgreementProfiles);
++  SmallVector<StringRef, 2> DistinctNames;
++  std::set<sys::fs::UniqueID> Seen;
++  for (StringRef Name : Names) {
++    sys::fs::file_status Status;
++    if (std::error_code EC = sys::fs::status(Name, Status))
++      return createFatalBOLTError(Twine("cannot read agreement profile '") +
++                                  Name + "': " + EC.message());
++    if (!sys::fs::is_regular_file(Status))
++      return createFatalBOLTError(Twine("expected a profile file: ") + Name);
++    if (Seen.insert(Status.getUniqueID()).second)
++      DistinctNames.push_back(Name);
++  }
++
++  AgreementProfiles Profiles;
++  if (DistinctNames.size() < 2)
++    return Profiles;
++  for (StringRef Name : DistinctNames) {
++    auto Reader = std::make_unique<DataReader>(Name, Diag);
++    if (std::error_code EC = Reader->loadDirectBranchProfile())
++      return createFatalBOLTError(
++          Twine("layout agreement requires branch fdata from the input ") +
++          "binary: " + Name + ": " + EC.message());
++    Profiles.push_back(std::move(Reader));
++  }
++  return Profiles;
++}
++
++enum class FallthroughAgreement { NoSwap, Accepted, Disagrees, MissingCounts };
++
++static FallthroughAgreement checkFallthroughAgreement(
++    BinaryFunction &BF, ArrayRef<BinaryBasicBlock *> Order,
++    const AgreementProfiles &Profiles) {
++  FunctionLayout &Layout = BF.getLayout();
++  Layout.updateLayoutIndices();
++  const MCPlusBuilder &MIB = *BF.getBinaryContext().MIB;
++  bool HasSwap = false;
++  for (size_t I = 0; I + 1 < Order.size(); ++I) {
++    const BinaryBasicBlock &BB = *Order[I];
++    const BinaryBasicBlock *Old = BB.getConditionalSuccessor(false);
++    const BinaryBasicBlock *New = BB.getConditionalSuccessor(true);
++    const unsigned OldIndex = BB.getLayoutIndex();
++    if (!Old || New == Old || New != Order[I + 1] ||
++        OldIndex + 1 >= Layout.block_size() ||
++        Old != Layout.getBlock(OldIndex + 1) ||
++        Old->getInputOffset() != BB.getEndOffset() ||
++        BB.getFragmentNum() != Old->getFragmentNum() ||
++        BB.getFragmentNum() != New->getFragmentNum())
++      continue;
++
++    const MCInst *Branch = BB.getLastNonPseudoInstr();
++    if (!Branch || !MIB.isConditionalBranch(*Branch))
++      continue;
++
++    HasSwap = true;
++    for (const auto &Profile : Profiles) {
++      const auto Counts = Profile->getDirectBranchCounts(
++          BB, Old->getInputOffset(), New->getInputOffset());
++      if (!Counts)
++        return FallthroughAgreement::MissingCounts;
++      if (Counts->second <= Counts->first)
++        return FallthroughAgreement::Disagrees;
++    }
++  }
++  return HasSwap ? FallthroughAgreement::Accepted
++                 : FallthroughAgreement::NoSwap;
++}
++
+ Error ReorderBasicBlocks::runOnFunctions(BinaryContext &BC) {
+   if (opts::ReorderBlocks == ReorderBasicBlocks::LT_OPTIMIZE_CACHE_PLUS) {
+     BC.errs() << "BOLT-WARNING: '-reorder-blocks=cache+' is deprecated, please"
+@@ -416,17 +508,44 @@ Error ReorderBasicBlocks::runOnFunctions(BinaryContext &BC) {
+   if (opts::ReorderBlocks == ReorderBasicBlocks::LT_NONE)
+     return Error::success();
+ 
++  AgreementProfiles Profiles;
++  if (opts::ReorderBlocksProfileAgreement && opts::ReorderBlocks != LT_REVERSE &&
++      opts::ReorderBlocks != LT_OPTIMIZE_SHUFFLE) {
++    Expected<AgreementProfiles> Loaded =
++        loadAgreementProfiles(PrimaryProfile, BC.errs());
++    if (!Loaded)
++      return Loaded.takeError();
++    Profiles = std::move(*Loaded);
++    if (Profiles.empty())
++      BC.outs() << "BOLT-INFO: fallthrough profile agreement inactive "
++                   "(requires two distinct profiles)\n";
++  }
++
++  std::array<std::atomic_uint64_t, 4> AgreementCounts{};
+   std::atomic_uint64_t ModifiedFuncCount(0);
+   std::mutex FunctionEditDistanceMutex;
+   DenseMap<const BinaryFunction *, uint64_t> FunctionEditDistance;
+ 
+   ParallelUtilities::WorkFuncTy WorkFun = [&](BinaryFunction &BF) {
++    BinaryFunction::BasicBlockOrderType NewLayout;
++    if (!computeFunctionLayout(BF, opts::ReorderBlocks, opts::MinBranchClusters,
++                               NewLayout))
++      return;
++
++    if (!Profiles.empty()) {
++      const auto Agreement = checkFallthroughAgreement(BF, NewLayout, Profiles);
++      AgreementCounts[static_cast<unsigned>(Agreement)].fetch_add(
++          1, std::memory_order_relaxed);
++      if (Agreement == FallthroughAgreement::Disagrees ||
++          Agreement == FallthroughAgreement::MissingCounts)
++        return;
++    }
++
+     SmallVector<const BinaryBasicBlock *, 0> OldBlockOrder;
+     if (opts::PrintFuncStat > 0)
+       llvm::copy(BF.getLayout().blocks(), std::back_inserter(OldBlockOrder));
+ 
+-    const bool LayoutChanged =
+-        modifyFunctionLayout(BF, opts::ReorderBlocks, opts::MinBranchClusters);
++    const bool LayoutChanged = BF.getLayout().update(NewLayout);
+     if (LayoutChanged) {
+       ModifiedFuncCount.fetch_add(1, std::memory_order_relaxed);
+       if (opts::PrintFuncStat > 0) {
+@@ -444,6 +563,20 @@ Error ReorderBasicBlocks::runOnFunctions(BinaryContext &BC) {
+   ParallelUtilities::runOnEachFunction(
+       BC, ParallelUtilities::SchedulingPolicy::SP_BB_LINEAR, WorkFun, SkipFunc,
+       "ReorderBasicBlocks");
++  if (!Profiles.empty()) {
++    auto Count = [&](FallthroughAgreement Result) {
++      return AgreementCounts[static_cast<unsigned>(Result)].load(
++          std::memory_order_relaxed);
++    };
++    BC.outs() << "BOLT-INFO: fallthrough profile agreement (" << Profiles.size()
++              << " profiles): accepted=" << Count(FallthroughAgreement::Accepted)
++              << ", preserved-disagreement="
++              << Count(FallthroughAgreement::Disagrees)
++              << ", preserved-missing-counts="
++              << Count(FallthroughAgreement::MissingCounts)
++              << ", skipped-no-swap=" << Count(FallthroughAgreement::NoSwap)
++              << '\n';
++  }
+   const size_t NumAllProfiledFunctions =
+       BC.NumProfiledFuncs + BC.NumStaleProfileFuncs;
+ 
+@@ -492,13 +625,12 @@ Error ReorderBasicBlocks::runOnFunctions(BinaryContext &BC) {
+   return Error::success();
+ }
+ 
+-bool ReorderBasicBlocks::modifyFunctionLayout(BinaryFunction &BF,
+-                                              LayoutType Type,
+-                                              bool MinBranchClusters) const {
++bool ReorderBasicBlocks::computeFunctionLayout(
++    BinaryFunction &BF, LayoutType Type, bool MinBranchClusters,
++    BinaryFunction::BasicBlockOrderType &NewLayout) const {
+   if (BF.size() == 0 || Type == LT_NONE)
+     return false;
+ 
+-  BinaryFunction::BasicBlockOrderType NewLayout;
+   std::unique_ptr<ReorderAlgorithm> Algo;
+ 
+   // Cannot do optimal layout without profile.
+@@ -547,8 +679,7 @@ bool ReorderBasicBlocks::modifyFunctionLayout(BinaryFunction &BF,
+   }
+ 
+   Algo->reorderBasicBlocks(BF, NewLayout);
+-
+-  return BF.getLayout().update(NewLayout);
++  return true;
+ }
+ 
+ Error FixupBranches::runOnFunctions(BinaryContext &BC) {
+diff --git a/bolt/lib/Passes/CMakeLists.txt b/bolt/lib/Passes/CMakeLists.txt
+index a7514d4be945aafb0f78d81b540daa872fa93bdd..aed0192b190abc90cea77b461169969ac7c5ff89 100644
+--- a/bolt/lib/Passes/CMakeLists.txt
++++ b/bolt/lib/Passes/CMakeLists.txt
+@@ -68,5 +68,6 @@ add_llvm_library(LLVMBOLTPasses
+ target_link_libraries(LLVMBOLTPasses
+   PRIVATE
+   LLVMBOLTCore
++  LLVMBOLTProfile
+   LLVMBOLTUtils
+   )
+diff --git a/bolt/lib/Profile/DataReader.cpp b/bolt/lib/Profile/DataReader.cpp
+index c224fa63e24b72bdc6525cd06be752b0a4d7d15c..b225350e1cd93f32d14e5124436207c88296b2ed 100644
+--- a/bolt/lib/Profile/DataReader.cpp
++++ b/bolt/lib/Profile/DataReader.cpp
+@@ -1289,8 +1289,8 @@ fetchMapEntry(MapTy &Map, const std::vector<MCSymbol *> &Symbols) {
+ }
+ 
+ template <typename MapTy>
+-static typename MapTy::mapped_type *
+-fetchMapEntry(MapTy &Map, const std::vector<StringRef> &FuncNames) {
++static auto fetchMapEntry(MapTy &Map, const std::vector<StringRef> &FuncNames)
++    -> decltype(&Map.begin()->second) {
+   // Do a reverse order iteration since the name in profile has a higher chance
+   // of matching a name at the end of the list.
+   for (StringRef Name : llvm::reverse(FuncNames)) {
+@@ -1359,6 +1359,53 @@ DataReader::getBranchDataForNames(const std::vector<StringRef> &FuncNames) {
+   return fetchMapEntry<NamesToBranchesMapTy>(NamesToBranches, FuncNames);
+ }
+ 
++std::error_code DataReader::loadDirectBranchProfile() {
++  if (std::error_code EC = parseInput())
++    return EC;
++  if (!hasLBR() || BATMode || SymbolsMode || !ParsingBuf.empty() ||
++      NamesToBranches.empty())
++    return make_error_code(llvm::errc::invalid_argument);
++  return {};
++}
++
++std::optional<std::pair<uint64_t, uint64_t>>
++DataReader::getDirectBranchCounts(const BinaryBasicBlock &BB, uint32_t First,
++                                  uint32_t Second) const {
++  const FuncBranchData *FBD =
++      fetchMapEntry(NamesToBranches, BB.getFunction()->getNames());
++  if (!FBD)
++    return std::nullopt;
++
++  // Instruction offsets may have been cleared by postProcessCFG. The input
++  // block range is retained. Both records must name the same branch site.
++  const Location Source(true, FBD->Name, BB.getInputOffset());
++  auto I = llvm::lower_bound(FBD->Data, Source,
++                             [](const BranchInfo &BI, const Location &Loc) {
++                               return BI.From < Loc;
++                             });
++  std::optional<uint64_t> FirstCount, SecondCount, InstructionOffset;
++  for (auto E = FBD->Data.end(); I != E && I->From.IsSymbol &&
++                                I->From.Name == Source.Name &&
++                                I->From.Offset < BB.getEndOffset();
++       ++I) {
++    if (!I->To.IsSymbol || I->To.Name != Source.Name ||
++        (I->To.Offset != First && I->To.Offset != Second))
++      continue;
++    if (InstructionOffset && *InstructionOffset != I->From.Offset)
++      return std::nullopt;
++    InstructionOffset = I->From.Offset;
++    std::optional<uint64_t> &Count =
++        I->To.Offset == First ? FirstCount : SecondCount;
++    if (I->Branches < 0 ||
++        uint64_t(I->Branches) > UINT64_MAX - Count.value_or(0))
++      return std::nullopt;
++    Count = Count.value_or(0) + uint64_t(I->Branches);
++  }
++  if (!FirstCount || !SecondCount)
++    return std::nullopt;
++  return std::pair(*FirstCount, *SecondCount);
++}
++
+ FuncBranchData *
+ DataReader::getBranchDataForSymbols(const std::vector<MCSymbol *> &Symbols) {
+   return fetchMapEntry<NamesToBranchesMapTy>(NamesToBranches, Symbols);
+diff --git a/bolt/lib/Rewrite/BinaryPassManager.cpp b/bolt/lib/Rewrite/BinaryPassManager.cpp
+index 18c84468b04ce23388d824e28c0029be48789a45..c852c759560ae5da02adb6de9d453e236f43b369 100644
+--- a/bolt/lib/Rewrite/BinaryPassManager.cpp
++++ b/bolt/lib/Rewrite/BinaryPassManager.cpp
+@@ -369,7 +369,8 @@ Error BinaryFunctionPassManager::runPasses() {
+   return Error::success();
+ }
+ 
+-Error BinaryFunctionPassManager::runAllPasses(BinaryContext &BC) {
++Error BinaryFunctionPassManager::runAllPasses(BinaryContext &BC,
++                                              StringRef PrimaryProfile) {
+   BinaryFunctionPassManager Manager(BC);
+ 
+   if (BC.isAArch64())
+@@ -463,7 +464,8 @@ Error BinaryFunctionPassManager::runAllPasses(BinaryContext &BC) {
+   Manager.registerPass(std::make_unique<ThreeWayBranch>(),
+                        opts::ThreeWayBranchFlag);
+ 
+-  Manager.registerPass(std::make_unique<ReorderBasicBlocks>(PrintReordered));
++  Manager.registerPass(
++      std::make_unique<ReorderBasicBlocks>(PrintReordered, PrimaryProfile));
+ 
+   Manager.registerPass(std::make_unique<EliminateUnreachableBlocks>(PrintUCE),
+                        opts::EliminateUnreachable);
+diff --git a/bolt/lib/Rewrite/MachORewriteInstance.cpp b/bolt/lib/Rewrite/MachORewriteInstance.cpp
+index 72597681ad530b071bfd2fa981a36f1bfe09f450..9104aceb804c25a50ba933960acbef47fd9c26c6 100644
+--- a/bolt/lib/Rewrite/MachORewriteInstance.cpp
++++ b/bolt/lib/Rewrite/MachORewriteInstance.cpp
+@@ -350,8 +350,10 @@ void MachORewriteInstance::runOptimizationPasses() {
+ 
+   Manager.registerPass(std::make_unique<NormalizeCFG>(opts::PrintNormalized));
+ 
+-  Manager.registerPass(
+-      std::make_unique<ReorderBasicBlocks>(opts::PrintReordered));
++  const StringRef PrimaryProfile =
++      ProfileReader ? ProfileReader->getFilename() : StringRef();
++  Manager.registerPass(std::make_unique<ReorderBasicBlocks>(opts::PrintReordered,
++                                                            PrimaryProfile));
+   Manager.registerPass(
+       std::make_unique<FixupBranches>(opts::PrintAfterBranchFixup));
+   Manager.registerPass(std::make_unique<PopulateOutputFunctions>());
+diff --git a/bolt/lib/Rewrite/RewriteInstance.cpp b/bolt/lib/Rewrite/RewriteInstance.cpp
+index b2455dc3f29e134bd9dbbf128cbfa8be538f6fcd..89b574a6904d597a8560f5574ef1c02d03670909 100644
+--- a/bolt/lib/Rewrite/RewriteInstance.cpp
++++ b/bolt/lib/Rewrite/RewriteInstance.cpp
+@@ -909,6 +909,9 @@ Error RewriteInstance::run() {
+ 
+   buildFunctionsCFG();
+ 
++  // processProfileData releases the reader after attaching the primary profile.
++  const std::string PrimaryProfile =
++      ProfileReader ? ProfileReader->getFilename().str() : std::string();
+   processProfileData();
+ 
+   // Save input binary metadata if BAT section needs to be emitted
+@@ -929,7 +932,7 @@ Error RewriteInstance::run() {
+ 
+   preregisterSections();
+ 
+-  runOptimizationPasses();
++  runOptimizationPasses(PrimaryProfile);
+ 
+   finalizeMetadataPreEmit();
+ 
+@@ -4296,10 +4299,11 @@ void RewriteInstance::postProcessFunctions() {
+   }
+ }
+ 
+-void RewriteInstance::runOptimizationPasses() {
++void RewriteInstance::runOptimizationPasses(StringRef PrimaryProfile) {
+   NamedRegionTimer T("runOptimizationPasses", "run optimization passes",
+                      TimerGroupName, TimerGroupDesc, opts::TimeRewrite);
+-  BC->logBOLTErrorsAndQuitOnFatal(BinaryFunctionPassManager::runAllPasses(*BC));
++  BC->logBOLTErrorsAndQuitOnFatal(
++      BinaryFunctionPassManager::runAllPasses(*BC, PrimaryProfile));
+ }
+ 
+ void RewriteInstance::runBinaryAnalyses() {
+diff --git a/bolt/test/AArch64/reorder-blocks-profile-agreement-multiple.s b/bolt/test/AArch64/reorder-blocks-profile-agreement-multiple.s
+new file mode 100644
+index 0000000000000000000000000000000000000000..fdac9ce610820bc84c97a7cd27fcf44ca1afe7ec
+--- /dev/null
++++ b/bolt/test/AArch64/reorder-blocks-profile-agreement-multiple.s
+@@ -0,0 +1,153 @@
++## A dissenting conditional preserves the entire function, including a different
++## conditional for which every profile supports a swap. Also check a loop whose
++## candidate replaces the exit fallthrough with the loop header.
++# REQUIRES: system-linux
++# RUN: llvm-mc -triple=aarch64-unknown-linux -filetype=obj %s -o %t.o
++# RUN: %clang %cflags -no-pie -Wl,-q %t.o -o %t.exe
++# RUN: link_fdata %s %t.o %t.primary PRIMARY
++# RUN: link_fdata %s %t.o %t.conflict CONFLICT
++# RUN: link_fdata %s %t.o %t.agree AGREE
++# RUN: llvm-strip --strip-unneeded %t.exe
++# RUN: llvm-bolt %t.exe -o %t.off --data=%t.primary --funcs=mixed_choice,loop_choice \
++# RUN:   --reorder-blocks=ext-tsp --tsp-threshold=0 --verify-cfg \
++# RUN:   --reorder-blocks-agreement-profile=%t.conflict
++# RUN: llvm-objdump -d --disassemble-symbols=mixed_choice %t.off | FileCheck %s --check-prefix=MIXED-FLIP
++# RUN: llvm-bolt %t.exe -o %t.on --data=%t.primary --funcs=mixed_choice,loop_choice \
++# RUN:   --reorder-blocks=ext-tsp --tsp-threshold=0 --verify-cfg --reorder-blocks-profile-agreement \
++# RUN:   --reorder-blocks-agreement-profile=%t.conflict | FileCheck %s --check-prefix=VETO
++# RUN: llvm-objdump -d --disassemble-symbols=mixed_choice %t.on | FileCheck %s --check-prefix=MIXED-KEEP
++# RUN: llvm-objdump -d --disassemble-symbols=loop_choice %t.on | FileCheck %s --check-prefix=LOOP-KEEP
++# RUN: llvm-bolt %t.exe -o %t.agreed --data=%t.primary --funcs=mixed_choice,loop_choice \
++# RUN:   --reorder-blocks=ext-tsp --tsp-threshold=0 --verify-cfg --reorder-blocks-profile-agreement \
++# RUN:   --reorder-blocks-agreement-profile=%t.agree | FileCheck %s --check-prefix=ACCEPT
++# RUN: llvm-objdump -d --disassemble-symbols=mixed_choice %t.agreed | FileCheck %s --check-prefix=MIXED-FLIP
++# RUN: llvm-objdump -d --disassemble-symbols=loop_choice %t.agreed | FileCheck %s --check-prefix=LOOP-FLIP
++
++# VETO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=2, preserved-missing-counts=0
++# ACCEPT: fallthrough profile agreement (2 profiles): accepted=2, preserved-disagreement=0, preserved-missing-counts=0
++# MIXED-FLIP-LABEL: <mixed_choice>:
++# MIXED-FLIP: cbnz w0,
++# MIXED-FLIP-NEXT: {{.*}}mov w2, #0xb
++# MIXED-FLIP: cbnz w1,
++# MIXED-FLIP-NEXT: {{.*}}add w0, w2, #0x1d
++# MIXED-KEEP-LABEL: <mixed_choice>:
++# MIXED-KEEP: cbz w0,
++# MIXED-KEEP-NEXT: {{.*}}mov w2, #0x3
++# MIXED-KEEP: cbz w1,
++# MIXED-KEEP-NEXT: {{.*}}add w0, w2, #0x11
++# LOOP-KEEP-LABEL: <loop_choice>:
++# LOOP-KEEP: cbz w0,
++# LOOP-KEEP-NEXT: {{.*}}add w3, w3, #0x3
++# LOOP-KEEP: b.ne
++# LOOP-KEEP-NEXT: {{.*}}mov w0, w3
++# LOOP-FLIP-LABEL: <loop_choice>:
++# LOOP-FLIP: b.eq
++# LOOP-FLIP-NEXT: {{.*}}cbz w0,
++# LOOP-FLIP-NEXT: {{.*}}add w3, w3, #0x3
++
++.text
++.globl _start
++.type _start, %function
++_start:
++  mov w0, #0
++  mov w1, #0
++.call_mixed:
++  bl mixed_choice
++  cmp w0, #40
++  b.ne .failure
++  mov w0, #0
++  mov w1, #4
++.call_loop:
++  bl loop_choice
++  cmp w0, #44
++  b.ne .failure
++  mov w0, #1
++  mov w1, #4
++  bl loop_choice
++  cmp w0, #12
++  b.ne .failure
++  mov w0, #0
++  b .exit
++.failure:
++  mov w0, #1
++.exit:
++  mov w8, #93
++  svc #0
++.size _start, .-_start
++
++.globl mixed_choice
++.type mixed_choice, %function
++mixed_choice:
++.mixed_branch:
++  cbz w0, .first_new
++.first_old:
++  mov w2, #3
++.first_old_jump:
++  b .second_branch
++.first_new:
++  mov w2, #11
++.second_branch:
++  cbz w1, .second_new
++.second_old:
++  add w0, w2, #17
++  ret
++.second_new:
++  add w0, w2, #29
++  ret
++.size mixed_choice, .-mixed_choice
++
++.globl loop_choice
++.type loop_choice, %function
++loop_choice:
++  mov w2, w1
++.loop_entry_end:
++  mov w3, #0
++.loop_branch:
++  cbz w0, .loop_new
++.loop_old:
++  add w3, w3, #3
++.loop_old_jump:
++  b .loop_end
++.loop_new:
++  add w3, w3, #11
++.loop_end:
++  subs w2, w2, #1
++.loop_back:
++  b.ne .loop_branch
++.loop_exit:
++  mov w0, w3
++  ret
++.size loop_choice, .-loop_choice
++.reloc 0, R_AARCH64_NONE
++
++# PRIMARY: 1 _start #.call_mixed# 1 mixed_choice 0 0 10000
++# PRIMARY: 1 mixed_choice #.mixed_branch# 1 mixed_choice #.first_old# 0 4000
++# PRIMARY: 1 mixed_choice #.mixed_branch# 1 mixed_choice #.first_new# 0 6000
++# PRIMARY: 1 mixed_choice #.first_old_jump# 1 mixed_choice #.second_branch# 0 4000
++# PRIMARY: 1 mixed_choice #.first_new# 1 mixed_choice #.second_branch# 0 6000
++# PRIMARY: 1 mixed_choice #.second_branch# 1 mixed_choice #.second_old# 0 500
++# PRIMARY: 1 mixed_choice #.second_branch# 1 mixed_choice #.second_new# 0 9500
++# PRIMARY: 1 _start #.call_loop# 1 loop_choice 0 0 10000
++# PRIMARY: 1 loop_choice #.loop_entry_end# 1 loop_choice #.loop_branch# 0 10000
++# PRIMARY: 1 loop_choice #.loop_branch# 1 loop_choice #.loop_old# 0 16000
++# PRIMARY: 1 loop_choice #.loop_branch# 1 loop_choice #.loop_new# 0 24000
++# PRIMARY: 1 loop_choice #.loop_old_jump# 1 loop_choice #.loop_end# 0 16000
++# PRIMARY: 1 loop_choice #.loop_new# 1 loop_choice #.loop_end# 0 24000
++# PRIMARY: 1 loop_choice #.loop_back# 1 loop_choice #.loop_branch# 0 30000
++# PRIMARY: 1 loop_choice #.loop_back# 1 loop_choice #.loop_exit# 0 10000
++# CONFLICT: 1 mixed_choice #.mixed_branch# 1 mixed_choice #.first_old# 0 6000
++# CONFLICT: 1 mixed_choice #.mixed_branch# 1 mixed_choice #.first_new# 0 4000
++# CONFLICT: 1 mixed_choice #.second_branch# 1 mixed_choice #.second_old# 0 1000
++# CONFLICT: 1 mixed_choice #.second_branch# 1 mixed_choice #.second_new# 0 9000
++# CONFLICT: 1 loop_choice #.loop_branch# 1 loop_choice #.loop_old# 0 24000
++# CONFLICT: 1 loop_choice #.loop_branch# 1 loop_choice #.loop_new# 0 16000
++# CONFLICT: 1 loop_choice #.loop_back# 1 loop_choice #.loop_branch# 0 10000
++# CONFLICT: 1 loop_choice #.loop_back# 1 loop_choice #.loop_exit# 0 30000
++# AGREE: 1 mixed_choice #.mixed_branch# 1 mixed_choice #.first_old# 0 2000
++# AGREE: 1 mixed_choice #.mixed_branch# 1 mixed_choice #.first_new# 0 8000
++# AGREE: 1 mixed_choice #.second_branch# 1 mixed_choice #.second_old# 0 1000
++# AGREE: 1 mixed_choice #.second_branch# 1 mixed_choice #.second_new# 0 9000
++# AGREE: 1 loop_choice #.loop_branch# 1 loop_choice #.loop_old# 0 12000
++# AGREE: 1 loop_choice #.loop_branch# 1 loop_choice #.loop_new# 0 28000
++# AGREE: 1 loop_choice #.loop_back# 1 loop_choice #.loop_branch# 0 30000
++# AGREE: 1 loop_choice #.loop_back# 1 loop_choice #.loop_exit# 0 10000
+diff --git a/bolt/test/AArch64/reorder-blocks-profile-agreement.s b/bolt/test/AArch64/reorder-blocks-profile-agreement.s
+new file mode 100644
+index 0000000000000000000000000000000000000000..7e7daf963fe34c244dd933c63c4b96c2a0c2f358
+--- /dev/null
++++ b/bolt/test/AArch64/reorder-blocks-profile-agreement.s
+@@ -0,0 +1,140 @@
++## Keep the original fallthrough unless all independent profiles favor the
++## successor chosen by the candidate layout.
++
++# REQUIRES: system-linux
++# RUN: llvm-mc -triple=aarch64-unknown-linux -filetype=obj %s -o %t.o
++# RUN: %clang %cflags -no-pie -Wl,-q %t.o -o %t.exe
++# RUN: link_fdata %s %t.o %t.primary PRIMARY
++# RUN: link_fdata %s %t.o %t.opposite OPPOSITE
++# RUN: link_fdata %s %t.o %t.agree AGREE
++# RUN: link_fdata %s %t.o %t.tie TIE
++# RUN: link_fdata %s %t.o %t.missing MISSING
++# RUN: link_fdata %s %t.o %t.absent ABSENT
++# RUN: link_fdata %s %t.o %t.zero ZERO
++# RUN: link_fdata %s %t.o %t.both-zero BOTH_ZERO
++# RUN: llvm-strip --strip-unneeded %t.exe
++
++## Off: the same supplemental profile does not affect the layout.
++# RUN: llvm-bolt %t.exe -o %t.off --data=%t.primary --funcs=pick_path \
++# RUN:   --reorder-blocks=ext-tsp --tsp-threshold=0 \
++# RUN:   --reorder-blocks-agreement-profile=%t.opposite | FileCheck %s --check-prefix=OFF
++# RUN: llvm-objdump -d --disassemble-symbols=pick_path %t.off | FileCheck %s --check-prefix=FLIP
++
++## On: even if an earlier profile agrees, a later dissenting profile vetoes.
++# RUN: llvm-bolt %t.exe -o %t.conflict --data=%t.primary --funcs=pick_path \
++# RUN:   --reorder-blocks=ext-tsp --tsp-threshold=0 --reorder-blocks-profile-agreement \
++# RUN:   --reorder-blocks-agreement-profile=%t.agree \
++# RUN:   --reorder-blocks-agreement-profile=%t.opposite | FileCheck %s --check-prefix=CONFLICT
++# RUN: llvm-objdump -d --disassemble-symbols=pick_path %t.conflict | FileCheck %s --check-prefix=KEEP
++
++## On: an agreed swap still goes through the small-function TSP path.
++# RUN: llvm-bolt %t.exe -o %t.agreed --data=%t.primary --funcs=pick_path \
++# RUN:   --reorder-blocks=ext-tsp --reorder-blocks-profile-agreement \
++# RUN:   --reorder-blocks-agreement-profile=%t.agree | FileCheck %s --check-prefix=ACCEPT
++# RUN: llvm-objdump -d --disassemble-symbols=pick_path %t.agreed | FileCheck %s --check-prefix=FLIP
++
++# RUN: llvm-bolt %t.exe -o %t.single --data=%t.primary --funcs=pick_path \
++# RUN:   --reorder-blocks=ext-tsp --reorder-blocks-profile-agreement \
++# RUN:   --reorder-blocks-agreement-profile=%t.primary | FileCheck %s --check-prefix=SINGLE
++# RUN: llvm-objdump -d --disassemble-symbols=pick_path %t.single | FileCheck %s --check-prefix=FLIP
++
++# RUN: llvm-bolt %t.exe -o %t.tied --data=%t.primary --funcs=pick_path \
++# RUN:   --reorder-blocks=ext-tsp --reorder-blocks-profile-agreement \
++# RUN:   --reorder-blocks-agreement-profile=%t.tie | FileCheck %s --check-prefix=TIED
++# RUN: llvm-objdump -d --disassemble-symbols=pick_path %t.tied | FileCheck %s --check-prefix=KEEP
++
++# RUN: llvm-bolt %t.exe -o %t.incomplete --data=%t.primary --funcs=pick_path \
++# RUN:   --reorder-blocks=ext-tsp --reorder-blocks-profile-agreement \
++# RUN:   --reorder-blocks-agreement-profile=%t.missing | FileCheck %s --check-prefix=INCOMPLETE
++# RUN: llvm-objdump -d --disassemble-symbols=pick_path %t.incomplete | FileCheck %s --check-prefix=KEEP
++
++## A genuinely absent edge is not the same evidence as an explicit zero.
++# RUN: llvm-bolt %t.exe -o %t.absent-edge --data=%t.primary --funcs=pick_path \
++# RUN:   --reorder-blocks=ext-tsp --tsp-threshold=0 --reorder-blocks-profile-agreement \
++# RUN:   --reorder-blocks-agreement-profile=%t.absent | FileCheck %s --check-prefix=INCOMPLETE
++# RUN: llvm-objdump -d --disassemble-symbols=pick_path %t.absent-edge | FileCheck %s --check-prefix=KEEP
++
++## Explicit zero on the old edge supports a strictly hotter new successor.
++# RUN: llvm-bolt %t.exe -o %t.zero-edge --data=%t.primary --funcs=pick_path \
++# RUN:   --reorder-blocks=ext-tsp --tsp-threshold=0 --reorder-blocks-profile-agreement \
++# RUN:   --reorder-blocks-agreement-profile=%t.zero | FileCheck %s --check-prefix=ACCEPT
++# RUN: llvm-objdump -d --disassemble-symbols=pick_path %t.zero-edge | FileCheck %s --check-prefix=FLIP
++
++## Two explicit zero counts tie: they do not establish a preference.
++# RUN: llvm-bolt %t.exe -o %t.both-zero-edges --data=%t.primary --funcs=pick_path \
++# RUN:   --reorder-blocks=ext-tsp --tsp-threshold=0 --reorder-blocks-profile-agreement \
++# RUN:   --reorder-blocks-agreement-profile=%t.both-zero | FileCheck %s --check-prefix=TIED
++# RUN: llvm-objdump -d --disassemble-symbols=pick_path %t.both-zero-edges | FileCheck %s --check-prefix=KEEP
++
++## On: no proposed successor swap leaves the upstream candidate unchanged.
++# RUN: llvm-bolt %t.exe -o %t.unchanged --data=%t.opposite --funcs=pick_path \
++# RUN:   --reorder-blocks=ext-tsp --tsp-threshold=0 --reorder-blocks-profile-agreement \
++# RUN:   --reorder-blocks-agreement-profile=%t.primary | FileCheck %s --check-prefix=NO-SWAP
++# RUN: llvm-objdump -d --disassemble-symbols=pick_path %t.unchanged | FileCheck %s --check-prefix=KEEP
++
++# OFF-NOT: fallthrough profile agreement
++# OFF: basic block reordering modified layout of 1 functions
++# CONFLICT: fallthrough profile agreement (3 profiles): accepted=0, preserved-disagreement=1, preserved-missing-counts=0
++# ACCEPT: fallthrough profile agreement (2 profiles): accepted=1, preserved-disagreement=0, preserved-missing-counts=0
++# SINGLE: fallthrough profile agreement inactive (requires two distinct profiles)
++# TIED: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=1, preserved-missing-counts=0
++# INCOMPLETE: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=0, preserved-missing-counts=1
++# NO-SWAP: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=0, preserved-missing-counts=0, skipped-no-swap=1
++
++# FLIP-LABEL: <pick_path>:
++# FLIP:      cbnz w0,
++# FLIP-NEXT: {{.*}}mov w0, #0xb
++# FLIP-NEXT: {{.*}}ret
++# FLIP-NEXT: {{.*}}mov w0, #0x3
++
++# KEEP-LABEL: <pick_path>:
++# KEEP:      cbz w0,
++# KEEP-NEXT: {{.*}}mov w0, #0x3
++# KEEP-NEXT: {{.*}}ret
++# KEEP-NEXT: {{.*}}mov w0, #0xb
++
++  .text
++  .globl _start
++  .type _start, %function
++_start:
++  mov w0, #0
++.call:
++  bl pick_path
++  mov w8, #93
++  svc #0
++  .size _start, .-_start
++
++  .globl pick_path
++  .type pick_path, %function
++pick_path:
++.entry:
++  and w0, w0, #1
++.branch:
++  cbz w0, .candidate
++.original:
++  mov w0, #3
++  ret
++.candidate:
++  mov w0, #11
++  ret
++  .size pick_path, .-pick_path
++
++  .reloc 0, R_AARCH64_NONE
++
++# PRIMARY: 1 _start #.call# 1 pick_path #.entry# 0 10000
++# PRIMARY: 1 pick_path #.branch# 1 pick_path #.original# 0 4900
++# PRIMARY: 1 pick_path #.branch# 1 pick_path #.candidate# 0 5100
++# OPPOSITE: 1 pick_path #.branch# 1 pick_path #.original# 0 5100
++# OPPOSITE: 1 pick_path #.branch# 1 pick_path #.candidate# 0 4900
++# AGREE: 1 pick_path #.branch# 1 pick_path #.original# 0 2000
++# AGREE: 1 pick_path #.branch# 1 pick_path #.candidate# 0 8000
++# TIE: 1 pick_path #.branch# 1 pick_path #.original# 0 5000
++# TIE: 1 pick_path #.branch# 1 pick_path #.candidate# 0 5000
++# MISSING: 1 pick_path #.entry# 1 pick_path #.original# 0 4900
++# MISSING: 1 pick_path #.branch# 1 pick_path #.candidate# 0 5100
++
++# ABSENT: 1 pick_path #.branch# 1 pick_path #.candidate# 0 5100
++# ZERO: 1 pick_path #.branch# 1 pick_path #.original# 0 0
++# ZERO: 1 pick_path #.branch# 1 pick_path #.candidate# 0 10000
++# BOTH_ZERO: 1 pick_path #.branch# 1 pick_path #.original# 0 0
++# BOTH_ZERO: 1 pick_path #.branch# 1 pick_path #.candidate# 0 0

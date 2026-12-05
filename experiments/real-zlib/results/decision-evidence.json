@@ -1,0 +1,84 @@
+{
+  "kind": "read-only reconstruction from saved CFG, disassembly, fdata and DWARF",
+  "function_profile_name": "deflate_slow/1",
+  "function_original_address": "0x404970",
+  "source": {
+    "file": "zlib-1.3.1/deflate.c",
+    "line": 1994,
+    "condition": "s->match_available",
+    "member_offset": "0xa8",
+    "member_declaration": "deflate.h:165",
+    "excerpt": "1994:         } else if (s->match_available) {\n1995:             /* If there was no match at the previous position, output a\n1996:              * single literal. If there was a match but the current match\n1997:              * is longer, truncate the previous match to a single literal.\n1998:              */\n1999:             Tracevv((stderr,\"%c\", s->window[s->strstart - 1]));\n2000:             _tr_tally_lit(s, s->window[s->strstart - 1], bflush);\n2001:             if (bflush) {\n2002:                 FLUSH_BLOCK_ONLY(s, 0);\n2003:             }\n2004:             s->strstart++;\n2005:             s->lookahead--;\n2006:             if (s->strm->avail_out == 0) return need_more;\n2007:         } else {\n2008:             /* There is no previous match to compare with, wait for\n2009:              * the next step to decide.\n2010:              */\n2011:             s->match_available = 1;\n2012:             s->strstart++;\n2013:             s->lookahead--;\n2014:         }"
+  },
+  "original_branch": {
+    "input_block_start": "0x2b4",
+    "input_branch_offset": "0x2b8",
+    "input_branch_address": "0x404c28",
+    "instruction": "cbz w8, 0x404cd0",
+    "old_fallthrough_offset": "0x2bc",
+    "old_fallthrough_meaning": "match_available != 0: emit a literal",
+    "taken_successor_offset": "0x360",
+    "taken_successor_meaning": "match_available == 0: set pending flag and advance"
+  },
+  "single_a_candidate": {
+    "initial_block_order": [
+      ".LBB020",
+      ".Ltmp180",
+      ".Ltmp184"
+    ],
+    "source_block": ".Ltmp180",
+    "new_next_block": ".Ltmp184",
+    "old_fallthrough_block": ".LFT183",
+    "new_fallthrough_input_offset": "0x360",
+    "final_branch_address": "0x801f98",
+    "final_instruction": "cbnz w8, 0x802270",
+    "fallthrough_address": "0x801f9c",
+    "cfg_source_block": ".Ltmp180 (2 instructions, align : 1)\n  Exec Count : 23722\n  CFI State : 13\n  Predecessors: .Ltmp176, .LFT180\n    00000040: \tldr\tw8, [x19, #0xa8]\n    00000044: \tcbz\tw8, .Ltmp184\n  Successors: .Ltmp184 (mispreds: 0, count: 23553), .LFT183 (mispreds: 0, count: 169)\n  CFI State: 13\n\n",
+    "cfg_candidate_successor": ".Ltmp184 (7 instructions, align : 1)\n  Exec Count : 23553\n  CFI State : 13\n  Predecessors: .Ltmp180\n    00000048: \tldr\tw8, [x19, #0xac]\n    0000004c: \tldr\tw9, [x19, #0xb4]\n    00000050: \tadd\tw8, w8, #0x1\n    00000054: \tsub\tw9, w9, #0x1\n    00000058: \tstp\tw23, w8, [x19, #0xa8]\n    0000005c: \tstr\tw9, [x19, #0xb4]\n    00000060: \tb\t.Ltmp170\n  Successors: .Ltmp170 (mispreds: 0, count: 23553)\n  CFI State: 13\n\n"
+  },
+  "profile_counts": {
+    "a": {
+      "original_successor": 169,
+      "candidate_successor": 23553,
+      "candidate_fraction": 0.9928758114830115
+    },
+    "b": {
+      "original_successor": 278225,
+      "candidate_successor": 24124,
+      "candidate_fraction": 0.0797885886839381
+    }
+  },
+  "raw_profile_lines": {
+    "a": [
+      "1 deflate_slow/1 2b8 1 deflate_slow/1 360 0 23553",
+      "1 deflate_slow/1 2b8 1 deflate_slow/1 2bc 0 169"
+    ],
+    "b": [
+      "1 deflate_slow/1 2b8 1 deflate_slow/1 360 0 24124",
+      "1 deflate_slow/1 2b8 1 deflate_slow/1 2bc 0 278225"
+    ]
+  },
+  "guard_a_final": {
+    "branch_address": "0x80220c",
+    "instruction": "cbz w8, 0x8022b4",
+    "fallthrough_address": "0x802210",
+    "retained_fallthrough_input_offset": "0x2bc"
+  },
+  "decision_reconstruction": "Entry block ends in an unconditional jump and is ineligible. The next candidate block is .Ltmp180; both original successors are explicit in both profiles. Primary A supports the swap; profile B rejects it. The source implementation returns Disagrees for the whole function before updating the layout.",
+  "limitations": [
+    "This proves a cross-training direction reversal for this candidate, not for every function counted as preserved-disagreement.",
+    "Whole-function preservation rejects the entire candidate; timing cannot isolate this one branch without an additional intervention.",
+    "Diagnostic gprof percentages do not equal measured-binary time shares."
+  ],
+  "evidence_sha256": {
+    "input.dis": "5133d175e661daf402d39b04318d9beabaf8698b0d6c9aca12292f72ee06b643",
+    "single-a.dis": "36ac98bc399d93d84599aa987d84dea38dc4bc0b3f993a547d2864d509bc3e9e",
+    "single-a.log": "78d4e8afa1ba61b34ce97e6b71068985b2220913a73de1b0b92f0a695a3d0ec7",
+    "guard-a.dis": "718faf0eb799a5028fe1418005c548dae59d61428f71e0bea3f6f5a98633d950",
+    "guard-a.log": "f3ea3c6f9379ccebbf0a1665f2377fdd790e68a540746810d52d2a11bc958de7",
+    "train-a.fdata": "a3132bf46550a2ee70bf7a19adc067d9d077ffc1903c255f07a9aa65225428ee",
+    "train-b.fdata": "0506cc28c1ad9a454a5fce7e99994157be2a873f21668746670959cda7bed460",
+    "zbench": "c3ca2c8ba0e7d5e05fb3a9cd1a60cf42bd0ae27c7548171f6252d63ed0a094c5",
+    "deflate-slow-dwarf.txt": "9d0086947f1c0bd092d57ef8113331de5a0403954d248a32b2b6f1454ecc4555"
+  }
+}

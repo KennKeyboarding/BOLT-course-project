@@ -1,0 +1,4 @@
+Verified 54 preparation outputs, 19 artifact hashes, and .text controls
+Verified concrete deflate_slow direction reversal and original/single/guard branch bytes
+Verified 672 timed outputs (576 formal), balanced order, paired statistics, and all intervals
+This is evidence consistency checking, not a new performance measurement or proof of benefit.

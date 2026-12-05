@@ -1,0 +1,37 @@
+{
+  "train-51-49": {
+    "zero_count": 5100,
+    "one_count": 4900,
+    "sum_once": 70800,
+    "sha256": "23435fe83796a4e2209f0a1fcc8a1f4741c0f209a6e333aae8ca9b64b01a1ae5",
+    "shuffle_seed": 20261119
+  },
+  "train-49-51": {
+    "zero_count": 4900,
+    "one_count": 5100,
+    "sum_once": 69200,
+    "sha256": "ff173d2d541285b111ff4e805c91df2f903413257bbcdf3f35c86728e8c847cf",
+    "shuffle_seed": 20261119
+  },
+  "train-95-5": {
+    "zero_count": 9500,
+    "one_count": 500,
+    "sum_once": 106000,
+    "sha256": "7573308d39c7500ae5fed21c9e6c55f1dbd7a84b9ebb08f2bb4eff39d5a25afc",
+    "shuffle_seed": 20261119
+  },
+  "test-51-49": {
+    "zero_count": 102000,
+    "one_count": 98000,
+    "sum_once": 1416000,
+    "sha256": "5f8fb6921e7a2e16e931174c24268b1c3c469885b04ea95232de1eeb5596f92c",
+    "shuffle_seed": 20261120
+  },
+  "test-49-51": {
+    "zero_count": 98000,
+    "one_count": 102000,
+    "sum_once": 1384000,
+    "sha256": "393bbdfc64869fe90b0510e7ee9b0d1d321ab68d93d63fdff52f41abdfaf897f",
+    "shuffle_seed": 20261120
+  }
+}

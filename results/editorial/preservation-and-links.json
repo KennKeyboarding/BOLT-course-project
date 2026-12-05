@@ -1,0 +1,26 @@
+{
+  "purpose": "Editorial revision and existing-data analysis only; no build or performance execution",
+  "previous_export": "outputs/bolt-layout-course-project-local-revision",
+  "previous_manifest_entries": 468,
+  "previous_files_unchanged": 455,
+  "expected_editorial_files_changed": [
+    "README.md",
+    "docs/figures/mixed-layout.png",
+    "docs/figures/mixed-layout.svg",
+    "docs/figures/mixed-runtime.png",
+    "docs/figures/mixed-runtime.svg",
+    "docs/figures/zlib-runtime.png",
+    "docs/figures/zlib-runtime.svg",
+    "docs/figures/zlib-tradeoff.png",
+    "docs/figures/zlib-tradeoff.svg",
+    "docs/local-revision.md",
+    "docs/report.md",
+    "experiments/real-zlib/README.md",
+    "scripts/plot_revision.py"
+  ],
+  "local_document_links_checked": 108,
+  "derived_analysis_sources_verified": 7,
+  "patch_sha256": "08167d0dd515ba6b5ebafd4b04df5bfaef39862ab130225c43a2253791fd5ef2",
+  "runtime_archive_sha256": "fa5f1b1df492d3e9e2f82f3013fef8edbf51bf5cc3270480c4d2eb8ae9bc9319",
+  "errors": []
+}

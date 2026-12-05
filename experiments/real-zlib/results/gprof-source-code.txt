@@ -1,0 +1,12 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  Ts/call  Ts/call  name    
+ 68.14      2.46     2.46                             longest_match
+ 14.40      2.98     0.52                             deflate_slow
+  8.86      3.30     0.32                             inflate_fast
+  5.54      3.50     0.20                             compress_block
+  1.66      3.56     0.06                             adler32_z
+  0.83      3.59     0.03                             main
+  0.55      3.61     0.02                             _init

@@ -1,0 +1,102 @@
+BOLT-INFO: Target architecture: aarch64
+BOLT-INFO: BOLT version: 9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: number of removed linker-inserted veneers: 0
+BOLT-INFO: 1 out of 12 functions in the binary (8.3%) have non-empty execution profile
+BOLT-INFO: 9 functions with profile could not be optimized
+BOLT-INFO: profile for 1 objects was ignored
+BOLT-INFO: profile quality metrics for the hottest 1 functions (reporting top 5% values): function CFG discontinuity 0.00%; call graph flow conservation gap 100.00%; CFG flow conservation gap 0.00% (weighted) 0.00% (worst); exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+BOLT-INFO: basic block reordering modified layout of 1 functions (100.00% of profiled, 4.00% of total)
+Binary Function "mixed_record" after reorder-blocks {
+  Number      : 10
+  State       : CFG constructed
+  Address     : 0x400ae0
+  Size        : 0x3c
+  MaxSize     : 0x3c
+  Offset      : 0xae0
+  Section     : .text
+  Orc Section : .local.text.mixed_record
+  LSDA        : 0x0
+  IsSimple    : 1
+  IsMultiEntry: 1
+  IsSplit     : 0
+  BB Count    : 6
+  Hash        : f7fe8efaf5166d06
+  Secondary Entry Points : .second/1, .first_zero/1, .second_zero/1
+  BB Layout   : .LBB00, .Ltmp1, .Ltmp2, .Ltmp3, .LFT0, .LFT1
+  Exec Count  : 20000
+  Sample Count: 60000
+  Profile Acc : 100.0%
+}
+.LBB00 (1 instructions, align : 1)
+  Entry Point
+  Exec Count : 20000
+  CFI State : 0
+    00000000: 	cbz	w0, .Ltmp1
+  Successors: .Ltmp1 (mispreds: 0, count: 12000), .LFT0 (mispreds: 0, count: 8000)
+  CFI State: 0
+
+.Ltmp1 (3 instructions, align : 1)
+  Secondary Entry Point: .first_zero/1
+  Exec Count : 24000
+  CFI State : 0
+  Predecessors: .LBB00
+    00000004: 	mov	w3, #0xfff1
+    00000008: 	mul	w2, w2, w3
+    0000000c: 	eor	w2, w2, w2, ror #7
+  Successors: .Ltmp2 (mispreds: 0, count: 12000)
+  CFI State: 0
+
+.Ltmp2 (1 instructions, align : 1)
+  Secondary Entry Point: .second/1
+  Exec Count : 40000
+  CFI State : 0
+  Predecessors: .LFT0, .Ltmp1
+    00000010: 	cbz	w1, .Ltmp3
+  Successors: .Ltmp3 (mispreds: 0, count: 19000), .LFT1 (mispreds: 0, count: 1000)
+  CFI State: 0
+
+.Ltmp3 (3 instructions, align : 1)
+  Secondary Entry Point: .second_zero/1
+  Exec Count : 38000
+  CFI State : 0
+  Predecessors: .Ltmp2
+    00000014: 	add	w0, w2, w2, lsl #1
+    00000018: 	eor	w0, w0, #0xaaaaaaaa
+    0000001c: 	ret
+  CFI State: 0
+
+.LFT0 (4 instructions, align : 1)
+  Exec Count : 8000
+  CFI State : 0
+  Predecessors: .LBB00
+    00000020: 	mov	w3, #0x101
+    00000024: 	mul	w2, w2, w3
+    00000028: 	eor	w2, w2, w2, ror #13
+    0000002c: 	b	.Ltmp2
+  Successors: .Ltmp2 (mispreds: 0, count: 8000)
+  CFI State: 0
+
+.LFT1 (3 instructions, align : 1)
+  Exec Count : 1000
+  CFI State : 0
+  Predecessors: .Ltmp2
+    00000030: 	add	w0, w2, w2, lsr #3
+    00000034: 	eor	w0, w0, #0x55555555
+    00000038: 	ret
+  CFI State: 0
+
+DWARF CFI Instructions:
+    <empty>
+End of Function "mixed_record"
+
+BOLT-INFO: 0 Functions were reordered by LoopInversionPass
+BOLT-INFO: Starting stub-insertion pass
+BOLT-INFO: Inserted 0 stubs in the hot area and 0 stubs in the cold area. Shared 0 times, iterated 1 times.
+BOLT-INFO: rewritten pac-ret DWARF info in 0 out of 25 functions (0.00%).
+BOLT-INFO: patched build-id (flipped first and last bits)
+BOLT-INFO: setting _end to 0x800244

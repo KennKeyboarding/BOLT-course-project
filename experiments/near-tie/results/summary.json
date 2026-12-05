@@ -1,0 +1,80 @@
+{
+  "started_beijing_time": "2026-11-19T12:24:47+08:00",
+  "finished_beijing_time": "2026-11-19T12:25:43+08:00",
+  "kernel": "6.8.0-147-generic",
+  "architecture": "aarch64",
+  "guest_cpu": 0,
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "pairs_per_input": 32,
+  "repetitions_per_run": 600,
+  "results": {
+    "test-51-49": {
+      "milliseconds": {
+        "layout-51-49": {
+          "median": 304.406313,
+          "q1": 296.26297925,
+          "q3": 309.88028125
+        },
+        "layout-49-51": {
+          "median": 304.66564600000004,
+          "q1": 302.726365,
+          "q3": 307.88580249999995
+        }
+      },
+      "percent_from_medians": 0.08519304262919469,
+      "paired_delta_percent": {
+        "median": 1.1932528220307437,
+        "q1": -0.701637415038528,
+        "q3": 2.998284332770152
+      },
+      "paired_median_bootstrap_95_percent": [
+        -0.47871063387552315,
+        2.596468472099011
+      ],
+      "batch_median_delta_percent": [
+        1.465221967902619,
+        0.0511688821578371
+      ],
+      "same_binary_delta_percent": {
+        "median": -0.13048706573171587,
+        "q1": -0.6334724052480561,
+        "q3": 0.301094663111956
+      },
+      "same_binary_median_absolute_percent": 0.37317388439171983
+    },
+    "test-49-51": {
+      "milliseconds": {
+        "layout-51-49": {
+          "median": 301.654125,
+          "q1": 298.98958350000004,
+          "q3": 307.4519375
+        },
+        "layout-49-51": {
+          "median": 304.086188,
+          "q1": 301.30090674999997,
+          "q3": 307.92797925
+        }
+      },
+      "percent_from_medians": 0.8062422484691689,
+      "paired_delta_percent": {
+        "median": -0.22326366418523036,
+        "q1": -1.0902526942932755,
+        "q3": 3.5999806285838156
+      },
+      "paired_median_bootstrap_95_percent": [
+        -0.4910798579947362,
+        2.3532661099475494
+      ],
+      "batch_median_delta_percent": [
+        0.5225007337335941,
+        -0.4910798579947362
+      ],
+      "same_binary_delta_percent": {
+        "median": -2.499769257891027,
+        "q1": -3.5208103690488963,
+        "q3": -1.8828744135592461
+      },
+      "same_binary_median_absolute_percent": 2.80098506298741
+    }
+  }
+}

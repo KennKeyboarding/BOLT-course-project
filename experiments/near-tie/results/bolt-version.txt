@@ -1,0 +1,11 @@
+LLVM (http://llvm.org/):
+  LLVM version 24.0.0git
+  Optimized build with assertions.
+BOLT revision 9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58
+
+  Registered Targets:
+    aarch64    - AArch64 (little endian)
+    aarch64_32 - AArch64 (little endian ILP32)
+    aarch64_be - AArch64 (big endian)
+    arm64      - ARM64 (little endian)
+    arm64_32   - ARM64 (little endian ILP32)

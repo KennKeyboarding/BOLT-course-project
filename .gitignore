@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+bolt-results.*/
+*.tar.gz
+llvm-source-cache/
+
+# Preserve the pinned workload source archive in Git.
+!experiments/real-zlib/vendor/zlib-1.3.1.tar.gz
+.DS_Store

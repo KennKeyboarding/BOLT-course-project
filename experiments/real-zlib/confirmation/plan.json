@@ -1,0 +1,44 @@
+{
+  "mode": "uniform-length-confirmation",
+  "factor": 5,
+  "metadata_sha256": {
+    "inputs.json": "a39353d04d3054faf1cf3d8e17b05498d538431d921bf35e99643adf2a91e71a",
+    "hashes.json": "e76e8ed7a12c5ccf676ac70b96b109fe202aef100e4d48bc9bbe38f146211a5a",
+    "rounds.json": "744ffc78cac3e37bdffbd8ba22e8f8df4d0fb275a72d05582336b6e2afe80b5b",
+    "source-plan.json": "c7b14b4e843cb6d3a3d8cc655b459f6e2d4d8904188a12c49ed5854c162da32c",
+    "source-summary.json": "be0d431a877f3294bc906a8038260b73de149684f03ef0887921b091c19e1431",
+    "source-rounds.json": "dd47f5d3b391b090188a77d8fc8b90fa5784b52ab6d9fb499bccad1a18a3dadf",
+    "source-calibration.json": "8587d90721d7a3013d7ad86d08fb6c15021a515a10435c04016e0e313d3c3c58"
+  },
+  "confirmation_plan_sha256": "bcde7a17ec92ae4c0e8cd53dac408032c6863f98edccfb49550e875e6e9ab00b",
+  "script_sha256": "cbd55a044d43503a82d3c3a17678a8b4f9a0c7bea3cf41396c7cabdb52ec5264",
+  "base_script_sha256": "928c229a4a0a6b79a167146ecbe025f5935a998fc7cde37f1ff37e5211b4362a",
+  "driver_sha256": "5c651404a97163a4026e83c606b73ee5fd137cbc35c3f2033fa1bb0bea265cf4",
+  "source_summary_sha256": "be0d431a877f3294bc906a8038260b73de149684f03ef0887921b091c19e1431",
+  "source_plan_sha256": "c7b14b4e843cb6d3a3d8cc655b459f6e2d4d8904188a12c49ed5854c162da32c",
+  "source_rounds_sha256": "dd47f5d3b391b090188a77d8fc8b90fa5784b52ab6d9fb499bccad1a18a3dadf",
+  "source_hashes_sha256": "e76e8ed7a12c5ccf676ac70b96b109fe202aef100e4d48bc9bbe38f146211a5a",
+  "revision": "9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58",
+  "tests": [
+    "access-log",
+    "source-code",
+    "telemetry",
+    "mixed-backup"
+  ],
+  "variants": [
+    "single-a",
+    "single-b",
+    "merged",
+    "guard-a",
+    "guard-b",
+    "none"
+  ],
+  "prepared_at": "2026-12-04T22:07:15+0800",
+  "source_directory": "/var/tmp/bolt-study/real-zlib",
+  "aa_checkpoints": [
+    4,
+    8,
+    12
+  ],
+  "aa_variant": "single-a"
+}

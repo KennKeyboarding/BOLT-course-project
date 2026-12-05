@@ -1,0 +1,272 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.19kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#3 resolve docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e done
+#3 CACHED
+
+#4 [context llvm-source] load .dockerignore
+#4 transferring llvm-source: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/ubuntu:24.04@sha256:73b999393d07f2bf65a40373778a44dc9a6d54ad7718d29247d8ff9413c4d6a8
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 197B done
+#6 DONE 0.0s
+
+#7 [upstream 1/4] FROM docker.io/library/ubuntu:24.04@sha256:73b999393d07f2bf65a40373778a44dc9a6d54ad7718d29247d8ff9413c4d6a8
+#7 resolve docker.io/library/ubuntu:24.04@sha256:73b999393d07f2bf65a40373778a44dc9a6d54ad7718d29247d8ff9413c4d6a8 done
+#7 DONE 0.0s
+
+#8 [context llvm-source] load from client
+#8 transferring llvm-source: 44B done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 41.61kB 0.0s done
+#9 DONE 0.0s
+
+#10 [upstream 2/4] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends     binutils build-essential ca-certificates clang cmake git libzstd-dev lld     ninja-build python3 zlib1g-dev && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [upstream 3/4] RUN --mount=type=bind,from=llvm-source,source=/llvm-project.tar.gz,target=/tmp/llvm-project.tar.gz     echo '75a802fed93977538cc7634ae1a050ef190ef9ea821a7c1d98f54e334f8548b7  /tmp/llvm-project.tar.gz' | sha256sum -c -     && mkdir /llvm-project     && tar -xzf /tmp/llvm-project.tar.gz --strip-components=1 -C /llvm-project        "llvm-project-9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58/llvm" "llvm-project-9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58/bolt"        "llvm-project-9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58/cmake" "llvm-project-9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58/third-party"        "llvm-project-9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58/libc"
+#11 CACHED
+
+#12 [upstream 4/4] RUN cmake -S /llvm-project/llvm -B /build -G Ninja     -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++     '-DCMAKE_CXX_FLAGS_RELEASE=-O1 -DNDEBUG' -DLLVM_USE_LINKER=lld     -DLLVM_PARALLEL_LINK_JOBS=1 -DLLVM_ENABLE_ASSERTIONS=ON     -DLLVM_ENABLE_PROJECTS=bolt -DLLVM_TARGETS_TO_BUILD=AArch64     -DLLVM_FORCE_VC_REVISION="9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58"     -DLLVM_FORCE_VC_REPOSITORY=https://github.com/llvm/llvm-project.git     -DLLVM_INCLUDE_DOCS=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF     -DBOLT_CLANG_EXE=/usr/bin/clang -DBOLT_LLD_EXE=/usr/bin/ld.lld     && cmake --build /build --target bolt-test-depends -j "6"     && /build/bin/llvm-bolt --version
+#12 CACHED
+
+#13 [patched 1/4] COPY patches/fallthrough-profile-agreement.patch /tmp/fallthrough-profile-agreement.patch
+#13 DONE 0.0s
+
+#14 [patched 2/4] RUN cd /llvm-project && git apply --check /tmp/fallthrough-profile-agreement.patch     && git apply /tmp/fallthrough-profile-agreement.patch     && cmake --build /build --target bolt-test-depends -j "6"
+#14 0.347 [0/1] Re-running CMake...
+#14 0.356 CMake Warning at CMakeLists.txt:4 (message):
+#14 0.356   Your CMake version is 3.28.3.  Starting with LLVM 24, the minimum version
+#14 0.356   of CMake required to build LLVM will become 3.31.0, and using an older
+#14 0.356   CMake will become an error.  Please upgrade your CMake to at least 3.31.0
+#14 0.356   now to avoid issues in the future.
+#14 0.356 
+#14 0.356 
+#14 0.397 -- bolt project is enabled
+#14 0.397 -- clang project is disabled
+#14 0.397 -- clang-tools-extra project is disabled
+#14 0.397 -- cross-project-tests project is disabled
+#14 0.397 -- lld project is disabled
+#14 0.398 -- lldb project is disabled
+#14 0.398 -- mlir project is disabled
+#14 0.398 -- polly project is disabled
+#14 0.398 -- flang project is disabled
+#14 0.398 -- libc project is disabled
+#14 0.398 -- compiler-rt project is disabled
+#14 0.406 -- Doxygen disabled.
+#14 0.467 -- Could NOT find LibLZMA (missing: LIBLZMA_LIBRARY LIBLZMA_INCLUDE_DIR LIBLZMA_HAS_AUTO_DECODER LIBLZMA_HAS_EASY_ENCODER LIBLZMA_HAS_LZMA_PRESET) 
+#14 0.469 -- Could NOT find LibXml2 (missing: LIBXML2_LIBRARY LIBXML2_INCLUDE_DIR) 
+#14 0.471 -- Could NOT find LibEdit (missing: LibEdit_INCLUDE_DIRS LibEdit_LIBRARIES) 
+#14 0.672 -- LLVM host triple: aarch64-unknown-linux-gnu
+#14 0.672 -- Native target architecture is AArch64
+#14 0.672 -- Threads enabled.
+#14 0.673 -- Ninja version: 1.11.1
+#14 0.674 -- Could NOT find OCaml (missing: OCAMLFIND OCAML_VERSION OCAML_STDLIB_PATH) 
+#14 0.675 -- Could NOT find OCaml (missing: OCAMLFIND OCAML_VERSION OCAML_STDLIB_PATH) 
+#14 0.675 -- OCaml bindings disabled.
+#14 0.675 -- LLVM default target triple: aarch64-unknown-linux-gnu
+#14 0.678 -- Building with -fPIC
+#14 0.679 -- Precompiled headers enabled.
+#14 1.008 -- Targeting AArch64
+#14 1.093 -- Not building UnicodeCharSetsGenerator because libxml2 is not available
+#14 1.114 CMake Warning at /llvm-project/bolt/CMakeLists.txt:3 (message):
+#14 1.114   Your CMake version is 3.28.3.  Starting with LLVM 24, the minimum version
+#14 1.114   of CMake required to build LLVM will become 3.31.0, and using an older
+#14 1.114   CMake will become an error.  Please upgrade your CMake to at least 3.31.0
+#14 1.114   now to avoid issues in the future.
+#14 1.114 
+#14 1.114 
+#14 1.114 -- Targeting AArch64 in llvm-bolt
+#14 1.116 -- Building BOLT runtime libraries for aarch64
+#14 1.256 -- Not building llvm-mt because libxml2 is not available
+#14 1.313 -- Registering ExampleIRTransforms as a pass plugin (static build: OFF)
+#14 1.360 -- Registering Bye as a pass plugin (static build: OFF)
+#14 2.385 -- Configuring done (2.0s)
+#14 3.276 -- Generating done (0.6s)
+#14 3.287 -- Build files have been written to: /build
+#14 3.648 [1/73] Performing build step for 'bolt_rt'
+#14 3.648 ninja: no work to do.
+#14 3.652 [2/73] No install step for 'bolt_rt'
+#14 3.672 [3/73] Completed 'bolt_rt'
+#14 4.242 [4/73] Building CXX object tools/llvm-config/CMakeFiles/llvm-config.dir/llvm-config.cpp.o
+#14 4.294 [5/73] Linking CXX executable bin/llvm-config
+#14 7.779 [6/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/AArch64RelaxationPass.cpp.o
+#14 7.838 [7/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/Aligner.cpp.o
+#14 7.887 [8/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/AllocCombiner.cpp.o
+#14 8.394 [9/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/CMOVConversion.cpp.o
+#14 8.631 [10/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/AsmDump.cpp.o
+#14 9.901 [11/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/BinaryPasses.cpp.o
+#14 10.57 [12/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/FixRISCVCallsPass.cpp.o
+#14 10.59 [13/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/FixRelaxationPass.cpp.o
+#14 11.15 [14/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/Hugify.cpp.o
+#14 11.88 [15/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/FrameOptimizer.cpp.o
+#14 12.13 [16/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/IdenticalCodeFolding.cpp.o
+#14 13.75 [17/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/Inliner.cpp.o
+#14 14.17 [18/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/Instrumentation.cpp.o
+#14 14.30 [19/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/IndirectCallPromotion.cpp.o
+#14 14.51 [20/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/JTFootprintReduction.cpp.o
+#14 14.86 [21/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/LoopInversionPass.cpp.o
+#14 16.35 [22/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/LongJmp.cpp.o
+#14 17.00 [23/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/PatchEntries.cpp.o
+#14 17.36 [24/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/MCF.cpp.o
+#14 17.38 [25/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/PLTCall.cpp.o
+#14 17.66 [26/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/PointerAuthCFIAnalyzer.cpp.o
+#14 18.63 [27/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/PAuthGadgetScanner.cpp.o
+#14 19.15 [28/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/PointerAuthCFIFixup.cpp.o
+#14 20.25 [29/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/ProfileQualityStats.cpp.o
+#14 20.92 [30/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/RISCVLongJmpPass.cpp.o
+#14 21.10 [31/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/RegReAssign.cpp.o
+#14 21.31 [32/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/ReorderFunctions.cpp.o
+#14 23.83 [33/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/ReorderData.cpp.o
+#14 26.61 [34/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/ThreeWayBranch.cpp.o
+#14 26.91 [35/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/TailDuplication.cpp.o
+#14 26.93 [36/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/SplitFunctions.cpp.o
+#14 27.09 [37/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/StokeInfo.cpp.o
+#14 27.18 [38/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/ShrinkWrapping.cpp.o
+#14 28.94 [39/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/ValidateInternalCalls.cpp.o
+#14 29.63 [40/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/ValidateMemRefs.cpp.o
+#14 29.89 [41/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/VeneerElimination.cpp.o
+#14 30.14 [42/73] Building CXX object tools/bolt/lib/Passes/CMakeFiles/LLVMBOLTPasses.dir/RetpolineInsertion.cpp.o
+#14 31.53 [43/73] Building CXX object tools/bolt/lib/Profile/CMakeFiles/LLVMBOLTProfile.dir/DataReader.cpp.o
+#14 33.19 [44/73] Building CXX object tools/bolt/lib/Profile/CMakeFiles/LLVMBOLTProfile.dir/YAMLProfileReader.cpp.o
+#14 33.37 [45/73] Building CXX object tools/bolt/lib/Profile/CMakeFiles/LLVMBOLTProfile.dir/DataAggregator.cpp.o
+#14 33.49 [46/73] Building CXX object tools/bolt/lib/Rewrite/CMakeFiles/LLVMBOLTRewrite.dir/BoltDiff.cpp.o
+#14 33.66 [47/73] Building CXX object tools/bolt/lib/Profile/CMakeFiles/LLVMBOLTProfile.dir/YAMLProfileWriter.cpp.o
+#14 33.72 [48/73] Linking CXX static library lib/libLLVMBOLTProfile.a
+#14 33.77 [49/73] Building CXX object tools/bolt/lib/Rewrite/CMakeFiles/LLVMBOLTRewrite.dir/BinaryPassManager.cpp.o
+#14 33.79 [50/73] Linking CXX static library lib/libLLVMBOLTPasses.a
+#14 34.16 [51/73] Linking CXX executable bin/llvm-bat-dump
+#14 36.84 [52/73] Building CXX object tools/bolt/tools/heatmap/CMakeFiles/llvm-bolt-heatmap.dir/heatmap.cpp.o
+#14 37.05 [53/73] Building CXX object tools/bolt/lib/Rewrite/CMakeFiles/LLVMBOLTRewrite.dir/ExecutableFileMemoryManager.cpp.o
+#14 37.71 [54/73] Building CXX object tools/bolt/tools/driver/CMakeFiles/llvm-bolt.dir/llvm-bolt.cpp.o
+#14 38.04 [55/73] Building CXX object tools/bolt/lib/Rewrite/CMakeFiles/LLVMBOLTRewrite.dir/MachORewriteInstance.cpp.o
+#14 38.24 [56/73] Building CXX object tools/bolt/lib/Rewrite/CMakeFiles/LLVMBOLTRewrite.dir/DWARFRewriter.cpp.o
+#14 38.91 [57/73] Building CXX object tools/bolt/tools/binary-analysis/CMakeFiles/llvm-bolt-binary-analysis.dir/binary-analysis.cpp.o
+#14 39.86 [58/73] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/BinaryContext.cpp.o
+#14 42.41 [59/73] Building CXX object tools/bolt/unittests/Profile/CMakeFiles/ProfileTests.dir/DataAggregator.cpp.o
+#14 42.75 [60/73] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/MemoryMaps.cpp.o
+#14 43.18 [61/73] Building CXX object tools/bolt/unittests/Profile/CMakeFiles/ProfileTests.dir/PerfSpeEvents.cpp.o
+#14 44.71 [62/73] Building CXX object tools/bolt/unittests/Profile/CMakeFiles/ProfileTests.dir/PerfScripts.cpp.o
+#14 45.32 [63/73] Linking CXX executable tools/bolt/unittests/Profile/ProfileTests
+#14 45.49 [64/73] Building CXX object tools/bolt/unittests/Core/CMakeFiles/CoreTests.dir/MCPlusBuilder.cpp.o
+#14 46.64 [65/73] Building CXX object tools/bolt/lib/Rewrite/CMakeFiles/LLVMBOLTRewrite.dir/RewriteInstance.cpp.o
+#14 46.69 [66/73] Linking CXX static library lib/libLLVMBOLTRewrite.a
+#14 46.95 [67/73] Linking CXX executable bin/llvm-bolt
+#14 47.17 [68/73] Linking CXX executable bin/llvm-bolt-heatmap
+#14 47.37 [69/73] Linking CXX executable bin/llvm-bolt-binary-analysis
+#14 47.56 [70/73] Linking CXX executable tools/bolt/unittests/Core/CoreTests
+#14 48.76 [71/73] Building CXX object tools/bolt/unittests/Passes/CMakeFiles/PassTests.dir/PointerAuthCFIFixup.cpp.o
+#14 48.86 [72/73] Building CXX object tools/bolt/unittests/Passes/CMakeFiles/PassTests.dir/LivenessAnalysis.cpp.o
+#14 49.22 [73/73] Linking CXX executable tools/bolt/unittests/Passes/PassTests
+#14 DONE 49.5s
+
+#15 [patched 3/4] RUN /build/bin/llvm-lit -sv /build/tools/bolt/test     --filter='AArch64/(reorder-blocks-profile-agreement\.s|pacret-cfi-reorder\.s|edge-weight-estimation-fixes\.s|basic-instrumentation\.test)$'     > /bolt-tests.log 2>&1 || { cat /bolt-tests.log; exit 1; }
+#15 DONE 0.6s
+
+#16 [patched 4/4] RUN cat /bolt-tests.log
+#16 0.102 llvm-lit: /llvm-project/bolt/test/lit.cfg.py:63: warning: Setting a timeout per test not supported. Requires the Python psutil module but it could not be found. Try installing it via pip or via your operating system's package manager. Some tests will be skipped.
+#16 0.102 llvm-lit: /llvm-project/llvm/utils/lit/lit/llvm/config.py:578: note: using clang: /usr/bin/clang
+#16 0.102 llvm-lit: /llvm-project/llvm/utils/lit/lit/llvm/config.py:578: note: using ld.lld: /usr/bin/ld.lld
+#16 0.102 -- Testing: 4 of 771 tests, 4 workers --
+#16 0.102 Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90.. 
+#16 0.102 
+#16 0.102 1 warning(s) in tests
+#16 0.102 
+#16 0.102 Testing Time: 0.28s
+#16 0.102 
+#16 0.102 Total Discovered Tests: 754
+#16 0.102   Excluded: 750 (99.47%)
+#16 0.102   Passed  :   4 (0.53%)
+#16 DONE 0.1s
+
+#17 [workloads 1/3] COPY workloads/ /workloads/
+#17 DONE 0.0s
+
+#18 [workloads 2/3] COPY experiments/near-tie/dispatch.S /workloads/dispatch.S
+#18 DONE 0.0s
+
+#19 [workloads 3/3] RUN mkdir /workload-bin     && clang -O2 -fno-pie -no-pie -Wl,--emit-relocs -DDISPATCH_PROBE        /workloads/stream.c /workloads/dispatch.S -o /workload-bin/probe     && clang -O2 -fno-pie -no-pie -Wl,--emit-relocs        /workloads/stream.c /workloads/record_mix.S -o /workload-bin/record-mix     && clang --version > /workload-bin/compiler.txt
+#19 DONE 0.2s
+
+#20 [stage-4  3/13] COPY --from=upstream /build/bin/llvm-bolt /opt/bolt/upstream/bin/llvm-bolt
+#20 CACHED
+
+#21 [stage-4  4/13] COPY --from=patched /build/bin/llvm-bolt /opt/bolt/modified/bin/llvm-bolt
+#21 CACHED
+
+#22 [stage-4  5/13] COPY --from=patched /build/lib/libbolt_rt_instr.a /opt/bolt/modified/lib/libbolt_rt_instr.a
+#22 CACHED
+
+#23 [stage-4  2/13] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends     binutils libstdc++6 libzstd1 python3 zlib1g && rm -rf /var/lib/apt/lists/*
+#23 CACHED
+
+#24 [stage-4  6/13] COPY --from=patched /llvm-project/llvm/LICENSE.TXT /opt/bolt/LICENSE.TXT
+#24 CACHED
+
+#25 [stage-4  7/13] COPY --from=patched /bolt-tests.log /opt/course/bolt-tests.log
+#25 DONE 0.0s
+
+#26 [stage-4  8/13] COPY --from=workloads /workload-bin/ /opt/course/bin/
+#26 DONE 0.0s
+
+#27 [stage-4  9/13] COPY workloads/ /opt/course/workloads/
+#27 DONE 0.0s
+
+#28 [stage-4 10/13] COPY experiments/near-tie/dispatch.S /opt/course/workloads/dispatch.S
+#28 DONE 0.0s
+
+#29 [stage-4 11/13] COPY patches/fallthrough-profile-agreement.patch /opt/course/fallthrough-profile-agreement.patch
+#29 DONE 0.0s
+
+#30 [stage-4 12/13] COPY scripts/experiment.py /opt/course/scripts/experiment.py
+#30 DONE 0.0s
+
+#31 [stage-4 13/13] RUN /opt/bolt/modified/bin/llvm-bolt --version && /opt/bolt/upstream/bin/llvm-bolt --version
+#31 0.145 LLVM (http://llvm.org/):
+#31 0.145   LLVM version 24.0.0git
+#31 0.145   Optimized build with assertions.
+#31 0.145 BOLT revision 9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58
+#31 0.145 
+#31 0.145   Registered Targets:
+#31 0.145     aarch64    - AArch64 (little endian)
+#31 0.145     aarch64_32 - AArch64 (little endian ILP32)
+#31 0.145     aarch64_be - AArch64 (big endian)
+#31 0.145     arm64      - ARM64 (little endian)
+#31 0.145     arm64_32   - ARM64 (little endian ILP32)
+#31 0.154 LLVM (http://llvm.org/):
+#31 0.154   LLVM version 24.0.0git
+#31 0.154   Optimized build with assertions.
+#31 0.154 BOLT revision 9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58
+#31 0.154 
+#31 0.154   Registered Targets:
+#31 0.154     aarch64    - AArch64 (little endian)
+#31 0.154     aarch64_32 - AArch64 (little endian ILP32)
+#31 0.154     aarch64_be - AArch64 (big endian)
+#31 0.154     arm64      - ARM64 (little endian)
+#31 0.154     arm64_32   - ARM64 (little endian ILP32)
+#31 DONE 0.2s
+
+#32 exporting to image
+#32 exporting layers
+#32 exporting layers 0.2s done
+#32 exporting manifest sha256:10e096ea97b54132618a05fb5138b4356be772dbae966d40a1c39185cac8be8b done
+#32 exporting config sha256:a34f35ad10b97e92394effd5dbd31a5b5737939e83bac8fc22137dcbfc561fef 0.0s done
+#32 exporting attestation manifest sha256:acda2d8a56d4327bea0ca7d0a444230e1ed3d89ef5a969b9b352469df719a855 done
+#32 exporting manifest list sha256:bbb5bfe9038f1cd158613425b0dcd23a877996e916d30e616788a2d17406acfd done
+#32 naming to docker.io/library/bolt-layout-course-project:2026 done
+#32 unpacking to docker.io/library/bolt-layout-course-project:2026 0.0s done
+#32 DONE 0.2s
+sha256:bbb5bfe9038f1cd158613425b0dcd23a877996e916d30e616788a2d17406acfd linux/arm64 88682645

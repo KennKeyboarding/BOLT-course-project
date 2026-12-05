@@ -1,0 +1,3 @@
+# Preserve unified-diff context and unedited experimental logs.
+*.patch -whitespace
+results/** -whitespace

@@ -1,0 +1,7 @@
+BOLT-WARNING: ignoring symbol _bss_end__ at 0x410170, which lies outside .text
+BOLT-WARNING: ignoring symbol __bss_start__ at 0x410170, which lies outside .text
+BOLT-WARNING: ignoring symbol __bss_end__ at 0x410170, which lies outside .text
+BOLT-WARNING: ignoring symbol __bss_start at 0x410170, which lies outside .text
+BOLT-WARNING: ignoring symbol __end__ at 0x410170, which lies outside .text
+BOLT-WARNING: ignoring symbol _edata at 0x410170, which lies outside .text
+BOLT-WARNING: ignoring symbol _end at 0x410170, which lies outside .text

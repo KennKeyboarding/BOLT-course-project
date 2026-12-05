@@ -1,0 +1,206 @@
+BOLT-INFO: Target architecture: aarch64
+BOLT-INFO: BOLT version: 9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-WARNING: debug info will be stripped from the binary. Use -update-debug-sections to keep it.
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-WARNING: ignoring symbol $d.9 at 0x40ff28, which lies outside .eh_frame
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: number of removed linker-inserted veneers: 0
+BOLT-INFO: 1 out of 89 functions in the binary (1.1%) have non-empty execution profile
+BOLT-INFO: 40 functions with profile could not be optimized
+BOLT-INFO: profile for 1 objects was ignored
+BOLT-INFO: profile quality metrics for the hottest 1 functions (reporting top 5% values): function CFG discontinuity 0.00%; call graph flow conservation gap 100.00%; CFG flow conservation gap 0.00% (weighted) 0.00% (worst); exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=0, preserved-missing-counts=1, skipped-no-swap=0
+BOLT-INFO: basic block reordering modified layout of 0 functions (0.00% of profiled, 0.00% of total)
+Binary Function "compress2" after reorder-blocks {
+  Number      : 10
+  State       : CFG constructed
+  Address     : 0x400c54
+  Size        : 0xf8
+  MaxSize     : 0xf8
+  Offset      : 0xc54
+  Section     : .text
+  Orc Section : .local.text.compress2
+  LSDA        : 0x0
+  IsSimple    : 1
+  IsMultiEntry: 0
+  IsSplit     : 0
+  BB Count    : 9
+  Hash        : b594ff14f7bc7a13
+  CFI Instrs  : 18
+  BB Layout   : .LBB00, .LFT0, .Ltmp5, .Ltmp6, .LFT1, .Ltmp2, .Ltmp3, .Ltmp4, .Ltmp1
+  Exec Count  : 1
+  Sample Count: 9
+  Profile Acc : 100.0%
+}
+.LBB00 (30 instructions, align : 1)
+  Entry Point
+  Exec Count : 1
+  CFI State : 0
+    00000000: 	sub	sp, sp, #0xb0
+    00000004: 	!CFI	$0	; OpDefCfaOffset 176
+    00000004: 	stp	x29, x30, [sp, #0x70]
+    00000008: 	str	x23, [sp, #0x80]
+    0000000c: 	stp	x22, x21, [sp, #0x90]
+    00000010: 	stp	x20, x19, [sp, #0xa0]
+    00000014: 	add	x29, sp, #0x70
+    00000018: 	!CFI	$1	; OpDefCfa Reg29 64
+    00000018: 	!CFI	$2	; OpOffset Reg19 -8
+    00000018: 	!CFI	$3	; OpOffset Reg20 -16
+    00000018: 	!CFI	$4	; OpOffset Reg21 -24
+    00000018: 	!CFI	$5	; OpOffset Reg22 -32
+    00000018: 	!CFI	$6	; OpOffset Reg23 -48
+    00000018: 	!CFI	$7	; OpOffset Reg30 -56
+    00000018: 	!CFI	$8	; OpOffset Reg29 -64
+    00000018: 	mov	x20, x3
+    0000001c: 	mov	x21, x2
+    00000020: 	mov	x19, x1
+    00000024: 	mov	x22, x0
+    00000028: 	ldr	x23, [x1]
+    0000002c: 	str	xzr, [x1]
+    00000030: 	adrp	x2, SYMBOLat0x40bfb1
+    00000034: 	add	x2, x2, :lo12:SYMBOLat0x40bfb1
+    00000038: 	mov	x0, sp
+    0000003c: 	mov	w1, w4
+    00000040: 	mov	w3, #0x70
+    00000044: 	stp	xzr, xzr, [sp, #0x48]
+    00000048: 	str	xzr, [sp, #0x40]
+    0000004c: 	bl	deflateInit_ # Count: 1
+    00000050: 	cbnz	w0, .Ltmp1
+  Successors: .Ltmp1 (mispreds: 0, count: 0), .LFT0 (mispreds: 0, count: 1)
+  CFI State: 9
+
+.LFT0 (7 instructions, align : 1)
+  Exec Count : 1
+  CFI State : 9
+  Predecessors: .LBB00
+    00000054: 	mov	w8, wzr
+    00000058: 	str	x22, [sp, #0x18]
+    0000005c: 	str	wzr, [sp, #0x20]
+    00000060: 	str	x21, [sp]
+    00000064: 	mov	w21, #-0x1
+    00000068: 	str	wzr, [sp, #0x8]
+    0000006c: 	cbz	w8, .Ltmp2
+  Successors: .Ltmp2 (mispreds: 0, count: 1), .Ltmp5 (mispreds: 0, count: 0)
+  CFI State: 9
+
+.Ltmp5 (2 instructions, align : 1)
+  Exec Count : 0
+  CFI State : 9
+  Predecessors: .LFT1, .LFT0
+    00000070: 	ldr	w8, [sp, #0x8]
+    00000074: 	cbz	w8, .Ltmp3
+  Successors: .Ltmp3 (mispreds: 0, count: 0), .Ltmp6 (mispreds: 0, count: 0)
+  CFI State: 9
+
+.Ltmp6 (6 instructions, align : 1)
+  Exec Count : 1
+  CFI State : 9
+  Predecessors: .Ltmp2, .Ltmp3, .Ltmp5
+    00000078: 	cmp	x20, #0x0
+    0000007c: 	mov	x0, sp
+    00000080: 	cset	w8, eq
+    00000084: 	lsl	w1, w8, #2
+    00000088: 	bl	deflate # Count: 1
+    0000008c: 	cbnz	w0, .Ltmp4
+  Successors: .Ltmp4 (mispreds: 0, count: 1), .LFT1 (mispreds: 0, count: 0)
+  CFI State: 9
+
+.LFT1 (2 instructions, align : 1)
+  Exec Count : 0
+  CFI State : 9
+  Predecessors: .Ltmp6
+    00000090: 	ldr	w8, [sp, #0x20]
+    00000094: 	cbnz	w8, .Ltmp5
+  Successors: .Ltmp5 (mispreds: 0, count: 0), .Ltmp2 (mispreds: 0, count: 0)
+  CFI State: 9
+
+.Ltmp2 (6 instructions, align : 1)
+  Exec Count : 1
+  CFI State : 9
+  Predecessors: .LFT0, .LFT1
+    00000098: 	cmp	x23, x21
+    0000009c: 	csel	x8, x23, x21, lo
+    000000a0: 	sub	x23, x23, x8
+    000000a4: 	str	w8, [sp, #0x20]
+    000000a8: 	ldr	w8, [sp, #0x8]
+    000000ac: 	cbnz	w8, .Ltmp6
+  Successors: .Ltmp6 (mispreds: 0, count: 0), .Ltmp3 (mispreds: 0, count: 1)
+  CFI State: 9
+
+.Ltmp3 (5 instructions, align : 1)
+  Exec Count : 1
+  CFI State : 9
+  Predecessors: .Ltmp5, .Ltmp2
+    000000b0: 	cmp	x20, x21
+    000000b4: 	csel	x8, x20, x21, lo
+    000000b8: 	sub	x20, x20, x8
+    000000bc: 	str	w8, [sp, #0x8]
+    000000c0: 	b	.Ltmp6
+  Successors: .Ltmp6 (mispreds: 0, count: 1)
+  CFI State: 9
+
+.Ltmp4 (8 instructions, align : 1)
+  Exec Count : 1
+  CFI State : 9
+  Predecessors: .Ltmp6
+    000000c4: 	ldr	x8, [sp, #0x28]
+    000000c8: 	str	x8, [x19]
+    000000cc: 	mov	w19, w0
+    000000d0: 	mov	x0, sp
+    000000d4: 	bl	deflateEnd # Count: 1
+    000000d8: 	cmp	w19, #0x1
+    000000dc: 	csel	w0, wzr, w19, eq
+    000000e0: 	!CFI	$9	; OpDefCfa Reg31 176
+  Successors: .Ltmp1 (mispreds: 0, count: 1)
+  CFI State: 10
+
+.Ltmp1 (14 instructions, align : 1)
+  Exec Count : 1
+  CFI State : 10
+  Predecessors: .LBB00, .Ltmp4
+    000000e0: 	ldp	x20, x19, [sp, #0xa0]
+    000000e4: 	ldr	x23, [sp, #0x80]
+    000000e8: 	ldp	x22, x21, [sp, #0x90]
+    000000ec: 	ldp	x29, x30, [sp, #0x70]
+    000000f0: 	add	sp, sp, #0xb0
+    000000f4: 	!CFI	$10	; OpDefCfaOffset 0
+    000000f4: 	!CFI	$11	; OpRestore Reg19
+    000000f4: 	!CFI	$12	; OpRestore Reg20
+    000000f4: 	!CFI	$13	; OpRestore Reg21
+    000000f4: 	!CFI	$14	; OpRestore Reg22
+    000000f4: 	!CFI	$15	; OpRestore Reg23
+    000000f4: 	!CFI	$16	; OpRestore Reg30
+    000000f4: 	!CFI	$17	; OpRestore Reg29
+    000000f4: 	ret
+  CFI State: 18
+
+DWARF CFI Instructions:
+    0:	OpDefCfaOffset 176
+    1:	OpDefCfa Reg29 64
+    2:	OpOffset Reg19 -8
+    3:	OpOffset Reg20 -16
+    4:	OpOffset Reg21 -24
+    5:	OpOffset Reg22 -32
+    6:	OpOffset Reg23 -48
+    7:	OpOffset Reg30 -56
+    8:	OpOffset Reg29 -64
+    9:	OpDefCfa Reg31 176
+    10:	OpDefCfaOffset 0
+    11:	OpRestore Reg19
+    12:	OpRestore Reg20
+    13:	OpRestore Reg21
+    14:	OpRestore Reg22
+    15:	OpRestore Reg23
+    16:	OpRestore Reg30
+    17:	OpRestore Reg29
+End of Function "compress2"
+
+BOLT-INFO: 0 Functions were reordered by LoopInversionPass
+BOLT-INFO: Starting stub-insertion pass
+BOLT-INFO: Inserted 0 stubs in the hot area and 0 stubs in the cold area. Shared 0 times, iterated 1 times.
+BOLT-INFO: rewritten pac-ret DWARF info in 0 out of 105 functions (0.00%).
+BOLT-INFO: patched build-id (flipped first and last bits)
+BOLT-INFO: setting _end to 0x801168

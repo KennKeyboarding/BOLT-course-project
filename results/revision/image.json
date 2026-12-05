@@ -1,0 +1,32 @@
+{
+  "tag": "bolt-layout-course-project:local-20261204",
+  "id": "sha256:269f78e4de86bc5f8adac6b7e949ea122cbb8102194b11e62be0d1e187e9e1cf",
+  "architecture": "arm64",
+  "os": "linux",
+  "image_size_bytes": 135287349,
+  "archive": "delivery/bolt-layout-course-project-local-arm64.tar.gz",
+  "archive_bytes": 134134918,
+  "archive_sha256": "fa5f1b1df492d3e9e2f82f3013fef8edbf51bf5cc3270480c4d2eb8ae9bc9319",
+  "base_commit": "9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58",
+  "patch_sha256": "08167d0dd515ba6b5ebafd4b04df5bfaef39862ab130225c43a2253791fd5ef2",
+  "built_and_saved_locally": true,
+  "tag_removed_and_archive_reloaded": true,
+  "fresh_offline_container_verified": true,
+  "revision_checks": 117,
+  "recollected_profiles": [
+    {
+      "case": "recollect",
+      "input": "train-a",
+      "profile_sha256": "a3132bf46550a2ee70bf7a19adc067d9d077ffc1903c255f07a9aa65225428ee",
+      "matches_saved": true
+    },
+    {
+      "case": "recollect",
+      "input": "train-b",
+      "profile_sha256": "0506cc28c1ad9a454a5fce7e99994157be2a873f21668746670959cda7bed460",
+      "matches_saved": true
+    }
+  ],
+  "published": false,
+  "created_at": "2026-12-04T22:37:59.036530+08:00"
+}

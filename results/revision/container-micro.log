@@ -1,0 +1,6 @@
+probe: zero -> one (preserved-disagreement=1)
+disagreement: zero -> one (preserved-disagreement=1)
+agreement: zero -> zero (accepted=1)
+tie: zero -> one (preserved-disagreement=1)
+no-swap: one -> one (skipped-no-swap=1)
+Verified outputs and wrote results to /results/micro

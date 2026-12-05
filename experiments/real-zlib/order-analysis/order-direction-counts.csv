@@ -1,0 +1,9 @@
+stage,comparison,input_batch_cells,opposite_order_median_sign_cells,both_negative_cells,both_positive_cells,contains_zero_median_cells
+initial,guard-a/single-a,8,3,1,4,0
+initial,guard-b/single-b,8,2,4,2,0
+initial,guard-a/merged,8,4,2,2,0
+initial,guard-b/merged,8,2,2,4,0
+confirmation,guard-a/single-a,8,3,4,1,0
+confirmation,guard-b/single-b,8,3,2,3,0
+confirmation,guard-a/merged,8,6,0,2,0
+confirmation,guard-b/merged,8,3,2,3,0

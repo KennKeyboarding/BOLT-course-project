@@ -1,0 +1,26 @@
+
+/results/no-swap/a-upstream:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .bolt.org.text:
+
+Disassembly of section .fini:
+
+Disassembly of section .text:
+
+0000000000800000 <record_mix>:
+  800000:	340000c0 	cbz	w0, 800018 <record_mix+0x18>
+  800004:	52802022 	mov	w2, #0x101                 	// #257
+  800008:	1b027c22 	mul	w2, w1, w2
+  80000c:	4ac13442 	eor	w2, w2, w1, ror #13
+  800010:	0b410c40 	add	w0, w2, w1, lsr #3
+  800014:	d65f03c0 	ret
+  800018:	529ffe22 	mov	w2, #0xfff1                	// #65521
+  80001c:	1b027c22 	mul	w2, w1, w2
+  800020:	4ac11c42 	eor	w2, w2, w1, ror #7
+  800024:	0b010440 	add	w0, w2, w1, lsl #1
+  800028:	d65f03c0 	ret

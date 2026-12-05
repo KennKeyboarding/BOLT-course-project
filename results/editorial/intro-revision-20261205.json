@@ -1,0 +1,20 @@
+{
+  "revision_date": "2026-12-05",
+  "scope": "Abstract, chapter-one narrative, moving record_mix to chapter 3, references and submission wording only",
+  "comparison_export": "bolt-layout-course-project-report-revised",
+  "previous_manifest_entries": 493,
+  "files_unchanged": 489,
+  "changed_documents": [
+    "README.md",
+    "docs/local-revision.md",
+    "docs/report.md",
+    "docs/submission-note.md"
+  ],
+  "local_links_checked": 77,
+  "benchmarks_executed": 0,
+  "builds_executed": 0,
+  "github_published": false,
+  "report_sha256": "a2d06b9090e78962f875f1ead686ef91ac2813a069d1e2c938b2fd30787bbe79",
+  "preserved_patch_and_image": true,
+  "errors": []
+}

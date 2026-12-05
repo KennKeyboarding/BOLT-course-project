@@ -1,0 +1,20 @@
+
+layout-51-49:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .bolt.org.text:
+
+Disassembly of section .fini:
+
+Disassembly of section .text:
+
+0000000000800000 <probe_dispatch>:
+  800000:	35000060 	cbnz	w0, 80000c <probe_dispatch+0xc>
+  800004:	52800160 	mov	w0, #0xb                   	// #11
+  800008:	d65f03c0 	ret
+  80000c:	52800060 	mov	w0, #0x3                   	// #3
+  800010:	d65f03c0 	ret

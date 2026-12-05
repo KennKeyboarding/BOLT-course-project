@@ -1,0 +1,44 @@
+{
+  "batch": 2,
+  "cpu": 0,
+  "started_beijing": "2026-12-04T22:04:45.035068+08:00",
+  "finished_beijing": "2026-12-04T22:06:36.323101+08:00",
+  "pairs_per_comparison_input": 16,
+  "rounds": 1000,
+  "comparisons": [
+    [
+      "primary-a-toggle",
+      "a-off",
+      "a-on"
+    ],
+    [
+      "primary-b-toggle",
+      "b-off",
+      "b-on"
+    ],
+    [
+      "lost-second-opportunity",
+      "b-off",
+      "a-on"
+    ],
+    [
+      "versus-no-reorder",
+      "none-a",
+      "a-on"
+    ],
+    [
+      "versus-merged",
+      "merged",
+      "a-on"
+    ]
+  ],
+  "inputs": [
+    "test-original-first",
+    "test-alternate-first",
+    "test-second-reversed"
+  ],
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "all_output_checks_passed": true,
+  "measurement_script_sha256": "3189a8e157cd5be3af8bf1c1ea5c3c305f2eb19012b653f5e58a01b7f48780d5",
+  "binary_and_input_hashes_verified": true
+}

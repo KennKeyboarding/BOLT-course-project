@@ -1,0 +1,456 @@
+{
+  "input_elf_sha256": "b608c8cea56ca037f3f68cee8a978b7421bf7705fb642fd95359b81772a7c127",
+  "original": {
+    "first": "one",
+    "second": "one"
+  },
+  "source_files_sha256": {
+    "driver.c": "f9153ceb196958e1b8cad3350321b4507a8aed2bc6534528fad5a517da7f016c",
+    "kernel.S": "a851b449196ae8153f081e21238fdc4e9fd54ac11c606003edc6b5e5405bddb1",
+    "prepare.py": "8c36c5240706eafd9a8bbaf35e43f1132e840f070a1d1d245f9e9c11792f63eb",
+    "PLAN.md": "a7a282b65b297f253156828ad980b3a6fc631736eea06adcf1d2d8af4bfdb015"
+  },
+  "datasets": {
+    "train-a": {
+      "records": 20000,
+      "first_zero": 12000,
+      "second_zero": 19000,
+      "seed": 2026120401,
+      "sum_once": 42709030864965,
+      "sha256": "ef920e08750a46cd715924fc789f50cec6fb963e86c74b3bc16c8407be3774ef"
+    },
+    "train-b": {
+      "records": 20000,
+      "first_zero": 8000,
+      "second_zero": 18000,
+      "seed": 2026120402,
+      "sum_once": 42480371168188,
+      "sha256": "4a8ac7ff50451d7fb1b84a2f26a22cfc9130f0d18f3f79c710b7ec6b94f0e272"
+    },
+    "test-original-first": {
+      "records": 80000,
+      "first_zero": 36000,
+      "second_zero": 74400,
+      "seed": 2026120411,
+      "sum_once": 171364647121943,
+      "sha256": "35c07e8725ad18898030191483d52d966e9514f5b36fbb47a985ef84ca6dc94a"
+    },
+    "test-alternate-first": {
+      "records": 80000,
+      "first_zero": 64000,
+      "second_zero": 74400,
+      "seed": 2026120412,
+      "sum_once": 171156061122929,
+      "sha256": "aca98468bf28c8db87972d4a77c60ea255d0c2bf87178502608af114deb7bfe2"
+    },
+    "test-second-reversed": {
+      "records": 80000,
+      "first_zero": 36000,
+      "second_zero": 12000,
+      "seed": 2026120413,
+      "sum_once": 165437798543392,
+      "sha256": "0ce759ef0c8e70e181a4d4c6fbf76237b3bfa8da6d49d659e5353625c9efe939"
+    }
+  },
+  "profiles": {
+    "train-a": {
+      "sha256": "0d4ff21d55c668f218aea9ad07dd34c68ad505c090e40c74007d1a073712af8b",
+      "edges": {
+        "0->14": 12000,
+        "0->4": 8000,
+        "10->20": 8000,
+        "1c->20": 12000,
+        "20->30": 19000,
+        "20->24": 1000
+      }
+    },
+    "train-b": {
+      "sha256": "dc86cd32de36d729c773cec96abb531476280a20708411fcc506b5e9e51145d2",
+      "edges": {
+        "0->14": 8000,
+        "0->4": 12000,
+        "10->20": 12000,
+        "1c->20": 8000,
+        "20->30": 18000,
+        "20->24": 2000
+      }
+    }
+  },
+  "upstream_off_text_equal": {
+    "a": true,
+    "b": true
+  },
+  "none_a_b_text_equal": true,
+  "original_code": {
+    "semantic_block_order": [
+      "first-branch",
+      "first-one",
+      "first-zero",
+      "second-branch",
+      "second-one",
+      "second-zero"
+    ],
+    "instructions": [
+      "cbz\tw0, 400af4 <.first_zero>",
+      "mov\tw3, #0x101                 \t// #257",
+      "mul\tw2, w2, w3",
+      "eor\tw2, w2, w2, ror #13",
+      "b\t400b00 <.second>",
+      "mov\tw3, #0xfff1                \t// #65521",
+      "mul\tw2, w2, w3",
+      "eor\tw2, w2, w2, ror #7",
+      "cbz\tw1, 400b10 <.second_zero>",
+      "add\tw0, w2, w2, lsr #3",
+      "eor\tw0, w0, #0x55555555",
+      "ret",
+      "add\tw0, w2, w2, lsl #1",
+      "eor\tw0, w0, #0xaaaaaaaa",
+      "ret"
+    ],
+    "unconditional_branch_count": 1,
+    "instruction_count": 15
+  },
+  "a_on_none_text_equal": true,
+  "b_on_off_text_equal": true,
+  "layouts": {
+    "a-upstream": {
+      "fallthrough": {
+        "first": "zero",
+        "second": "zero"
+      },
+      "sha256": "7843e9432e7b431185bed1b38e4123eed0a60629655c93b24a77c45cfff907a9",
+      "statistic": null,
+      "code": {
+        "semantic_block_order": [
+          "first-branch",
+          "first-zero",
+          "second-branch",
+          "second-zero",
+          "first-one",
+          "second-one"
+        ],
+        "instructions": [
+          "cbnz\tw0, 800020 <.second_zero+0xc>",
+          "mov\tw3, #0xfff1                \t// #65521",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #7",
+          "cbnz\tw1, 800030 <.second_zero+0x1c>",
+          "add\tw0, w2, w2, lsl #1",
+          "eor\tw0, w0, #0xaaaaaaaa",
+          "ret",
+          "mov\tw3, #0x101                 \t// #257",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #13",
+          "b\t800010 <.second>",
+          "add\tw0, w2, w2, lsr #3",
+          "eor\tw0, w0, #0x55555555",
+          "ret"
+        ],
+        "unconditional_branch_count": 1,
+        "instruction_count": 15
+      },
+      "text_dump_sha256": "4f649b47cf9f6cb36ae94b301f9d0e01967171db50d73639468d5f89341219f3"
+    },
+    "a-off": {
+      "fallthrough": {
+        "first": "zero",
+        "second": "zero"
+      },
+      "sha256": "476aa8c008976a93afffad3ff28d42c42a4825e93b32785e8b1b152bb39a4519",
+      "statistic": null,
+      "code": {
+        "semantic_block_order": [
+          "first-branch",
+          "first-zero",
+          "second-branch",
+          "second-zero",
+          "first-one",
+          "second-one"
+        ],
+        "instructions": [
+          "cbnz\tw0, 800020 <.second_zero+0xc>",
+          "mov\tw3, #0xfff1                \t// #65521",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #7",
+          "cbnz\tw1, 800030 <.second_zero+0x1c>",
+          "add\tw0, w2, w2, lsl #1",
+          "eor\tw0, w0, #0xaaaaaaaa",
+          "ret",
+          "mov\tw3, #0x101                 \t// #257",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #13",
+          "b\t800010 <.second>",
+          "add\tw0, w2, w2, lsr #3",
+          "eor\tw0, w0, #0x55555555",
+          "ret"
+        ],
+        "unconditional_branch_count": 1,
+        "instruction_count": 15
+      },
+      "text_dump_sha256": "4f649b47cf9f6cb36ae94b301f9d0e01967171db50d73639468d5f89341219f3"
+    },
+    "a-on": {
+      "fallthrough": {
+        "first": "one",
+        "second": "one"
+      },
+      "sha256": "10e23379d5148e8cdee9a8cc7f8bb9f2ae6affb9e3dc11addcd36525ef36ee29",
+      "statistic": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=1, preserved-missing-counts=0, skipped-no-swap=0",
+      "code": {
+        "semantic_block_order": [
+          "first-branch",
+          "first-one",
+          "first-zero",
+          "second-branch",
+          "second-one",
+          "second-zero"
+        ],
+        "instructions": [
+          "cbz\tw0, 800014 <.first_zero>",
+          "mov\tw3, #0x101                 \t// #257",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #13",
+          "b\t800020 <.second>",
+          "mov\tw3, #0xfff1                \t// #65521",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #7",
+          "cbz\tw1, 800030 <.second_zero>",
+          "add\tw0, w2, w2, lsr #3",
+          "eor\tw0, w0, #0x55555555",
+          "ret",
+          "add\tw0, w2, w2, lsl #1",
+          "eor\tw0, w0, #0xaaaaaaaa",
+          "ret"
+        ],
+        "unconditional_branch_count": 1,
+        "instruction_count": 15
+      },
+      "text_dump_sha256": "b1d34e025563d372df59f41c7ba6d9fa8e5978b095b6f88e59176597bfbdd2db"
+    },
+    "b-upstream": {
+      "fallthrough": {
+        "first": "one",
+        "second": "zero"
+      },
+      "sha256": "3344ef8d00f3467420ce74d06015d1f34c42ee0ec283cccccfda39847df0ac16",
+      "statistic": null,
+      "code": {
+        "semantic_block_order": [
+          "first-branch",
+          "first-one",
+          "second-branch",
+          "second-zero",
+          "first-zero",
+          "second-one"
+        ],
+        "instructions": [
+          "cbz\tw0, 800020 <.first_zero>",
+          "mov\tw3, #0x101                 \t// #257",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #13",
+          "cbnz\tw1, 800030 <.first_zero+0x10>",
+          "add\tw0, w2, w2, lsl #1",
+          "eor\tw0, w0, #0xaaaaaaaa",
+          "ret",
+          "mov\tw3, #0xfff1                \t// #65521",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #7",
+          "b\t800010 <.second>",
+          "add\tw0, w2, w2, lsr #3",
+          "eor\tw0, w0, #0x55555555",
+          "ret"
+        ],
+        "unconditional_branch_count": 1,
+        "instruction_count": 15
+      },
+      "text_dump_sha256": "3d39350b50a367db33125ba1330b02dffc03209bbaf9c99370d4f31cef163a53"
+    },
+    "b-off": {
+      "fallthrough": {
+        "first": "one",
+        "second": "zero"
+      },
+      "sha256": "919b8ce9b0ed8cfd96c10043a9d6092e510e9d6fbc6dfc0c4d877e61ffef76ec",
+      "statistic": null,
+      "code": {
+        "semantic_block_order": [
+          "first-branch",
+          "first-one",
+          "second-branch",
+          "second-zero",
+          "first-zero",
+          "second-one"
+        ],
+        "instructions": [
+          "cbz\tw0, 800020 <.first_zero>",
+          "mov\tw3, #0x101                 \t// #257",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #13",
+          "cbnz\tw1, 800030 <.first_zero+0x10>",
+          "add\tw0, w2, w2, lsl #1",
+          "eor\tw0, w0, #0xaaaaaaaa",
+          "ret",
+          "mov\tw3, #0xfff1                \t// #65521",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #7",
+          "b\t800010 <.second>",
+          "add\tw0, w2, w2, lsr #3",
+          "eor\tw0, w0, #0x55555555",
+          "ret"
+        ],
+        "unconditional_branch_count": 1,
+        "instruction_count": 15
+      },
+      "text_dump_sha256": "3d39350b50a367db33125ba1330b02dffc03209bbaf9c99370d4f31cef163a53"
+    },
+    "b-on": {
+      "fallthrough": {
+        "first": "one",
+        "second": "zero"
+      },
+      "sha256": "dc7b1fa5a284cc0d342287bd59f51f6c0b905ecd137cc2d36fa620462fc22aa1",
+      "statistic": "BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=1, preserved-disagreement=0, preserved-missing-counts=0, skipped-no-swap=0",
+      "code": {
+        "semantic_block_order": [
+          "first-branch",
+          "first-one",
+          "second-branch",
+          "second-zero",
+          "first-zero",
+          "second-one"
+        ],
+        "instructions": [
+          "cbz\tw0, 800020 <.first_zero>",
+          "mov\tw3, #0x101                 \t// #257",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #13",
+          "cbnz\tw1, 800030 <.first_zero+0x10>",
+          "add\tw0, w2, w2, lsl #1",
+          "eor\tw0, w0, #0xaaaaaaaa",
+          "ret",
+          "mov\tw3, #0xfff1                \t// #65521",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #7",
+          "b\t800010 <.second>",
+          "add\tw0, w2, w2, lsr #3",
+          "eor\tw0, w0, #0x55555555",
+          "ret"
+        ],
+        "unconditional_branch_count": 1,
+        "instruction_count": 15
+      },
+      "text_dump_sha256": "3d39350b50a367db33125ba1330b02dffc03209bbaf9c99370d4f31cef163a53"
+    },
+    "none-a": {
+      "fallthrough": {
+        "first": "one",
+        "second": "one"
+      },
+      "sha256": "4d4166d87f4c2913a66151dafb6511d4c3b51ac8169b346319f7074d6f557351",
+      "code": {
+        "semantic_block_order": [
+          "first-branch",
+          "first-one",
+          "first-zero",
+          "second-branch",
+          "second-one",
+          "second-zero"
+        ],
+        "instructions": [
+          "cbz\tw0, 800014 <.first_zero>",
+          "mov\tw3, #0x101                 \t// #257",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #13",
+          "b\t800020 <.second>",
+          "mov\tw3, #0xfff1                \t// #65521",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #7",
+          "cbz\tw1, 800030 <.second_zero>",
+          "add\tw0, w2, w2, lsr #3",
+          "eor\tw0, w0, #0x55555555",
+          "ret",
+          "add\tw0, w2, w2, lsl #1",
+          "eor\tw0, w0, #0xaaaaaaaa",
+          "ret"
+        ],
+        "unconditional_branch_count": 1,
+        "instruction_count": 15
+      },
+      "text_dump_sha256": "b1d34e025563d372df59f41c7ba6d9fa8e5978b095b6f88e59176597bfbdd2db"
+    },
+    "none-b": {
+      "fallthrough": {
+        "first": "one",
+        "second": "one"
+      },
+      "sha256": "9361ad988dfa155c238474b76ea6086d5808191f67d5b68f87703e50687a4ae3",
+      "code": {
+        "semantic_block_order": [
+          "first-branch",
+          "first-one",
+          "first-zero",
+          "second-branch",
+          "second-one",
+          "second-zero"
+        ],
+        "instructions": [
+          "cbz\tw0, 800014 <.first_zero>",
+          "mov\tw3, #0x101                 \t// #257",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #13",
+          "b\t800020 <.second>",
+          "mov\tw3, #0xfff1                \t// #65521",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #7",
+          "cbz\tw1, 800030 <.second_zero>",
+          "add\tw0, w2, w2, lsr #3",
+          "eor\tw0, w0, #0x55555555",
+          "ret",
+          "add\tw0, w2, w2, lsl #1",
+          "eor\tw0, w0, #0xaaaaaaaa",
+          "ret"
+        ],
+        "unconditional_branch_count": 1,
+        "instruction_count": 15
+      },
+      "text_dump_sha256": "b1d34e025563d372df59f41c7ba6d9fa8e5978b095b6f88e59176597bfbdd2db"
+    },
+    "merged": {
+      "fallthrough": {
+        "first": "zero",
+        "second": "zero"
+      },
+      "sha256": "066bdbfb251cd07c1115541dd07ae4d30fed78267122cd0deec76c0c2c80a144",
+      "code": {
+        "semantic_block_order": [
+          "first-branch",
+          "first-zero",
+          "first-one",
+          "second-branch",
+          "second-zero",
+          "second-one"
+        ],
+        "instructions": [
+          "cbnz\tw0, 800014 <.first_zero+0x10>",
+          "mov\tw3, #0xfff1                \t// #65521",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #7",
+          "b\t800020 <.second>",
+          "mov\tw3, #0x101                 \t// #257",
+          "mul\tw2, w2, w3",
+          "eor\tw2, w2, w2, ror #13",
+          "cbnz\tw1, 800030 <.second_zero+0xc>",
+          "add\tw0, w2, w2, lsl #1",
+          "eor\tw0, w0, #0xaaaaaaaa",
+          "ret",
+          "add\tw0, w2, w2, lsr #3",
+          "eor\tw0, w0, #0x55555555",
+          "ret"
+        ],
+        "unconditional_branch_count": 1,
+        "instruction_count": 15
+      },
+      "text_dump_sha256": "24d1983d0735fce0d968151414dbb7fd2309c953e81537114789ae1083000eb2"
+    }
+  }
+}

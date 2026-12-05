@@ -1,0 +1,12 @@
+
+ Performance counter stats for '/bin/true':
+
+   <not supported>      cycles                                                                
+   <not supported>      instructions                                                          
+
+       0.001441817 seconds time elapsed
+
+       0.000917000 seconds user
+       0.000000000 seconds sys
+
+

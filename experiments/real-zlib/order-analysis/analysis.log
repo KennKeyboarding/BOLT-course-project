@@ -1,0 +1,18 @@
+{
+  "source_hashes_verified": 7,
+  "output_rows": {
+    "paired-observations.csv": 768,
+    "paired-by-order.csv": 128,
+    "paired-by-guard-position.csv": 384,
+    "normalized-observations.csv": 1152,
+    "normalized-by-variant-position.csv": 576,
+    "normalized-by-position-all-variants.csv": 96,
+    "position-balance.csv": 96,
+    "main-predecessor-context.csv": 1152,
+    "aa-predecessor-context.csv": 48,
+    "aa-pairs.csv": 24,
+    "aa-summary.csv": 12,
+    "order-direction-counts.csv": 8
+  },
+  "executed_benchmarks": 0
+}

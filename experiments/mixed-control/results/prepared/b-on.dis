@@ -1,0 +1,36 @@
+
+/var/tmp/bolt-revision-build/mixed-control-formal/b-on:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .bolt.org.text:
+
+Disassembly of section .fini:
+
+Disassembly of section .text:
+
+0000000000800000 <mixed_record>:
+  800000:	34000100 	cbz	w0, 800020 <.first_zero>
+  800004:	52802023 	mov	w3, #0x101                 	// #257
+  800008:	1b037c42 	mul	w2, w2, w3
+  80000c:	4ac23442 	eor	w2, w2, w2, ror #13
+
+0000000000800010 <.second>:
+  800010:	35000101 	cbnz	w1, 800030 <.first_zero+0x10>
+
+0000000000800014 <.second_zero>:
+  800014:	0b020440 	add	w0, w2, w2, lsl #1
+  800018:	5201f000 	eor	w0, w0, #0xaaaaaaaa
+  80001c:	d65f03c0 	ret
+
+0000000000800020 <.first_zero>:
+  800020:	529ffe23 	mov	w3, #0xfff1                	// #65521
+  800024:	1b037c42 	mul	w2, w2, w3
+  800028:	4ac21c42 	eor	w2, w2, w2, ror #7
+  80002c:	17fffff9 	b	800010 <.second>
+  800030:	0b420c40 	add	w0, w2, w2, lsr #3
+  800034:	5200f000 	eor	w0, w0, #0x55555555
+  800038:	d65f03c0 	ret

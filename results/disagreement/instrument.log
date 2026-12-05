@@ -1,0 +1,35 @@
+BOLT-INFO: Target architecture: aarch64
+BOLT-INFO: BOLT version: 9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: forcing -jump-tables=move for instrumentation
+BOLT-INFO: enabling lite mode
+BOLT-INFO: PointerAuthCFIAnalyzer ran on 1 functions. Ignored 0 functions (0.00%) because of CFI inconsistencies
+BOLT-INFO: number of removed linker-inserted veneers: 0
+BOLT-INFO: 0 out of 12 functions in the binary (0.0%) have non-empty execution profile
+BOLT-INSTRUMENTER: Number of indirect call site descriptors: 0
+BOLT-INSTRUMENTER: Number of indirect call target descriptors: 10
+BOLT-INSTRUMENTER: Number of function descriptors: 9
+BOLT-INSTRUMENTER: Number of branch counters: 15
+BOLT-INSTRUMENTER: Number of ST leaf node counters: 15
+BOLT-INSTRUMENTER: Number of direct call counters: 0
+BOLT-INSTRUMENTER: Total number of counters: 30
+BOLT-INSTRUMENTER: Total size of counters: 240 bytes (static alloc memory)
+BOLT-INSTRUMENTER: Total size of string table emitted: 323 bytes in file
+BOLT-INSTRUMENTER: Total size of descriptors: 2368 bytes in file
+BOLT-INSTRUMENTER: Profile will be saved to file /results/disagreement/training.fdata
+BOLT-INFO: Starting stub-insertion pass
+BOLT-INFO: Inserted 0 stubs in the hot area and 0 stubs in the cold area. Shared 0 times, iterated 1 times.
+BOLT-INFO: rewritten pac-ret DWARF info in 1 out of 25 functions (4.00%).
+BOLT-INFO: padding code to 0xa00000 to accommodate hot text
+BOLT-INFO: output linked against instrumentation runtime library, lib entry point is 0xa337cc
+BOLT-INFO: clear procedure is 0xa300f0
+BOLT-INFO: patched build-id (flipped first and last bits)
+BOLT-INFO: setting _end to 0xa41104
+BOLT-INFO: setting __bolt_runtime_start to 0xa337cc
+BOLT-INFO: setting __bolt_runtime_fini to 0xa33864
+BOLT-INFO: setting __hot_start to 0x800000
+BOLT-INFO: setting __hot_end to 0x8005f0
+BOLT-INFO: runtime library finalization was hooked via DT_FINI, set to 0xa33864
+BOLT-INFO: runtime library initialization was hooked via ELF Header Entry Point, set to 0xa337cc

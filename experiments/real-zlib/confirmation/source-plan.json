@@ -1,0 +1,22 @@
+{
+  "plan_sha256": "6e57f50f2c19fb88d1ecf5f29357be0d2111c08b7caaf696bdf0c463981e32e3",
+  "script_sha256": "928c229a4a0a6b79a167146ecbe025f5935a998fc7cde37f1ff37e5211b4362a",
+  "driver_sha256": "5c651404a97163a4026e83c606b73ee5fd137cbc35c3f2033fa1bb0bea265cf4",
+  "source_archive_sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+  "revision": "9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58",
+  "tests": [
+    "access-log",
+    "source-code",
+    "telemetry",
+    "mixed-backup"
+  ],
+  "variants": [
+    "single-a",
+    "single-b",
+    "merged",
+    "guard-a",
+    "guard-b",
+    "none"
+  ],
+  "prepared_at": "2026-12-04T21:49:02+0800"
+}

@@ -1,0 +1,34 @@
+{
+  "batch1_start_epoch": 1796393306.522068,
+  "batch1_initial_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "batch1_effective_affinity": [
+    0
+  ],
+  "batch1_platform": "Linux-6.8.0-147-generic-aarch64-with-glibc2.39",
+  "batch1_python": "3.12.3",
+  "batch1_cpu": 0,
+  "batch1_end_epoch": 1796393821.6062965,
+  "batch2_start_epoch": 1796393947.1387253,
+  "batch2_initial_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "batch2_effective_affinity": [
+    0
+  ],
+  "batch2_platform": "Linux-6.8.0-147-generic-aarch64-with-glibc2.39",
+  "batch2_python": "3.12.3",
+  "batch2_cpu": 0,
+  "batch2_end_epoch": 1796394468.2294025
+}

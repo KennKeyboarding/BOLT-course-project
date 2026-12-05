@@ -1,0 +1,43 @@
+Staged 99 files at /var/tmp/bolt-local-image-final-20261204
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  197.3MB
+
+Step 1/7 : ARG BASE_IMAGE=bolt-layout-course-project:2026
+Step 2/7 : FROM ${BASE_IMAGE}
+ ---> bbb5bfe9038f
+Step 3/7 : COPY bolt/ /opt/bolt/
+ ---> Using cache
+ ---> 47509e319076
+Step 4/7 : COPY course/ /opt/course/
+ ---> 1a182711fabb
+Step 5/7 : RUN python3 /opt/course/scripts/revision_container.py verify --out /tmp/revision-build-check     && rm -rf /tmp/revision-build-check
+ ---> Running in f686cdf615f3
+Verified original microbenchmarks and 117 revision checks; four zlib layouts rebuilt identically.
+ ---> Removed intermediate container f686cdf615f3
+ ---> 566e8c1f4327
+Step 6/7 : ENTRYPOINT ["python3", "/opt/course/scripts/revision_container.py"]
+ ---> Running in b40ccd856b9f
+ ---> Removed intermediate container b40ccd856b9f
+ ---> ee6834591e7f
+Step 7/7 : CMD ["verify", "--out", "/tmp/revision-check"]
+ ---> Running in e22e07b4eee2
+ ---> Removed intermediate container e22e07b4eee2
+ ---> 269f78e4de86
+Successfully built 269f78e4de86
+Successfully tagged bolt-layout-course-project:local-20261204
+Untagged: bolt-layout-course-project:local-20261204
+Deleted: sha256:269f78e4de86bc5f8adac6b7e949ea122cbb8102194b11e62be0d1e187e9e1cf
+Deleted: sha256:ee6834591e7f04bd71d810282d690a4aa6ae20b2e611fc0d1a0c167ea7abd63a
+Deleted: sha256:566e8c1f4327368a3e12109ef6e8377bc908847b806d363a8ab40506b50915a2
+Deleted: sha256:1a182711fabba4e5bc24a7d36fd72e8f68637564b3770bee7f772c083682eca5
+Deleted: sha256:47509e319076076b907ca1569a811e5ce68cda80d3a109b288c8f951b4fff6c1
+Loaded image: bolt-layout-course-project:local-20261204
+Verified original microbenchmarks and 117 revision checks; four zlib layouts rebuilt identically.
+cp: cannot open '/var/tmp/bolt-local-image-fresh-verify/real-zlib/train-a-recollected.fdata' for reading: Permission denied
+cp: cannot open '/var/tmp/bolt-local-image-fresh-verify/real-zlib/train-b-recollected.fdata' for reading: Permission denied
+
+Evidence-copy recovery:
+sha256:269f78e4de86bc5f8adac6b7e949ea122cbb8102194b11e62be0d1e187e9e1cf

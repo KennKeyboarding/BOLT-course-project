@@ -1,0 +1,18 @@
+
+input:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000400abc <probe_dispatch>:
+  400abc:	34000060 	cbz	w0, 400ac8 <probe_dispatch+0xc>
+  400ac0:	52800060 	mov	w0, #0x3                   	// #3
+  400ac4:	d65f03c0 	ret
+  400ac8:	52800160 	mov	w0, #0xb                   	// #11
+  400acc:	d65f03c0 	ret
+
+Disassembly of section .fini:

@@ -1,0 +1,5 @@
+1188 output records checked; 30 complete comparison summaries
+PASS: 5 regenerated inputs, 2 training profiles, 9 layout artifacts, 32 preparation checks
+PASS: both complete formal timing matrices, checksums, AB/BA order and recomputed summary
+Runtime files: 15 present files matched SHA-256; 0 omitted files were not checked.
+Offline verification confirms artifact consistency; it does not rerun ARM binaries or prove speedup.

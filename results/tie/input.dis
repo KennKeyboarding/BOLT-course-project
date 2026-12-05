@@ -1,0 +1,24 @@
+
+/opt/course/bin/record-mix:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000400ac0 <record_mix>:
+  400ac0:	340000c0 	cbz	w0, 400ad8 <record_mix+0x18>
+  400ac4:	52802022 	mov	w2, #0x101                 	// #257
+  400ac8:	1b027c22 	mul	w2, w1, w2
+  400acc:	4ac13442 	eor	w2, w2, w1, ror #13
+  400ad0:	0b410c40 	add	w0, w2, w1, lsr #3
+  400ad4:	d65f03c0 	ret
+  400ad8:	529ffe22 	mov	w2, #0xfff1                	// #65521
+  400adc:	1b027c22 	mul	w2, w1, w2
+  400ae0:	4ac11c42 	eor	w2, w2, w1, ror #7
+  400ae4:	0b010440 	add	w0, w2, w1, lsl #1
+  400ae8:	d65f03c0 	ret
+
+Disassembly of section .fini:

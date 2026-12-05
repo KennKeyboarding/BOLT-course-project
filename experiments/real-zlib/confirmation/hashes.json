@@ -1,0 +1,21 @@
+{
+  "zbench": "c3ca2c8ba0e7d5e05fb3a9cd1a60cf42bd0ae27c7548171f6252d63ed0a094c5",
+  "variants/none-b": "f015dc891c5d76bafe95f52fbc1a6dcea82bb514c00967656f6864fff7151774",
+  "variants/single-a": "4ef1b6a1a8e5fbba1dd581e81d8353ada88fce8c3524f097b8de5787dcd2568a",
+  "variants/none": "a337aafc67ae451375b3e70f3a9c8143af8360812feaf8512f26b0737a03845a",
+  "variants/upstream-b": "fb8556e766fad6ec9d49539434b777ffb28bd7ee3fc1ac82d4ea917b456e667f",
+  "variants/single-b": "9de42688cfbe88b7baa2e9775e65082f41650c3741fefc22bb5a47f5ff368472",
+  "variants/merged": "759757ccf3436d87a9e8ea3ff71117eed7e54c5a02aa917cc6db35ad5c08705d",
+  "variants/upstream-a": "4a6778fee288cd3b4747aafbe21bd8d1e74437d073581efe1461b8bf872d52f1",
+  "variants/guard-a": "98b651f2438548b4d283ead1fcad54aa97e29c6095807f882ef51a1729dffdfe",
+  "variants/guard-b": "5916498b60aa0805ee737d3b9b519297878ff0a9d2459a11f4de603a57007a7e",
+  "inputs/access-log": "54a144af070b9a0990e23eeb45f65b1bba9abe157126ac45ca6874c9a0af731f",
+  "inputs/train-b": "52852fce2cab2bf991fc7e81743edc8e6af660ffb7b7ed1fd174ed036a4e0d33",
+  "inputs/source-code": "70e62433cf7da23c53523d5a33e1da66f903275f2e0f7fddb5f063b5dfb4a180",
+  "inputs/mixed-backup": "8b61188bcb76233099a16611d81d0f1332fea7b7f756e95959d042c3fdecf32b",
+  "inputs/telemetry": "b37c1c7357a252cbf0883089e19c60073a24fae70cf94d8531e6c9a78f8ec58e",
+  "inputs/train-a": "54c541e260353256b114eefeee0a94d7934fef8b662ee24f27c99789b201cf10",
+  "train-a.fdata": "a3132bf46550a2ee70bf7a19adc067d9d077ffc1903c255f07a9aa65225428ee",
+  "train-b.fdata": "0506cc28c1ad9a454a5fce7e99994157be2a873f21668746670959cda7bed460",
+  "merged.fdata": "66d8b051e0eef1b5c55e563f86351c25472cc9b9455d838ff3d5b1d908233573"
+}

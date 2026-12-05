@@ -1,0 +1,712 @@
+[
+  {
+    "case": "recollect",
+    "input": "train-a",
+    "profile_sha256": "a3132bf46550a2ee70bf7a19adc067d9d077ffc1903c255f07a9aa65225428ee",
+    "matches_saved": true
+  },
+  {
+    "case": "recollect",
+    "input": "train-b",
+    "profile_sha256": "0506cc28c1ad9a454a5fce7e99994157be2a873f21668746670959cda7bed460",
+    "matches_saved": true
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-a",
+    "input": "train-a",
+    "output": "input=1017400 compressed=55057 rounds=1 hash_sum=14547271498474490527"
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-a",
+    "input": "train-b",
+    "output": "input=917504 compressed=340322 rounds=1 hash_sum=7169884893834923068"
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-a",
+    "input": "access-log",
+    "output": "input=786072 compressed=67747 rounds=1 hash_sum=5038710791538522770"
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-a",
+    "input": "source-code",
+    "output": "input=1089703 compressed=350631 rounds=1 hash_sum=8719325250614465633"
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-a",
+    "input": "telemetry",
+    "output": "input=786432 compressed=631619 rounds=1 hash_sum=16296258757401056727"
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-a",
+    "input": "mixed-backup",
+    "output": "input=1048576 compressed=629290 rounds=1 hash_sum=9251771626689341096"
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-b",
+    "input": "train-a",
+    "output": "input=1017400 compressed=55057 rounds=1 hash_sum=14547271498474490527"
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-b",
+    "input": "train-b",
+    "output": "input=917504 compressed=340322 rounds=1 hash_sum=7169884893834923068"
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-b",
+    "input": "access-log",
+    "output": "input=786072 compressed=67747 rounds=1 hash_sum=5038710791538522770"
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-b",
+    "input": "source-code",
+    "output": "input=1089703 compressed=350631 rounds=1 hash_sum=8719325250614465633"
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-b",
+    "input": "telemetry",
+    "output": "input=786432 compressed=631619 rounds=1 hash_sum=16296258757401056727"
+  },
+  {
+    "case": "zlib",
+    "variant": "guard-b",
+    "input": "mixed-backup",
+    "output": "input=1048576 compressed=629290 rounds=1 hash_sum=9251771626689341096"
+  },
+  {
+    "case": "zlib",
+    "variant": "merged",
+    "input": "train-a",
+    "output": "input=1017400 compressed=55057 rounds=1 hash_sum=14547271498474490527"
+  },
+  {
+    "case": "zlib",
+    "variant": "merged",
+    "input": "train-b",
+    "output": "input=917504 compressed=340322 rounds=1 hash_sum=7169884893834923068"
+  },
+  {
+    "case": "zlib",
+    "variant": "merged",
+    "input": "access-log",
+    "output": "input=786072 compressed=67747 rounds=1 hash_sum=5038710791538522770"
+  },
+  {
+    "case": "zlib",
+    "variant": "merged",
+    "input": "source-code",
+    "output": "input=1089703 compressed=350631 rounds=1 hash_sum=8719325250614465633"
+  },
+  {
+    "case": "zlib",
+    "variant": "merged",
+    "input": "telemetry",
+    "output": "input=786432 compressed=631619 rounds=1 hash_sum=16296258757401056727"
+  },
+  {
+    "case": "zlib",
+    "variant": "merged",
+    "input": "mixed-backup",
+    "output": "input=1048576 compressed=629290 rounds=1 hash_sum=9251771626689341096"
+  },
+  {
+    "case": "zlib",
+    "variant": "none",
+    "input": "train-a",
+    "output": "input=1017400 compressed=55057 rounds=1 hash_sum=14547271498474490527"
+  },
+  {
+    "case": "zlib",
+    "variant": "none",
+    "input": "train-b",
+    "output": "input=917504 compressed=340322 rounds=1 hash_sum=7169884893834923068"
+  },
+  {
+    "case": "zlib",
+    "variant": "none",
+    "input": "access-log",
+    "output": "input=786072 compressed=67747 rounds=1 hash_sum=5038710791538522770"
+  },
+  {
+    "case": "zlib",
+    "variant": "none",
+    "input": "source-code",
+    "output": "input=1089703 compressed=350631 rounds=1 hash_sum=8719325250614465633"
+  },
+  {
+    "case": "zlib",
+    "variant": "none",
+    "input": "telemetry",
+    "output": "input=786432 compressed=631619 rounds=1 hash_sum=16296258757401056727"
+  },
+  {
+    "case": "zlib",
+    "variant": "none",
+    "input": "mixed-backup",
+    "output": "input=1048576 compressed=629290 rounds=1 hash_sum=9251771626689341096"
+  },
+  {
+    "case": "zlib",
+    "variant": "none-b",
+    "input": "train-a",
+    "output": "input=1017400 compressed=55057 rounds=1 hash_sum=14547271498474490527"
+  },
+  {
+    "case": "zlib",
+    "variant": "none-b",
+    "input": "train-b",
+    "output": "input=917504 compressed=340322 rounds=1 hash_sum=7169884893834923068"
+  },
+  {
+    "case": "zlib",
+    "variant": "none-b",
+    "input": "access-log",
+    "output": "input=786072 compressed=67747 rounds=1 hash_sum=5038710791538522770"
+  },
+  {
+    "case": "zlib",
+    "variant": "none-b",
+    "input": "source-code",
+    "output": "input=1089703 compressed=350631 rounds=1 hash_sum=8719325250614465633"
+  },
+  {
+    "case": "zlib",
+    "variant": "none-b",
+    "input": "telemetry",
+    "output": "input=786432 compressed=631619 rounds=1 hash_sum=16296258757401056727"
+  },
+  {
+    "case": "zlib",
+    "variant": "none-b",
+    "input": "mixed-backup",
+    "output": "input=1048576 compressed=629290 rounds=1 hash_sum=9251771626689341096"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-a",
+    "input": "train-a",
+    "output": "input=1017400 compressed=55057 rounds=1 hash_sum=14547271498474490527"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-a",
+    "input": "train-b",
+    "output": "input=917504 compressed=340322 rounds=1 hash_sum=7169884893834923068"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-a",
+    "input": "access-log",
+    "output": "input=786072 compressed=67747 rounds=1 hash_sum=5038710791538522770"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-a",
+    "input": "source-code",
+    "output": "input=1089703 compressed=350631 rounds=1 hash_sum=8719325250614465633"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-a",
+    "input": "telemetry",
+    "output": "input=786432 compressed=631619 rounds=1 hash_sum=16296258757401056727"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-a",
+    "input": "mixed-backup",
+    "output": "input=1048576 compressed=629290 rounds=1 hash_sum=9251771626689341096"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-b",
+    "input": "train-a",
+    "output": "input=1017400 compressed=55057 rounds=1 hash_sum=14547271498474490527"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-b",
+    "input": "train-b",
+    "output": "input=917504 compressed=340322 rounds=1 hash_sum=7169884893834923068"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-b",
+    "input": "access-log",
+    "output": "input=786072 compressed=67747 rounds=1 hash_sum=5038710791538522770"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-b",
+    "input": "source-code",
+    "output": "input=1089703 compressed=350631 rounds=1 hash_sum=8719325250614465633"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-b",
+    "input": "telemetry",
+    "output": "input=786432 compressed=631619 rounds=1 hash_sum=16296258757401056727"
+  },
+  {
+    "case": "zlib",
+    "variant": "single-b",
+    "input": "mixed-backup",
+    "output": "input=1048576 compressed=629290 rounds=1 hash_sum=9251771626689341096"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-a",
+    "input": "train-a",
+    "output": "input=1017400 compressed=55057 rounds=1 hash_sum=14547271498474490527"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-a",
+    "input": "train-b",
+    "output": "input=917504 compressed=340322 rounds=1 hash_sum=7169884893834923068"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-a",
+    "input": "access-log",
+    "output": "input=786072 compressed=67747 rounds=1 hash_sum=5038710791538522770"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-a",
+    "input": "source-code",
+    "output": "input=1089703 compressed=350631 rounds=1 hash_sum=8719325250614465633"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-a",
+    "input": "telemetry",
+    "output": "input=786432 compressed=631619 rounds=1 hash_sum=16296258757401056727"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-a",
+    "input": "mixed-backup",
+    "output": "input=1048576 compressed=629290 rounds=1 hash_sum=9251771626689341096"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-b",
+    "input": "train-a",
+    "output": "input=1017400 compressed=55057 rounds=1 hash_sum=14547271498474490527"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-b",
+    "input": "train-b",
+    "output": "input=917504 compressed=340322 rounds=1 hash_sum=7169884893834923068"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-b",
+    "input": "access-log",
+    "output": "input=786072 compressed=67747 rounds=1 hash_sum=5038710791538522770"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-b",
+    "input": "source-code",
+    "output": "input=1089703 compressed=350631 rounds=1 hash_sum=8719325250614465633"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-b",
+    "input": "telemetry",
+    "output": "input=786432 compressed=631619 rounds=1 hash_sum=16296258757401056727"
+  },
+  {
+    "case": "zlib",
+    "variant": "upstream-b",
+    "input": "mixed-backup",
+    "output": "input=1048576 compressed=629290 rounds=1 hash_sum=9251771626689341096"
+  },
+  {
+    "case": "rebuild",
+    "variant": "single-a",
+    "text_equal": true
+  },
+  {
+    "case": "rebuild",
+    "variant": "guard-a",
+    "text_equal": true
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "a",
+    "input": "train-a",
+    "text_equal": true,
+    "output": "input=1017400 compressed=55057 rounds=1 hash_sum=14547271498474490527"
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "a",
+    "input": "train-b",
+    "text_equal": true,
+    "output": "input=917504 compressed=340322 rounds=1 hash_sum=7169884893834923068"
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "a",
+    "input": "access-log",
+    "text_equal": true,
+    "output": "input=786072 compressed=67747 rounds=1 hash_sum=5038710791538522770"
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "a",
+    "input": "source-code",
+    "text_equal": true,
+    "output": "input=1089703 compressed=350631 rounds=1 hash_sum=8719325250614465633"
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "a",
+    "input": "telemetry",
+    "text_equal": true,
+    "output": "input=786432 compressed=631619 rounds=1 hash_sum=16296258757401056727"
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "a",
+    "input": "mixed-backup",
+    "text_equal": true,
+    "output": "input=1048576 compressed=629290 rounds=1 hash_sum=9251771626689341096"
+  },
+  {
+    "case": "rebuild",
+    "variant": "single-b",
+    "text_equal": true
+  },
+  {
+    "case": "rebuild",
+    "variant": "guard-b",
+    "text_equal": true
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "b",
+    "input": "train-a",
+    "text_equal": true,
+    "output": "input=1017400 compressed=55057 rounds=1 hash_sum=14547271498474490527"
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "b",
+    "input": "train-b",
+    "text_equal": true,
+    "output": "input=917504 compressed=340322 rounds=1 hash_sum=7169884893834923068"
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "b",
+    "input": "access-log",
+    "text_equal": true,
+    "output": "input=786072 compressed=67747 rounds=1 hash_sum=5038710791538522770"
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "b",
+    "input": "source-code",
+    "text_equal": true,
+    "output": "input=1089703 compressed=350631 rounds=1 hash_sum=8719325250614465633"
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "b",
+    "input": "telemetry",
+    "text_equal": true,
+    "output": "input=786432 compressed=631619 rounds=1 hash_sum=16296258757401056727"
+  },
+  {
+    "case": "single-profile-fallback",
+    "primary": "b",
+    "input": "mixed-backup",
+    "text_equal": true,
+    "output": "input=1048576 compressed=629290 rounds=1 hash_sum=9251771626689341096"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-upstream",
+    "input": "train-a",
+    "output": "sum=128127092594895"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-upstream",
+    "input": "train-b",
+    "output": "sum=127441113504564"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-upstream",
+    "input": "test-original-first",
+    "output": "sum=514093941365829"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-upstream",
+    "input": "test-alternate-first",
+    "output": "sum=513468183368787"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-upstream",
+    "input": "test-second-reversed",
+    "output": "sum=496313395630176"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-off",
+    "input": "train-a",
+    "output": "sum=128127092594895"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-off",
+    "input": "train-b",
+    "output": "sum=127441113504564"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-off",
+    "input": "test-original-first",
+    "output": "sum=514093941365829"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-off",
+    "input": "test-alternate-first",
+    "output": "sum=513468183368787"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-off",
+    "input": "test-second-reversed",
+    "output": "sum=496313395630176"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-on",
+    "input": "train-a",
+    "output": "sum=128127092594895"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-on",
+    "input": "train-b",
+    "output": "sum=127441113504564"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-on",
+    "input": "test-original-first",
+    "output": "sum=514093941365829"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-on",
+    "input": "test-alternate-first",
+    "output": "sum=513468183368787"
+  },
+  {
+    "case": "mixed",
+    "variant": "a-on",
+    "input": "test-second-reversed",
+    "output": "sum=496313395630176"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-upstream",
+    "input": "train-a",
+    "output": "sum=128127092594895"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-upstream",
+    "input": "train-b",
+    "output": "sum=127441113504564"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-upstream",
+    "input": "test-original-first",
+    "output": "sum=514093941365829"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-upstream",
+    "input": "test-alternate-first",
+    "output": "sum=513468183368787"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-upstream",
+    "input": "test-second-reversed",
+    "output": "sum=496313395630176"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-off",
+    "input": "train-a",
+    "output": "sum=128127092594895"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-off",
+    "input": "train-b",
+    "output": "sum=127441113504564"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-off",
+    "input": "test-original-first",
+    "output": "sum=514093941365829"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-off",
+    "input": "test-alternate-first",
+    "output": "sum=513468183368787"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-off",
+    "input": "test-second-reversed",
+    "output": "sum=496313395630176"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-on",
+    "input": "train-a",
+    "output": "sum=128127092594895"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-on",
+    "input": "train-b",
+    "output": "sum=127441113504564"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-on",
+    "input": "test-original-first",
+    "output": "sum=514093941365829"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-on",
+    "input": "test-alternate-first",
+    "output": "sum=513468183368787"
+  },
+  {
+    "case": "mixed",
+    "variant": "b-on",
+    "input": "test-second-reversed",
+    "output": "sum=496313395630176"
+  },
+  {
+    "case": "mixed",
+    "variant": "none-a",
+    "input": "train-a",
+    "output": "sum=128127092594895"
+  },
+  {
+    "case": "mixed",
+    "variant": "none-a",
+    "input": "train-b",
+    "output": "sum=127441113504564"
+  },
+  {
+    "case": "mixed",
+    "variant": "none-a",
+    "input": "test-original-first",
+    "output": "sum=514093941365829"
+  },
+  {
+    "case": "mixed",
+    "variant": "none-a",
+    "input": "test-alternate-first",
+    "output": "sum=513468183368787"
+  },
+  {
+    "case": "mixed",
+    "variant": "none-a",
+    "input": "test-second-reversed",
+    "output": "sum=496313395630176"
+  },
+  {
+    "case": "mixed",
+    "variant": "none-b",
+    "input": "train-a",
+    "output": "sum=128127092594895"
+  },
+  {
+    "case": "mixed",
+    "variant": "none-b",
+    "input": "train-b",
+    "output": "sum=127441113504564"
+  },
+  {
+    "case": "mixed",
+    "variant": "none-b",
+    "input": "test-original-first",
+    "output": "sum=514093941365829"
+  },
+  {
+    "case": "mixed",
+    "variant": "none-b",
+    "input": "test-alternate-first",
+    "output": "sum=513468183368787"
+  },
+  {
+    "case": "mixed",
+    "variant": "none-b",
+    "input": "test-second-reversed",
+    "output": "sum=496313395630176"
+  },
+  {
+    "case": "mixed",
+    "variant": "merged",
+    "input": "train-a",
+    "output": "sum=128127092594895"
+  },
+  {
+    "case": "mixed",
+    "variant": "merged",
+    "input": "train-b",
+    "output": "sum=127441113504564"
+  },
+  {
+    "case": "mixed",
+    "variant": "merged",
+    "input": "test-original-first",
+    "output": "sum=514093941365829"
+  },
+  {
+    "case": "mixed",
+    "variant": "merged",
+    "input": "test-alternate-first",
+    "output": "sum=513468183368787"
+  },
+  {
+    "case": "mixed",
+    "variant": "merged",
+    "input": "test-second-reversed",
+    "output": "sum=496313395630176"
+  }
+]

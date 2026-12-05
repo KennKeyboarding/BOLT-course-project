@@ -1,0 +1,4 @@
+Command: MPLCONFIGDIR=<writable-cache> python3 scripts/plot_revision.py
+Input: experiments/real-zlib/confirmation/summary.json and experiments/mixed-control/results/summary.csv
+Output: 4 PNG and 4 SVG files
+Visual inspection: all four PNGs reviewed; moved tradeoff legend to avoid bar overlap.

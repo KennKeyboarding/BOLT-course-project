@@ -1,0 +1,37 @@
+{
+  "paired_percent": {
+    "access-log": {
+      "median": -1.566981150471658,
+      "p25": -4.123978788637375,
+      "p75": -0.4789540840140605,
+      "minimum": -6.287885861902865,
+      "maximum": 0.07095656558491203,
+      "pairs": 6
+    },
+    "source-code": {
+      "median": -5.614262951828969,
+      "p25": -9.696717299550933,
+      "p75": -1.02058020531271,
+      "minimum": -12.284281783022234,
+      "maximum": -0.04112486466272269,
+      "pairs": 6
+    },
+    "telemetry": {
+      "median": -1.0604122873827226,
+      "p25": -1.770430296362638,
+      "p75": 0.3545025548273212,
+      "minimum": -2.411180223723197,
+      "maximum": 5.121039024317198,
+      "pairs": 6
+    },
+    "mixed-backup": {
+      "median": 0.5350518254689685,
+      "p25": -0.33067011371952226,
+      "p75": 1.322373393079057,
+      "minimum": -1.6192163506461799,
+      "maximum": 7.969151720995082,
+      "pairs": 6
+    }
+  },
+  "note": "Identical single-a binary, second/first adjacent timing ratios. Six pairs per input are diagnostic only, not a proof of equivalence or a minimum detectable effect."
+}

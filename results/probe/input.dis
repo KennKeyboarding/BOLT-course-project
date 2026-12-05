@@ -1,0 +1,18 @@
+
+/opt/course/bin/probe:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000400ab0 <probe_dispatch>:
+  400ab0:	34000060 	cbz	w0, 400abc <probe_dispatch+0xc>
+  400ab4:	52800060 	mov	w0, #0x3                   	// #3
+  400ab8:	d65f03c0 	ret
+  400abc:	52800160 	mov	w0, #0xb                   	// #11
+  400ac0:	d65f03c0 	ret
+
+Disassembly of section .fini:

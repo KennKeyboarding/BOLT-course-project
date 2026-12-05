@@ -1,0 +1,159 @@
+Timing batch 1 complete
+Timing batch 2 complete
+{
+  "started_beijing_time": "2026-11-19T13:19:40+08:00",
+  "finished_beijing_time": "2026-11-19T13:25:04+08:00",
+  "platform": "Linux-6.8.0-147-generic-aarch64-with-glibc2.39",
+  "cpu": 0,
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "pairs_per_input": 32,
+  "repetitions": 5000,
+  "results": {
+    "disagreement/zero-heavy": {
+      "ms": {
+        "off": {
+          "median": 882.9430215,
+          "p25": 857.725646,
+          "p75": 912.63412525
+        },
+        "on": {
+          "median": 862.113167,
+          "p25": 854.1589274999999,
+          "p75": 888.8024905
+        }
+      },
+      "change_of_medians_percent": -2.359139150860823,
+      "paired_percent": {
+        "median": -2.296084216347394,
+        "p25": -5.642762657514627,
+        "p75": 2.286693985612648
+      },
+      "paired_bootstrap_95_percent": [
+        -4.380278679334436,
+        1.7037230035753748
+      ],
+      "paired_batch_medians_percent": [
+        -2.296084216347394,
+        -2.0783328946108015
+      ],
+      "same_binary_median_absolute_percent": 4.2488714444792075
+    },
+    "disagreement/one-heavy": {
+      "ms": {
+        "off": {
+          "median": 894.295792,
+          "p25": 861.6258647499999,
+          "p75": 929.98604225
+        },
+        "on": {
+          "median": 893.8561044999999,
+          "p25": 877.23780175,
+          "p75": 914.7548549999999
+        }
+      },
+      "change_of_medians_percent": -0.04916577981618486,
+      "paired_percent": {
+        "median": -0.0252693651623781,
+        "p25": -4.57539735446883,
+        "p75": 5.789253788085497
+      },
+      "paired_bootstrap_95_percent": [
+        -3.4672788078866867,
+        4.734922138693776
+      ],
+      "paired_batch_medians_percent": [
+        -0.8473500971937831,
+        1.2398105414439198
+      ],
+      "same_binary_median_absolute_percent": 2.695720304436122
+    },
+    "agreement/zero-heavy": {
+      "ms": {
+        "off": {
+          "median": 403.90452100000005,
+          "p25": 399.99058325000004,
+          "p75": 408.90095825000003
+        },
+        "on": {
+          "median": 404.3062085,
+          "p25": 401.21404175,
+          "p75": 411.36022925
+        }
+      },
+      "change_of_medians_percent": 0.09945110270255242,
+      "paired_percent": {
+        "median": 0.17429580800549793,
+        "p25": -0.31551275813680446,
+        "p75": 1.156778036717121
+      },
+      "paired_bootstrap_95_percent": [
+        -0.0709692858540556,
+        0.7310595300519029
+      ],
+      "paired_batch_medians_percent": [
+        0.17429580800549793,
+        0.13309016393865392
+      ],
+      "same_binary_median_absolute_percent": 0.2695320414303981
+    },
+    "tie/one-heavy": {
+      "ms": {
+        "off": {
+          "median": 913.68373,
+          "p25": 875.7148860000001,
+          "p75": 925.46729175
+        },
+        "on": {
+          "median": 902.818917,
+          "p25": 885.3816875,
+          "p75": 926.91500025
+        }
+      },
+      "change_of_medians_percent": -1.1891218638641954,
+      "paired_percent": {
+        "median": 1.0253553803495907,
+        "p25": -2.3032526250975907,
+        "p75": 2.4346764225612496
+      },
+      "paired_bootstrap_95_percent": [
+        -0.5647872188060954,
+        1.403354202714313
+      ],
+      "paired_batch_medians_percent": [
+        0.5005893888659241,
+        1.316236746567634
+      ],
+      "same_binary_median_absolute_percent": 3.7064473287124646
+    },
+    "no-swap/one-heavy": {
+      "ms": {
+        "off": {
+          "median": 402.8070835,
+          "p25": 399.83507325,
+          "p75": 419.78455225000005
+        },
+        "on": {
+          "median": 401.6804165,
+          "p25": 399.44036425,
+          "p75": 408.8775425
+        }
+      },
+      "change_of_medians_percent": -0.27970386970614936,
+      "paired_percent": {
+        "median": -0.13702466258174173,
+        "p25": -1.808724905765685,
+        "p75": 0.25935607191894805
+      },
+      "paired_bootstrap_95_percent": [
+        -1.0627927580066254,
+        0.12903240683465045
+      ],
+      "paired_batch_medians_percent": [
+        -0.25145974532376214,
+        -0.06266224261249898
+      ],
+      "same_binary_median_absolute_percent": 1.1599688868728197
+    }
+  }
+}
+

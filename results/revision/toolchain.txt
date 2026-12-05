@@ -1,0 +1,10 @@
+9de2e1a1f9d07abf6dab70a94b942b8d5e30aefd3c4dbb5c827cc73fc739e0b6  /var/tmp/bolt-revision-build/upstream-bin/llvm-bolt
+7721e3e12598e7515aeb40cbfb3d218cf1391388dce29f1d1fb4bd8948fe2a6c  /var/tmp/bolt-revision-build/upstream-bin/merge-fdata
+659f0c442fb6007469b14ec4546b8384183560d4da99f15bb4583f9612ee6e00  /var/tmp/bolt-revision-build/build/bin/llvm-bolt
+54bfaf567ef3c1e01e2bbf42931d928b74092d8430581767acce7e8b8bbedc4f  /var/tmp/bolt-revision-build/build/lib/libbolt_rt_instr.a
+binutils	2.42-4ubuntu2.11
+clang	1:18.0-59~exp2
+libc6:arm64	2.39-0ubuntu8.12
+lld:arm64	1:18.0-59~exp2
+llvm	1:18.0-59~exp2
+Linux lima-bolt 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:39:52 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux

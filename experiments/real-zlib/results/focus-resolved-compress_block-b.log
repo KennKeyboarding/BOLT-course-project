@@ -1,0 +1,502 @@
+BOLT-INFO: Target architecture: aarch64
+BOLT-INFO: BOLT version: 9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-WARNING: debug info will be stripped from the binary. Use -update-debug-sections to keep it.
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-WARNING: ignoring symbol $d.9 at 0x40ff28, which lies outside .eh_frame
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: number of removed linker-inserted veneers: 0
+BOLT-INFO: 1 out of 89 functions in the binary (1.1%) have non-empty execution profile
+BOLT-INFO: 40 functions with profile could not be optimized
+BOLT-INFO: profile for 1 objects was ignored
+BOLT-INFO: profile quality metrics for the hottest 1 functions (reporting top 5% values): function CFG discontinuity 0.00%; call graph flow conservation gap 100.00%; CFG flow conservation gap 0.00% (weighted) 0.00% (worst); exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+BOLT-INFO: fallthrough profile agreement (2 profiles): accepted=0, preserved-disagreement=1, preserved-missing-counts=0, skipped-no-swap=0
+BOLT-INFO: basic block reordering modified layout of 0 functions (0.00% of profiled, 0.00% of total)
+Binary Function "compress_block/1(*2)" after reorder-blocks {
+  All names   : compress_block/1
+                compress_block/trees.c/1
+  Number      : 66
+  State       : CFG constructed
+  Address     : 0x409a80
+  Size        : 0x3b0
+  MaxSize     : 0x3b0
+  Offset      : 0x9a80
+  Section     : .text
+  Orc Section : .local.text.compress_block/1
+  LSDA        : 0x0
+  IsSimple    : 1
+  IsMultiEntry: 0
+  IsSplit     : 0
+  BB Count    : 29
+  Hash        : 3df6f313002176cf
+  CFI Instrs  : 8
+  BB Layout   : .LBB00, .LFT0, .Ltmp7, .Ltmp16, .Ltmp14, .Ltmp2, .LFT1, .LFT2, .Ltmp4, .LFT3, .Ltmp5, .Ltmp6, .LFT4, .LFT5, .Ltmp10, .Ltmp11, .Ltmp9, .LFT6, .Ltmp12, .Ltmp13, .LFT7, .LFT8, .Ltmp8, .Ltmp15, .Ltmp1, .Ltmp3, .LFT9, .Ltmp17, .Ltmp18
+  Exec Count  : 19
+  Sample Count: 1824983
+  Profile Acc : 100.0%
+}
+.LBB00 (8 instructions, align : 1)
+  Entry Point
+  Exec Count : 19
+  CFI State : 0
+    00000000: 	str	x21, [sp, #-0x20]!
+    00000004: 	!CFI	$0	; OpDefCfaOffset 32
+    00000004: 	stp	x20, x19, [sp, #0x10]
+    00000008: 	!CFI	$1	; OpOffset Reg19 -8
+    00000008: 	!CFI	$2	; OpOffset Reg20 -16
+    00000008: 	!CFI	$3	; OpOffset Reg21 -32
+    00000008: 	ldr	w8, [x0, #0x170c]
+    0000000c: 	cbz	w8, .Ltmp1
+  Successors: .Ltmp1 (mispreds: 0, count: 0), .LFT0 (mispreds: 0, count: 19)
+  CFI State: 4
+
+.LFT0 (17 instructions, align : 1)
+  Exec Count : 19
+  CFI State : 4
+  Predecessors: .LBB00
+    00000010: 	mov	w14, #0x1730
+    00000014: 	mov	w8, wzr
+    00000018: 	adrp	x9, _length_code
+    0000001c: 	add	x9, x9, :lo12:_length_code
+    00000020: 	adrp	x10, "extra_lbits/1"
+    00000024: 	add	x10, x10, :lo12:"extra_lbits/1"
+    00000028: 	adrp	x11, _dist_code
+    0000002c: 	add	x11, x11, :lo12:_dist_code
+    00000030: 	mov	w12, #0x10
+    00000034: 	adrp	x13, "extra_dbits/1"
+    00000038: 	add	x13, x13, :lo12:"extra_dbits/1"
+    0000003c: 	adrp	x15, "base_dist/1"
+    00000040: 	add	x15, x15, :lo12:"base_dist/1"
+    00000044: 	add	x16, x0, x14
+    00000048: 	adrp	x17, "base_length/1"
+    0000004c: 	add	x17, x17, :lo12:"base_length/1"
+    00000050: 	b	.Ltmp2
+  Successors: .Ltmp2 (mispreds: 0, count: 19)
+  CFI State: 4
+
+.Ltmp7 (1 instructions, align : 1)
+  Exec Count : 136835
+  CFI State : 4
+  Predecessors: .Ltmp4
+    00000054: 	add	w18, w4, w18
+  Successors: .Ltmp16 (mispreds: 0, count: 136835)
+  CFI State: 4
+
+.Ltmp16 (1 instructions, align : 1)
+  Exec Count : 301249
+  CFI State : 4
+  Predecessors: .Ltmp8, .Ltmp15, .Ltmp7
+    00000058: 	str	w18, [x0, #0x1734]
+  Successors: .Ltmp14 (mispreds: 0, count: 301249)
+  CFI State: 4
+
+.Ltmp14 (4 instructions, align : 1)
+  Exec Count : 302349
+  CFI State : 4
+  Predecessors: .Ltmp13, .Ltmp16
+    0000005c: 	ldr	w3, [x0, #0x170c]
+    00000060: 	add	w8, w8, #0x3
+    00000064: 	cmp	w8, w3
+    00000068: 	b.hs	.Ltmp3
+  Successors: .Ltmp3 (mispreds: 0, count: 19), .Ltmp2 (mispreds: 0, count: 302330)
+  CFI State: 4
+
+.Ltmp2 (8 instructions, align : 1)
+  Exec Count : 302349
+  CFI State : 4
+  Predecessors: .LFT0, .Ltmp14
+    0000006c: 	ldr	x3, [x0, #0x1700]
+    00000070: 	add	w18, w8, #0x1
+    00000074: 	add	w5, w8, #0x2
+    00000078: 	ldrb	w4, [x3, w8, uxtw]
+    0000007c: 	ldrb	w18, [x3, w18, uxtw]
+    00000080: 	ldrb	w5, [x3, w5, uxtw]
+    00000084: 	orr	w18, w4, w18, lsl #8
+    00000088: 	cbz	w18, .Ltmp4
+  Successors: .Ltmp4 (mispreds: 0, count: 278225), .LFT1 (mispreds: 0, count: 24124)
+  CFI State: 4
+
+.LFT1 (12 instructions, align : 1)
+  Exec Count : 24124
+  CFI State : 4
+  Predecessors: .Ltmp2
+    0000008c: 	ldrb	w6, [x9, x5]
+    00000090: 	ldr	w19, [x0, #0x1734]
+    00000094: 	ldrh	w20, [x0, #0x1730]
+    00000098: 	add	x3, x1, x6, lsl #2
+    0000009c: 	ldrh	w7, [x3, #0x404]
+    000000a0: 	ldrh	w4, [x3, #0x406]
+    000000a4: 	lsl	w3, w7, w19
+    000000a8: 	sub	w21, w12, w4
+    000000ac: 	cmp	w19, w21
+    000000b0: 	orr	w3, w20, w3
+    000000b4: 	strh	w3, [x0, #0x1730]
+    000000b8: 	b.le	.Ltmp5
+  Successors: .Ltmp5 (mispreds: 0, count: 14993), .LFT2 (mispreds: 0, count: 9131)
+  CFI State: 4
+
+.LFT2 (19 instructions, align : 1)
+  Exec Count : 9131
+  CFI State : 4
+  Predecessors: .LFT1
+    000000bc: 	ldr	x19, [x0, #0x28]
+    000000c0: 	ldr	x20, [x0, #0x10]
+    000000c4: 	add	x21, x19, #0x1
+    000000c8: 	str	x21, [x0, #0x28]
+    000000cc: 	strb	w3, [x20, x19]
+    000000d0: 	add	x19, x0, x14
+    000000d4: 	ldr	x3, [x0, #0x28]
+    000000d8: 	ldr	x20, [x0, #0x10]
+    000000dc: 	ldrb	w19, [x19, #0x1]
+    000000e0: 	add	x21, x3, #0x1
+    000000e4: 	str	x21, [x0, #0x28]
+    000000e8: 	strb	w19, [x20, x3]
+    000000ec: 	ldr	w19, [x0, #0x1734]
+    000000f0: 	sub	w3, w12, w19
+    000000f4: 	add	w4, w4, w19
+    000000f8: 	lsr	w3, w7, w3
+    000000fc: 	sub	w4, w4, #0x10
+    00000100: 	strh	w3, [x0, #0x1730]
+    00000104: 	b	.Ltmp6
+  Successors: .Ltmp6 (mispreds: 0, count: 9131)
+  CFI State: 4
+
+.Ltmp4 (11 instructions, align : 1)
+  Exec Count : 278225
+  CFI State : 4
+  Predecessors: .Ltmp2
+    00000108: 	add	x18, x1, x5, lsl #2
+    0000010c: 	ldr	w4, [x0, #0x1734]
+    00000110: 	ldrh	w6, [x0, #0x1730]
+    00000114: 	ldrh	w3, [x18]
+    00000118: 	ldrh	w18, [x18, #0x2]
+    0000011c: 	lsl	w5, w3, w4
+    00000120: 	sub	w7, w12, w18
+    00000124: 	cmp	w4, w7
+    00000128: 	orr	w5, w6, w5
+    0000012c: 	strh	w5, [x0, #0x1730]
+    00000130: 	b.le	.Ltmp7
+  Successors: .Ltmp7 (mispreds: 0, count: 136835), .LFT3 (mispreds: 0, count: 141390)
+  CFI State: 4
+
+.LFT3 (15 instructions, align : 1)
+  Exec Count : 141390
+  CFI State : 4
+  Predecessors: .Ltmp4
+    00000134: 	ldr	x4, [x0, #0x28]
+    00000138: 	ldr	x6, [x0, #0x10]
+    0000013c: 	add	x7, x4, #0x1
+    00000140: 	str	x7, [x0, #0x28]
+    00000144: 	strb	w5, [x6, x4]
+    00000148: 	ldr	x4, [x0, #0x28]
+    0000014c: 	ldr	x5, [x0, #0x10]
+    00000150: 	ldrb	w7, [x16, #0x1]
+    00000154: 	add	x6, x4, #0x1
+    00000158: 	str	x6, [x0, #0x28]
+    0000015c: 	strb	w7, [x5, x4]
+    00000160: 	ldr	w4, [x0, #0x1734]
+    00000164: 	sub	w5, w12, w4
+    00000168: 	add	w18, w18, w4
+    0000016c: 	b	.Ltmp8
+  Successors: .Ltmp8 (mispreds: 0, count: 141390)
+  CFI State: 4
+
+.Ltmp5 (1 instructions, align : 1)
+  Exec Count : 14993
+  CFI State : 4
+  Predecessors: .LFT1
+    00000170: 	add	w4, w19, w4
+  Successors: .Ltmp6 (mispreds: 0, count: 14993)
+  CFI State: 4
+
+.Ltmp6 (4 instructions, align : 1)
+  Exec Count : 24124
+  CFI State : 4
+  Predecessors: .LFT2, .Ltmp5
+    00000174: 	sub	x7, x6, #0x1c
+    00000178: 	str	w4, [x0, #0x1734]
+    0000017c: 	cmn	x7, #0x14
+    00000180: 	b.lo	.Ltmp9
+  Successors: .Ltmp9 (mispreds: 0, count: 18519), .LFT4 (mispreds: 0, count: 5605)
+  CFI State: 4
+
+.LFT4 (7 instructions, align : 1)
+  Exec Count : 5605
+  CFI State : 4
+  Predecessors: .Ltmp6
+    00000184: 	ldr	w7, [x10, x6, lsl #2]
+    00000188: 	ldr	w6, [x17, x6, lsl #2]
+    0000018c: 	sub	w5, w5, w6
+    00000190: 	sub	w6, w12, w7
+    00000194: 	cmp	w4, w6
+    00000198: 	lsl	w6, w5, w4
+    0000019c: 	b.le	.Ltmp10
+  Successors: .Ltmp10 (mispreds: 0, count: 4251), .LFT5 (mispreds: 0, count: 1354)
+  CFI State: 4
+
+.LFT5 (21 instructions, align : 1)
+  Exec Count : 1354
+  CFI State : 4
+  Predecessors: .LFT4
+    000001a0: 	ldr	x4, [x0, #0x28]
+    000001a4: 	orr	w3, w3, w6
+    000001a8: 	ldr	x6, [x0, #0x10]
+    000001ac: 	strh	w3, [x0, #0x1730]
+    000001b0: 	add	x19, x4, #0x1
+    000001b4: 	str	x19, [x0, #0x28]
+    000001b8: 	strb	w3, [x6, x4]
+    000001bc: 	add	x4, x0, x14
+    000001c0: 	ldr	x3, [x0, #0x28]
+    000001c4: 	ldr	x6, [x0, #0x10]
+    000001c8: 	ldrb	w4, [x4, #0x1]
+    000001cc: 	add	x19, x3, #0x1
+    000001d0: 	str	x19, [x0, #0x28]
+    000001d4: 	strb	w4, [x6, x3]
+    000001d8: 	and	w3, w5, #0xffff
+    000001dc: 	ldr	w4, [x0, #0x1734]
+    000001e0: 	sub	w5, w12, w4
+    000001e4: 	add	w4, w7, w4
+    000001e8: 	lsr	w3, w3, w5
+    000001ec: 	sub	w4, w4, #0x10
+    000001f0: 	b	.Ltmp11
+  Successors: .Ltmp11 (mispreds: 0, count: 1354)
+  CFI State: 4
+
+.Ltmp10 (2 instructions, align : 1)
+  Exec Count : 4251
+  CFI State : 4
+  Predecessors: .LFT4
+    000001f4: 	orr	w3, w3, w6
+    000001f8: 	add	w4, w7, w4
+  Successors: .Ltmp11 (mispreds: 0, count: 4251)
+  CFI State: 4
+
+.Ltmp11 (2 instructions, align : 1)
+  Exec Count : 5605
+  CFI State : 4
+  Predecessors: .LFT5, .Ltmp10
+    000001fc: 	strh	w3, [x0, #0x1730]
+    00000200: 	str	w4, [x0, #0x1734]
+  Successors: .Ltmp9 (mispreds: 0, count: 5605)
+  CFI State: 4
+
+.Ltmp9 (15 instructions, align : 1)
+  Exec Count : 24124
+  CFI State : 4
+  Predecessors: .Ltmp6, .Ltmp11
+    00000204: 	sub	w5, w18, #0x1
+    00000208: 	cmp	w18, #0x101
+    0000020c: 	lsr	w6, w5, #7
+    00000210: 	add	w6, w6, #0x100
+    00000214: 	csel	w18, w5, w6, lo
+    00000218: 	ldrb	w6, [x11, w18, uxtw]
+    0000021c: 	add	x18, x2, x6, lsl #2
+    00000220: 	ldrh	w7, [x18]
+    00000224: 	ldrh	w18, [x18, #0x2]
+    00000228: 	lsl	w19, w7, w4
+    0000022c: 	sub	w20, w12, w18
+    00000230: 	cmp	w4, w20
+    00000234: 	orr	w3, w3, w19
+    00000238: 	strh	w3, [x0, #0x1730]
+    0000023c: 	b.le	.Ltmp12
+  Successors: .Ltmp12 (mispreds: 0, count: 20063), .LFT6 (mispreds: 0, count: 4061)
+  CFI State: 4
+
+.LFT6 (19 instructions, align : 1)
+  Exec Count : 4061
+  CFI State : 4
+  Predecessors: .Ltmp9
+    00000240: 	ldr	x4, [x0, #0x28]
+    00000244: 	ldr	x19, [x0, #0x10]
+    00000248: 	add	x20, x4, #0x1
+    0000024c: 	str	x20, [x0, #0x28]
+    00000250: 	strb	w3, [x19, x4]
+    00000254: 	add	x4, x0, x14
+    00000258: 	ldr	x3, [x0, #0x28]
+    0000025c: 	ldr	x19, [x0, #0x10]
+    00000260: 	ldrb	w4, [x4, #0x1]
+    00000264: 	add	x20, x3, #0x1
+    00000268: 	str	x20, [x0, #0x28]
+    0000026c: 	strb	w4, [x19, x3]
+    00000270: 	ldr	w4, [x0, #0x1734]
+    00000274: 	sub	w3, w12, w4
+    00000278: 	add	w18, w18, w4
+    0000027c: 	lsr	w3, w7, w3
+    00000280: 	sub	w18, w18, #0x10
+    00000284: 	strh	w3, [x0, #0x1730]
+    00000288: 	b	.Ltmp13
+  Successors: .Ltmp13 (mispreds: 0, count: 4061)
+  CFI State: 4
+
+.Ltmp12 (1 instructions, align : 1)
+  Exec Count : 20063
+  CFI State : 4
+  Predecessors: .Ltmp9
+    0000028c: 	add	w18, w4, w18
+  Successors: .Ltmp13 (mispreds: 0, count: 20063)
+  CFI State: 4
+
+.Ltmp13 (3 instructions, align : 1)
+  Exec Count : 24124
+  CFI State : 4
+  Predecessors: .LFT6, .Ltmp12
+    00000290: 	cmp	w6, #0x4
+    00000294: 	str	w18, [x0, #0x1734]
+    00000298: 	b.lo	.Ltmp14
+  Successors: .Ltmp14 (mispreds: 0, count: 1100), .LFT7 (mispreds: 0, count: 23024)
+  CFI State: 4
+
+.LFT7 (7 instructions, align : 1)
+  Exec Count : 23024
+  CFI State : 4
+  Predecessors: .Ltmp13
+    0000029c: 	ldr	w4, [x13, x6, lsl #2]
+    000002a0: 	ldr	w6, [x15, x6, lsl #2]
+    000002a4: 	sub	w5, w5, w6
+    000002a8: 	sub	w6, w12, w4
+    000002ac: 	cmp	w18, w6
+    000002b0: 	lsl	w6, w5, w18
+    000002b4: 	b.le	.Ltmp15
+  Successors: .Ltmp15 (mispreds: 0, count: 9511), .LFT8 (mispreds: 0, count: 13513)
+  CFI State: 4
+
+.LFT8 (18 instructions, align : 1)
+  Exec Count : 13513
+  CFI State : 4
+  Predecessors: .LFT7
+    000002b8: 	ldr	x18, [x0, #0x28]
+    000002bc: 	orr	w3, w3, w6
+    000002c0: 	ldr	x6, [x0, #0x10]
+    000002c4: 	strh	w3, [x0, #0x1730]
+    000002c8: 	add	x7, x18, #0x1
+    000002cc: 	str	x7, [x0, #0x28]
+    000002d0: 	strb	w3, [x6, x18]
+    000002d4: 	add	x3, x0, x14
+    000002d8: 	ldr	x18, [x0, #0x28]
+    000002dc: 	ldr	x6, [x0, #0x10]
+    000002e0: 	ldrb	w3, [x3, #0x1]
+    000002e4: 	add	x7, x18, #0x1
+    000002e8: 	str	x7, [x0, #0x28]
+    000002ec: 	strb	w3, [x6, x18]
+    000002f0: 	and	w3, w5, #0xffff
+    000002f4: 	ldr	w18, [x0, #0x1734]
+    000002f8: 	sub	w5, w12, w18
+    000002fc: 	add	w18, w4, w18
+  Successors: .Ltmp8 (mispreds: 0, count: 13513)
+  CFI State: 4
+
+.Ltmp8 (4 instructions, align : 1)
+  Exec Count : 154903
+  CFI State : 4
+  Predecessors: .LFT3, .LFT8
+    00000300: 	lsr	w3, w3, w5
+    00000304: 	strh	w3, [x0, #0x1730]
+    00000308: 	sub	w18, w18, #0x10
+    0000030c: 	b	.Ltmp16
+  Successors: .Ltmp16 (mispreds: 0, count: 154903)
+  CFI State: 4
+
+.Ltmp15 (4 instructions, align : 1)
+  Exec Count : 9511
+  CFI State : 4
+  Predecessors: .LFT7
+    00000310: 	orr	w3, w3, w6
+    00000314: 	add	w18, w4, w18
+    00000318: 	strh	w3, [x0, #0x1730]
+    0000031c: 	b	.Ltmp16
+  Successors: .Ltmp16 (mispreds: 0, count: 9511)
+  CFI State: 4
+
+.Ltmp1 (1 instructions, align : 1)
+  Exec Count : 0
+  CFI State : 4
+  Predecessors: .LBB00
+    00000320: 	ldr	w18, [x0, #0x1734]
+  Successors: .Ltmp3 (mispreds: 0, count: 0)
+  CFI State: 4
+
+.Ltmp3 (10 instructions, align : 1)
+  Exec Count : 19
+  CFI State : 4
+  Predecessors: .Ltmp14, .Ltmp1
+    00000324: 	ldrh	w9, [x1, #0x400]
+    00000328: 	ldrh	w8, [x1, #0x402]
+    0000032c: 	mov	w10, #0x10
+    00000330: 	ldrh	w12, [x0, #0x1730]
+    00000334: 	lsl	w11, w9, w18
+    00000338: 	sub	w13, w10, w8
+    0000033c: 	cmp	w18, w13
+    00000340: 	orr	w11, w12, w11
+    00000344: 	strh	w11, [x0, #0x1730]
+    00000348: 	b.le	.Ltmp17
+  Successors: .Ltmp17 (mispreds: 0, count: 4), .LFT9 (mispreds: 0, count: 15)
+  CFI State: 4
+
+.LFT9 (20 instructions, align : 1)
+  Exec Count : 15
+  CFI State : 4
+  Predecessors: .Ltmp3
+    0000034c: 	ldr	x12, [x0, #0x28]
+    00000350: 	ldr	x13, [x0, #0x10]
+    00000354: 	add	x14, x12, #0x1
+    00000358: 	str	x14, [x0, #0x28]
+    0000035c: 	strb	w11, [x13, x12]
+    00000360: 	mov	w12, #0x1730
+    00000364: 	ldr	x11, [x0, #0x28]
+    00000368: 	add	x12, x0, x12
+    0000036c: 	ldr	x13, [x0, #0x10]
+    00000370: 	ldrb	w12, [x12, #0x1]
+    00000374: 	add	x14, x11, #0x1
+    00000378: 	str	x14, [x0, #0x28]
+    0000037c: 	strb	w12, [x13, x11]
+    00000380: 	ldr	w11, [x0, #0x1734]
+    00000384: 	sub	w10, w10, w11
+    00000388: 	add	w8, w8, w11
+    0000038c: 	lsr	w9, w9, w10
+    00000390: 	sub	w8, w8, #0x10
+    00000394: 	strh	w9, [x0, #0x1730]
+    00000398: 	b	.Ltmp18
+  Successors: .Ltmp18 (mispreds: 0, count: 15)
+  CFI State: 4
+
+.Ltmp17 (1 instructions, align : 1)
+  Exec Count : 4
+  CFI State : 4
+  Predecessors: .Ltmp3
+    0000039c: 	add	w8, w18, w8
+  Successors: .Ltmp18 (mispreds: 0, count: 4)
+  CFI State: 4
+
+.Ltmp18 (8 instructions, align : 1)
+  Exec Count : 19
+  CFI State : 4
+  Predecessors: .LFT9, .Ltmp17
+    000003a0: 	ldp	x20, x19, [sp, #0x10]
+    000003a4: 	str	w8, [x0, #0x1734]
+    000003a8: 	ldr	x21, [sp], #0x20
+    000003ac: 	!CFI	$4	; OpDefCfaOffset 0
+    000003ac: 	!CFI	$5	; OpRestore Reg19
+    000003ac: 	!CFI	$6	; OpRestore Reg20
+    000003ac: 	!CFI	$7	; OpRestore Reg21
+    000003ac: 	ret
+  CFI State: 8
+
+DWARF CFI Instructions:
+    0:	OpDefCfaOffset 32
+    1:	OpOffset Reg19 -8
+    2:	OpOffset Reg20 -16
+    3:	OpOffset Reg21 -32
+    4:	OpDefCfaOffset 0
+    5:	OpRestore Reg19
+    6:	OpRestore Reg20
+    7:	OpRestore Reg21
+End of Function "compress_block/1(*2)"
+
+BOLT-INFO: 0 Functions were reordered by LoopInversionPass
+BOLT-INFO: Starting stub-insertion pass
+BOLT-INFO: Inserted 0 stubs in the hot area and 0 stubs in the cold area. Shared 0 times, iterated 1 times.
+BOLT-INFO: rewritten pac-ret DWARF info in 0 out of 105 functions (0.00%).
+BOLT-INFO: patched build-id (flipped first and last bits)
+BOLT-INFO: setting _end to 0x801410

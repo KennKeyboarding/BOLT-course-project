@@ -1,0 +1,20 @@
+Independent evidence checks at 2026-12-04T22:32:14.180872+08:00
+All three commands completed with exit status 0.
+
+Command: python3 scripts/check_results.py
+Verified 52 preparatory output checks and all independent profile hashes
+/Users/wuzhixuan/Documents/Codex/2026-11-19/llvm-bolt-github-llvm-llvm-llvm/work/bolt-layout-course-project/results: verified 460 timed outputs, pairs, and exact summary
+/Users/wuzhixuan/Documents/Codex/2026-11-19/llvm-bolt-github-llvm-llvm-llvm/work/bolt-layout-course-project/results/long-run: verified 460 timed outputs, pairs, and exact summary
+
+Command: python3 scripts/check_revision_results.py
+Verified 54 preparation outputs, 19 artifact hashes, and .text controls
+Verified concrete deflate_slow direction reversal and original/single/guard branch bytes
+Verified 672 timed outputs (576 formal), balanced order, paired statistics, and all intervals
+This is evidence consistency checking, not a new performance measurement or proof of benefit.
+
+Command: python3 scripts/check_zlib_confirmation.py
+Verified 54 preparation outputs, 19 artifact hashes, and .text controls
+Verified confirmation plan, unchanged 19 artifacts, frozen original evidence, and uniform 5x task counts
+Verified 672 timed outputs (576 formal), balanced order, paired statistics, and all intervals
+This is evidence consistency checking, not a new performance measurement or proof of benefit.
+Verified 48 separately recorded A/A outputs, adjacent pairs, and diagnostic summary

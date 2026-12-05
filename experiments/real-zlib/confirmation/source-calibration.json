@@ -1,0 +1,38 @@
+{
+  "access-log": {
+    "calibration_repetitions": 5,
+    "elapsed_ns": [
+      20325666,
+      20874292,
+      21036667
+    ],
+    "frozen_repetitions": 72
+  },
+  "source-code": {
+    "calibration_repetitions": 5,
+    "elapsed_ns": [
+      120350875,
+      120386791,
+      120993000
+    ],
+    "frozen_repetitions": 13
+  },
+  "telemetry": {
+    "calibration_repetitions": 5,
+    "elapsed_ns": [
+      75758250,
+      75658417,
+      80623542
+    ],
+    "frozen_repetitions": 20
+  },
+  "mixed-backup": {
+    "calibration_repetitions": 5,
+    "elapsed_ns": [
+      121954542,
+      124766084,
+      126648083
+    ],
+    "frozen_repetitions": 13
+  }
+}

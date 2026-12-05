@@ -1,0 +1,1762 @@
+{
+  "diagnostic_sampling": {
+    "access-log": {
+      "longest_match": {
+        "self_percent": 48.74,
+        "self_seconds": 1.74
+      },
+      "deflate_slow": {
+        "self_percent": 27.45,
+        "self_seconds": 0.98
+      },
+      "inflate_fast": {
+        "self_percent": 8.96,
+        "self_seconds": 0.32
+      },
+      "adler32_z": {
+        "self_percent": 7.56,
+        "self_seconds": 0.27
+      },
+      "compress_block": {
+        "self_percent": 4.2,
+        "self_seconds": 0.15
+      },
+      "main": {
+        "self_percent": 1.68,
+        "self_seconds": 0.06
+      },
+      "_init": {
+        "self_percent": 0.28,
+        "self_seconds": 0.01
+      },
+      "build_tree": {
+        "self_percent": 0.28,
+        "self_seconds": 0.01
+      },
+      "fill_window": {
+        "self_percent": 0.28,
+        "self_seconds": 0.01
+      },
+      "inflate": {
+        "self_percent": 0.28,
+        "self_seconds": 0.01
+      },
+      "inflate_table": {
+        "self_percent": 0.28,
+        "self_seconds": 0.01
+      }
+    },
+    "source-code": {
+      "longest_match": {
+        "self_percent": 68.14,
+        "self_seconds": 2.46
+      },
+      "deflate_slow": {
+        "self_percent": 14.4,
+        "self_seconds": 0.52
+      },
+      "inflate_fast": {
+        "self_percent": 8.86,
+        "self_seconds": 0.32
+      },
+      "compress_block": {
+        "self_percent": 5.54,
+        "self_seconds": 0.2
+      },
+      "adler32_z": {
+        "self_percent": 1.66,
+        "self_seconds": 0.06
+      },
+      "main": {
+        "self_percent": 0.83,
+        "self_seconds": 0.03
+      },
+      "_init": {
+        "self_percent": 0.55,
+        "self_seconds": 0.02
+      }
+    },
+    "telemetry": {
+      "longest_match": {
+        "self_percent": 40.94,
+        "self_seconds": 1.4
+      },
+      "deflate_slow": {
+        "self_percent": 28.95,
+        "self_seconds": 0.99
+      },
+      "inflate_fast": {
+        "self_percent": 10.82,
+        "self_seconds": 0.37
+      },
+      "main": {
+        "self_percent": 5.56,
+        "self_seconds": 0.19
+      },
+      "build_tree": {
+        "self_percent": 5.26,
+        "self_seconds": 0.18
+      },
+      "compress_block": {
+        "self_percent": 4.39,
+        "self_seconds": 0.15
+      },
+      "adler32_z": {
+        "self_percent": 1.75,
+        "self_seconds": 0.06
+      },
+      "inflate_table": {
+        "self_percent": 0.88,
+        "self_seconds": 0.03
+      },
+      "_init": {
+        "self_percent": 0.58,
+        "self_seconds": 0.02
+      },
+      "inflate": {
+        "self_percent": 0.29,
+        "self_seconds": 0.01
+      },
+      "pqdownheap": {
+        "self_percent": 0.29,
+        "self_seconds": 0.01
+      },
+      "send_tree": {
+        "self_percent": 0.29,
+        "self_seconds": 0.01
+      }
+    },
+    "mixed-backup": {
+      "longest_match": {
+        "self_percent": 46.85,
+        "self_seconds": 1.56
+      },
+      "deflate_slow": {
+        "self_percent": 23.42,
+        "self_seconds": 0.78
+      },
+      "inflate_fast": {
+        "self_percent": 11.41,
+        "self_seconds": 0.38
+      },
+      "compress_block": {
+        "self_percent": 7.81,
+        "self_seconds": 0.26
+      },
+      "build_tree": {
+        "self_percent": 3.9,
+        "self_seconds": 0.13
+      },
+      "main": {
+        "self_percent": 2.7,
+        "self_seconds": 0.09
+      },
+      "adler32_z": {
+        "self_percent": 2.1,
+        "self_seconds": 0.07
+      },
+      "_init": {
+        "self_percent": 0.3,
+        "self_seconds": 0.01
+      },
+      "_tr_flush_block": {
+        "self_percent": 0.3,
+        "self_seconds": 0.01
+      },
+      "inflate": {
+        "self_percent": 0.3,
+        "self_seconds": 0.01
+      },
+      "inflate_table": {
+        "self_percent": 0.3,
+        "self_seconds": 0.01
+      },
+      "pqdownheap": {
+        "self_percent": 0.3,
+        "self_seconds": 0.01
+      },
+      "send_tree": {
+        "self_percent": 0.3,
+        "self_seconds": 0.01
+      }
+    }
+  },
+  "whole_program_layouts": {
+    "single-a": {
+      "_init": {
+        "blocks": 1,
+        "input_size": "0x18",
+        "candidate_order": ".LBB00"
+      },
+      "_start": {
+        "blocks": 2,
+        "input_size": "0x3c",
+        "candidate_order": ".LBB01, .Ltmp0"
+      },
+      "call_weak_fn": {
+        "blocks": 3,
+        "input_size": "0x14",
+        "candidate_order": ".LBB02, .Ltmp1, .LFT0"
+      },
+      "__do_global_dtors_aux": {
+        "blocks": 3,
+        "input_size": "0x38",
+        "candidate_order": ".LBB05, .LFT5, .Ltmp4"
+      },
+      "frame_dummy": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB06"
+      },
+      "main": {
+        "blocks": 30,
+        "input_size": "0x26c",
+        "candidate_order": ".LBB07, .LFT6, .Ltmp6, .LFT8, .LFT9, .LFT10, .LFT11, .Ltmp9, .LFT12, .LFT13, .LFT14, .LFT15, .LFT16, .LFT17, .LFT18, .Ltmp10, .LFT19, .LFT20, .LFT21, .LFT22, .LFT23, .Ltmp15, .Ltmp14, .Ltmp11, .Ltmp7, .LFT7, .Ltmp5, .Ltmp8, .Ltmp13, .Ltmp12"
+      },
+      "compress2": {
+        "blocks": 9,
+        "input_size": "0xf8",
+        "candidate_order": ".LBB08, .LFT24, .Ltmp17, .Ltmp18, .Ltmp21, .Ltmp19, .Ltmp16, .LFT25, .Ltmp20"
+      },
+      "compressBound": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB09"
+      },
+      "uncompress2": {
+        "blocks": 20,
+        "input_size": "0x164",
+        "candidate_order": ".LBB010, .LFT26, .Ltmp23, .Ltmp24, .Ltmp25, .Ltmp26, .Ltmp29, .Ltmp27, .LFT28, .Ltmp31, .LFT29, .Ltmp33, .Ltmp34, .Ltmp22, .LFT27, .Ltmp28, .Ltmp30, .LFT30, .LFT31, .Ltmp32"
+      },
+      "uncompress": {
+        "blocks": 1,
+        "input_size": "0x24",
+        "candidate_order": ".LBB011"
+      },
+      "deflateInit_": {
+        "blocks": 1,
+        "input_size": "0x1c",
+        "candidate_order": ".LBB012"
+      },
+      "deflateInit2_": {
+        "blocks": 32,
+        "input_size": "0x2b8",
+        "candidate_order": ".LBB013, .LFT32, .LFT33, .LFT34, .LFT35, .Ltmp38, .Ltmp39, .Ltmp43, .LFT37, .Ltmp41, .Ltmp42, .LFT40, .LFT41, .LFT42, .LFT43, .LFT44, .LFT45, .Ltmp44, .LFT46, .LFT47, .LFT48, .LFT49, .LFT50, .LFT36, .LFT38, .Ltmp35, .Ltmp36, .Ltmp40, .LFT39, .Ltmp37, .Ltmp46, .Ltmp45"
+      },
+      "deflateEnd": {
+        "blocks": 21,
+        "input_size": "0x138",
+        "candidate_order": ".LBB014, .LFT51, .LFT52, .LFT53, .LFT54, .Ltmp48, .Ltmp50, .Ltmp55, .LFT56, .Ltmp51, .LFT57, .Ltmp52, .LFT58, .Ltmp53, .LFT59, .Ltmp54, .Ltmp49, .Ltmp47, .LFT55, .LFT60, .Ltmp56"
+      },
+      "deflateReset": {
+        "blocks": 3,
+        "input_size": "0xa8",
+        "candidate_order": ".LBB015, .LFT61, .Ltmp57"
+      },
+      "fill_window": {
+        "blocks": 39,
+        "input_size": "0x394",
+        "candidate_order": ".LBB016, .Ltmp77, .LFT62, .Ltmp59, .Ltmp68, .Ltmp58, .LFT67, .LFT68, .LFT69, .LFT70, .Ltmp74, .Ltmp73, .Ltmp71, .LFT71, .Ltmp76, .Ltmp75, .Ltmp70, .Ltmp78, .LFT74, .LFT75, .Ltmp80, .Ltmp60, .Ltmp62, .LFT64, .Ltmp63, .Ltmp65, .Ltmp67, .LFT66, .LFT63, .Ltmp61, .Ltmp64, .LFT65, .Ltmp66, .Ltmp69, .Ltmp72, .LFT72, .LFT73, .Ltmp79, .LFT76"
+      },
+      "deflateResetKeep": {
+        "blocks": 18,
+        "input_size": "0x108",
+        "candidate_order": ".LBB017, .LFT77, .LFT78, .LFT79, .LFT80, .Ltmp83, .Ltmp85, .LFT84, .Ltmp89, .Ltmp86, .Ltmp87, .Ltmp88, .Ltmp84, .Ltmp82, .Ltmp81, .LFT81, .LFT82, .LFT83"
+      },
+      "deflate": {
+        "blocks": 163,
+        "input_size": "0xf08",
+        "candidate_order": ".LBB018, .LFT85, .LFT86, .LFT87, .LFT88, .LFT89, .Ltmp92, .LFT94, .Ltmp98, .Ltmp93, .LFT91, .LFT92, .Ltmp95, .Ltmp96, .LFT95, .Ltmp100, .LFT100, .Ltmp103, .Ltmp105, .LFT103, .LFT104, .Ltmp110, .Ltmp122, .Ltmp123, .Ltmp111, .LFT106, .Ltmp106, .Ltmp112, .Ltmp124, .LFT139, .Ltmp116, .Ltmp152, .LFT154, .LFT155, .Ltmp156, .Ltmp157, .LFT158, .Ltmp160, .LFT159, .Ltmp159, .Ltmp164, .LFT165, .Ltmp166, .Ltmp167, .LFT167, .Ltmp168, .Ltmp97, .LFT90, .Ltmp91, .Ltmp90, .LFT93, .Ltmp94, .LFT96, .LFT97, .LFT98, .Ltmp101, .LFT99, .LFT101, .LFT102, .Ltmp107, .Ltmp153, .LFT157, .Ltmp109, .LFT105, .LFT107, .LFT108, .LFT109, .Ltmp115, .LFT112, .Ltmp119, .LFT113, .Ltmp120, .Ltmp121, .LFT118, .LFT119, .LFT120, .LFT121, .Ltmp128, .LFT122, .LFT123, .Ltmp129, .LFT124, .Ltmp133, .LFT125, .LFT126, .Ltmp131, .LFT127, .LFT128, .Ltmp132, .LFT129, .Ltmp130, .Ltmp127, .LFT130, .LFT131, .Ltmp134, .Ltmp126, .Ltmp104, .LFT110, .Ltmp99, .Ltmp108, .Ltmp113, .LFT111, .Ltmp118, .LFT115, .Ltmp114, .LFT114, .Ltmp117, .LFT116, .LFT117, .Ltmp125, .LFT132, .Ltmp136, .LFT133, .LFT134, .LFT135, .Ltmp139, .LFT136, .LFT137, .Ltmp140, .LFT138, .Ltmp138, .Ltmp137, .LFT140, .LFT141, .Ltmp143, .Ltmp135, .Ltmp141, .LFT142, .Ltmp145, .LFT143, .LFT144, .LFT145, .Ltmp148, .LFT146, .LFT147, .Ltmp149, .LFT148, .Ltmp147, .Ltmp146, .LFT149, .LFT150, .Ltmp144, .Ltmp142, .LFT151, .LFT152, .LFT153, .Ltmp151, .Ltmp150, .Ltmp102, .LFT156, .Ltmp154, .Ltmp155, .LFT160, .LFT161, .LFT162, .Ltmp162, .Ltmp161, .Ltmp158, .Ltmp163, .LFT163, .LFT164, .LFT166, .Ltmp165"
+      },
+      "flush_pending": {
+        "blocks": 4,
+        "input_size": "0x94",
+        "candidate_order": ".LBB019, .LFT168, .LFT169, .Ltmp169"
+      },
+      "deflate_slow": {
+        "blocks": 63,
+        "input_size": "0x6d4",
+        "candidate_order": ".LBB020, .Ltmp180, .Ltmp184, .Ltmp170, .Ltmp172, .Ltmp175, .LFT174, .LFT175, .LFT176, .Ltmp177, .Ltmp176, .LFT180, .LFT181, .Ltmp181, .LFT182, .Ltmp183, .Ltmp182, .LFT186, .Ltmp188, .Ltmp189, .LFT188, .LFT189, .Ltmp190, .LFT177, .Ltmp178, .LFT178, .LFT179, .LFT183, .Ltmp185, .LFT170, .Ltmp173, .LFT172, .Ltmp174, .Ltmp191, .LFT193, .Ltmp193, .Ltmp194, .LFT197, .LFT198, .Ltmp198, .Ltmp199, .LFT171, .Ltmp171, .LFT173, .Ltmp179, .LFT184, .LFT185, .Ltmp187, .LFT190, .LFT191, .LFT187, .Ltmp186, .LFT192, .LFT194, .Ltmp192, .LFT195, .LFT196, .Ltmp197, .LFT199, .LFT200, .Ltmp200, .Ltmp195, .Ltmp196"
+      },
+      "longest_match": {
+        "blocks": 30,
+        "input_size": "0x208",
+        "candidate_order": ".LBB021, .Ltmp205, .Ltmp206, .Ltmp213, .Ltmp204, .Ltmp203, .Ltmp208, .Ltmp202, .Ltmp211, .LFT213, .LFT214, .Ltmp201, .LFT215, .Ltmp214, .LFT201, .LFT202, .LFT203, .LFT204, .Ltmp210, .LFT205, .LFT206, .LFT207, .LFT208, .LFT209, .LFT210, .LFT211, .LFT212, .Ltmp209, .Ltmp207, .Ltmp212"
+      },
+      "inflateReset2": {
+        "blocks": 26,
+        "input_size": "0x188",
+        "candidate_order": ".LBB022, .LFT216, .LFT217, .LFT218, .LFT219, .LFT220, .LFT221, .LFT222, .Ltmp218, .Ltmp225, .Ltmp220, .Ltmp222, .LFT225, .LFT226, .LFT227, .LFT228, .LFT229, .Ltmp223, .Ltmp224, .Ltmp215, .Ltmp217, .LFT223, .LFT224, .Ltmp221, .Ltmp216, .Ltmp219"
+      },
+      "inflateInit_": {
+        "blocks": 15,
+        "input_size": "0xec",
+        "candidate_order": ".LBB023, .LFT230, .LFT231, .LFT232, .LFT233, .Ltmp229, .Ltmp230, .Ltmp232, .LFT235, .Ltmp227, .LFT234, .LFT236, .Ltmp226, .Ltmp228, .Ltmp231"
+      },
+      "inflateEnd": {
+        "blocks": 10,
+        "input_size": "0x9c",
+        "candidate_order": ".LBB025, .LFT481, .LFT482, .LFT483, .LFT484, .LFT485, .LFT486, .Ltmp444, .LFT487, .Ltmp443"
+      },
+      "inflate_table": {
+        "blocks": 102,
+        "input_size": "0x620",
+        "candidate_order": ".LBB026, .LFT488, .Ltmp446, .LFT489, .Ltmp447, .Ltmp449, .Ltmp450, .Ltmp451, .Ltmp452, .Ltmp453, .Ltmp454, .Ltmp455, .Ltmp456, .LFT499, .Ltmp457, .Ltmp458, .LFT501, .LFT498, .LFT492, .Ltmp448, .Ltmp463, .LFT504, .Ltmp462, .Ltmp464, .LFT506, .LFT507, .LFT508, .LFT509, .LFT510, .LFT511, .LFT512, .LFT513, .LFT514, .LFT515, .LFT516, .LFT517, .LFT518, .LFT519, .LFT520, .Ltmp466, .LFT522, .LFT523, .Ltmp469, .Ltmp468, .Ltmp467, .LFT524, .Ltmp471, .LFT540, .LFT525, .LFT526, .Ltmp470, .Ltmp473, .LFT528, .LFT527, .Ltmp475, .Ltmp477, .LFT529, .Ltmp478, .LFT530, .LFT531, .LFT532, .Ltmp479, .LFT533, .Ltmp481, .Ltmp474, .Ltmp476, .Ltmp483, .Ltmp485, .Ltmp482, .LFT537, .LFT538, .Ltmp486, .LFT534, .LFT535, .Ltmp484, .LFT536, .Ltmp480, .Ltmp487, .Ltmp490, .Ltmp472, .LFT490, .Ltmp445, .LFT491, .LFT493, .LFT494, .LFT495, .LFT496, .LFT497, .LFT500, .Ltmp459, .LFT502, .Ltmp460, .LFT503, .LFT505, .LFT521, .Ltmp465, .LFT539, .LFT541, .Ltmp461, .LFT542, .Ltmp488, .Ltmp489"
+      },
+      "_tr_init": {
+        "blocks": 1,
+        "input_size": "0x48",
+        "candidate_order": ".LBB027"
+      },
+      "init_block": {
+        "blocks": 3,
+        "input_size": "0x100",
+        "candidate_order": ".LBB028, .Ltmp491, .LFT543"
+      },
+      "_tr_flush_bits": {
+        "blocks": 6,
+        "input_size": "0x90",
+        "candidate_order": ".LBB029, .Ltmp492, .Ltmp494, .LFT545, .Ltmp493, .LFT544"
+      },
+      "_tr_flush_block": {
+        "blocks": 119,
+        "input_size": "0x864",
+        "candidate_order": ".LBB030, .LFT546, .LFT547, .Ltmp499, .Ltmp497, .LFT548, .Ltmp498, .LFT550, .Ltmp502, .Ltmp500, .Ltmp496, .LFT552, .Ltmp514, .Ltmp509, .Ltmp507, .Ltmp510, .Ltmp505, .LFT553, .Ltmp506, .LFT554, .Ltmp513, .Ltmp508, .Ltmp511, .LFT557, .LFT555, .LFT556, .Ltmp512, .Ltmp504, .LFT558, .Ltmp520, .Ltmp518, .Ltmp521, .Ltmp516, .LFT559, .Ltmp517, .LFT560, .Ltmp524, .Ltmp519, .Ltmp522, .LFT563, .Ltmp525, .Ltmp515, .Ltmp526, .LFT565, .Ltmp527, .LFT580, .Ltmp543, .Ltmp544, .Ltmp546, .Ltmp549, .Ltmp550, .Ltmp552, .Ltmp553, .Ltmp554, .Ltmp555, .LFT588, .Ltmp557, .Ltmp560, .Ltmp561, .Ltmp558, .LFT589, .Ltmp559, .Ltmp551, .Ltmp545, .LFT590, .LFT591, .Ltmp564, .Ltmp565, .Ltmp562, .LFT549, .Ltmp495, .Ltmp501, .LFT551, .Ltmp503, .Ltmp532, .LFT569, .LFT561, .LFT562, .Ltmp523, .LFT564, .Ltmp528, .LFT566, .Ltmp529, .LFT567, .Ltmp530, .LFT568, .Ltmp531, .LFT570, .Ltmp533, .LFT571, .Ltmp534, .LFT572, .Ltmp535, .LFT573, .Ltmp536, .LFT574, .Ltmp537, .LFT575, .Ltmp538, .LFT576, .Ltmp539, .LFT577, .Ltmp540, .LFT578, .Ltmp541, .LFT579, .Ltmp542, .LFT581, .LFT582, .LFT583, .LFT584, .Ltmp548, .LFT585, .Ltmp547, .LFT586, .LFT587, .Ltmp556, .Ltmp563, .LFT592"
+      },
+      "build_tree": {
+        "blocks": 77,
+        "input_size": "0x714",
+        "candidate_order": ".LBB031, .LFT593, .LFT594, .Ltmp570, .Ltmp567, .Ltmp569, .Ltmp568, .Ltmp613, .Ltmp572, .LFT595, .Ltmp578, .LFT600, .Ltmp584, .Ltmp580, .LFT598, .Ltmp582, .Ltmp577, .LFT597, .Ltmp579, .Ltmp583, .LFT596, .LFT599, .Ltmp581, .Ltmp576, .LFT601, .Ltmp585, .LFT604, .Ltmp591, .Ltmp587, .Ltmp573, .Ltmp575, .LFT605, .Ltmp594, .Ltmp590, .LFT603, .Ltmp592, .Ltmp586, .LFT602, .Ltmp589, .Ltmp593, .Ltmp588, .Ltmp574, .LFT606, .Ltmp599, .Ltmp600, .LFT609, .Ltmp598, .Ltmp596, .LFT607, .LFT608, .Ltmp597, .Ltmp595, .LFT616, .LFT617, .Ltmp611, .LFT618, .Ltmp610, .Ltmp609, .Ltmp608, .LFT610, .Ltmp602, .Ltmp601, .LFT611, .LFT612, .LFT613, .Ltmp603, .Ltmp605, .Ltmp607, .Ltmp604, .Ltmp606, .LFT614, .LFT615, .Ltmp566, .Ltmp571, .Ltmp612, .LFT619, .Ltmp614"
+      },
+      "compress_block": {
+        "blocks": 29,
+        "input_size": "0x3b0",
+        "candidate_order": ".LBB032, .LFT620, .LFT622, .LFT628, .Ltmp622, .Ltmp630, .Ltmp628, .Ltmp616, .LFT621, .Ltmp619, .Ltmp620, .LFT624, .Ltmp624, .Ltmp625, .Ltmp623, .Ltmp626, .Ltmp627, .LFT627, .Ltmp629, .LFT626, .LFT625, .Ltmp618, .LFT623, .Ltmp621, .Ltmp617, .Ltmp631, .LFT629, .Ltmp632, .Ltmp615"
+      },
+      "pqdownheap": {
+        "blocks": 15,
+        "input_size": "0x108",
+        "candidate_order": ".LBB033, .Ltmp633, .Ltmp634, .LFT630, .Ltmp637, .Ltmp641, .Ltmp636, .LFT633, .Ltmp642, .Ltmp638, .LFT631, .Ltmp640, .LFT632, .Ltmp639, .Ltmp635"
+      },
+      "send_tree": {
+        "blocks": 43,
+        "input_size": "0x49c",
+        "candidate_order": ".LBB034, .LFT634, .Ltmp657, .Ltmp660, .LFT643, .Ltmp661, .Ltmp667, .Ltmp648, .Ltmp653, .LFT641, .Ltmp658, .Ltmp659, .Ltmp666, .Ltmp665, .Ltmp668, .Ltmp647, .Ltmp669, .Ltmp644, .LFT635, .Ltmp646, .LFT636, .Ltmp649, .LFT637, .Ltmp652, .Ltmp650, .LFT648, .Ltmp651, .Ltmp645, .Ltmp643, .LFT638, .LFT639, .Ltmp655, .LFT640, .Ltmp656, .Ltmp654, .Ltmp662, .LFT644, .Ltmp663, .Ltmp664, .LFT642, .LFT647, .LFT646, .LFT645"
+      },
+      "zcalloc": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB035"
+      },
+      "zcfree": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB036"
+      },
+      "adler32_z": {
+        "blocks": 20,
+        "input_size": "0x330",
+        "candidate_order": ".LBB037, .Ltmp670, .LFT650, .Ltmp672, .LFT652, .Ltmp671, .Ltmp677, .Ltmp676, .LFT653, .LFT654, .LFT655, .Ltmp675, .LFT656, .Ltmp679, .Ltmp680, .Ltmp678, .LFT649, .LFT651, .Ltmp674, .Ltmp673"
+      },
+      "adler32": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB038"
+      },
+      "inflate_fast": {
+        "blocks": 137,
+        "input_size": "0xb38",
+        "candidate_order": ".LBB039, .LFT663, .Ltmp727, .Ltmp720, .LFT660, .Ltmp687, .LFT657, .Ltmp681, .Ltmp685, .Ltmp683, .LFT661, .Ltmp689, .Ltmp688, .Ltmp690, .Ltmp691, .Ltmp694, .Ltmp696, .Ltmp697, .Ltmp712, .Ltmp726, .LFT694, .Ltmp719, .LFT695, .Ltmp728, .LFT665, .Ltmp695, .Ltmp693, .LFT664, .LFT658, .LFT659, .Ltmp682, .Ltmp684, .Ltmp753, .Ltmp754, .Ltmp686, .LFT662, .LFT666, .LFT667, .LFT668, .Ltmp698, .LFT669, .LFT670, .LFT671, .LFT672, .Ltmp703, .Ltmp734, .Ltmp705, .LFT673, .Ltmp735, .LFT674, .Ltmp707, .Ltmp709, .Ltmp749, .Ltmp711, .Ltmp751, .Ltmp747, .LFT675, .LFT676, .LFT677, .LFT678, .LFT679, .LFT680, .LFT681, .LFT682, .LFT683, .LFT684, .LFT685, .LFT686, .LFT687, .Ltmp717, .LFT688, .LFT689, .Ltmp700, .LFT690, .LFT691, .Ltmp723, .Ltmp701, .LFT692, .LFT693, .Ltmp725, .Ltmp716, .Ltmp702, .Ltmp710, .LFT701, .LFT702, .LFT703, .LFT704, .LFT705, .LFT706, .LFT707, .LFT708, .LFT709, .LFT710, .LFT711, .LFT712, .LFT713, .Ltmp742, .LFT714, .Ltmp744, .Ltmp746, .LFT717, .Ltmp718, .Ltmp722, .LFT696, .Ltmp724, .LFT697, .Ltmp729, .Ltmp731, .LFT698, .Ltmp732, .Ltmp704, .Ltmp733, .LFT699, .LFT700, .Ltmp706, .Ltmp721, .Ltmp730, .Ltmp745, .LFT715, .Ltmp715, .Ltmp708, .Ltmp748, .LFT716, .Ltmp740, .Ltmp741, .Ltmp736, .Ltmp752, .Ltmp743, .Ltmp750, .Ltmp714, .Ltmp739, .Ltmp738, .Ltmp713, .Ltmp737, .LFT718, .Ltmp699, .Ltmp692"
+      },
+      "_fini": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB040"
+      }
+    },
+    "single-b": {
+      "_init": {
+        "blocks": 1,
+        "input_size": "0x18",
+        "candidate_order": ".LBB00"
+      },
+      "_start": {
+        "blocks": 2,
+        "input_size": "0x3c",
+        "candidate_order": ".LBB01, .Ltmp0"
+      },
+      "call_weak_fn": {
+        "blocks": 3,
+        "input_size": "0x14",
+        "candidate_order": ".LBB02, .Ltmp1, .LFT0"
+      },
+      "__do_global_dtors_aux": {
+        "blocks": 3,
+        "input_size": "0x38",
+        "candidate_order": ".LBB05, .LFT5, .Ltmp4"
+      },
+      "frame_dummy": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB06"
+      },
+      "main": {
+        "blocks": 30,
+        "input_size": "0x26c",
+        "candidate_order": ".LBB07, .LFT6, .Ltmp6, .LFT8, .LFT9, .LFT10, .LFT11, .Ltmp9, .LFT12, .LFT13, .LFT14, .LFT15, .LFT16, .LFT17, .LFT18, .Ltmp10, .LFT19, .LFT20, .LFT21, .LFT22, .LFT23, .Ltmp15, .Ltmp14, .Ltmp11, .Ltmp7, .LFT7, .Ltmp5, .Ltmp8, .Ltmp13, .Ltmp12"
+      },
+      "compress2": {
+        "blocks": 9,
+        "input_size": "0xf8",
+        "candidate_order": ".LBB08, .LFT24, .Ltmp17, .Ltmp18, .Ltmp21, .Ltmp19, .Ltmp16, .LFT25, .Ltmp20"
+      },
+      "compressBound": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB09"
+      },
+      "uncompress2": {
+        "blocks": 20,
+        "input_size": "0x164",
+        "candidate_order": ".LBB010, .LFT26, .Ltmp23, .Ltmp24, .Ltmp25, .Ltmp26, .Ltmp29, .Ltmp27, .LFT28, .Ltmp31, .LFT29, .Ltmp33, .Ltmp34, .Ltmp22, .LFT27, .Ltmp28, .Ltmp30, .LFT30, .LFT31, .Ltmp32"
+      },
+      "uncompress": {
+        "blocks": 1,
+        "input_size": "0x24",
+        "candidate_order": ".LBB011"
+      },
+      "deflateInit_": {
+        "blocks": 1,
+        "input_size": "0x1c",
+        "candidate_order": ".LBB012"
+      },
+      "deflateInit2_": {
+        "blocks": 32,
+        "input_size": "0x2b8",
+        "candidate_order": ".LBB013, .LFT32, .LFT33, .LFT34, .LFT35, .Ltmp38, .Ltmp39, .Ltmp43, .LFT37, .Ltmp41, .Ltmp42, .LFT40, .LFT41, .LFT42, .LFT43, .LFT44, .LFT45, .Ltmp44, .LFT46, .LFT47, .LFT48, .LFT49, .LFT50, .LFT36, .LFT38, .Ltmp35, .Ltmp36, .Ltmp40, .LFT39, .Ltmp37, .Ltmp46, .Ltmp45"
+      },
+      "deflateEnd": {
+        "blocks": 21,
+        "input_size": "0x138",
+        "candidate_order": ".LBB014, .LFT51, .LFT52, .LFT53, .LFT54, .Ltmp48, .Ltmp50, .Ltmp55, .LFT56, .Ltmp51, .LFT57, .Ltmp52, .LFT58, .Ltmp53, .LFT59, .Ltmp54, .Ltmp49, .Ltmp47, .LFT55, .LFT60, .Ltmp56"
+      },
+      "deflateReset": {
+        "blocks": 3,
+        "input_size": "0xa8",
+        "candidate_order": ".LBB015, .LFT61, .Ltmp57"
+      },
+      "fill_window": {
+        "blocks": 39,
+        "input_size": "0x394",
+        "candidate_order": ".LBB016, .Ltmp77, .Ltmp58, .Ltmp70, .Ltmp78, .Ltmp68, .LFT67, .LFT68, .LFT69, .LFT70, .Ltmp74, .Ltmp73, .Ltmp71, .LFT71, .Ltmp76, .Ltmp75, .LFT62, .Ltmp59, .LFT74, .LFT75, .Ltmp80, .Ltmp60, .Ltmp62, .LFT64, .Ltmp63, .Ltmp65, .Ltmp67, .LFT66, .LFT63, .Ltmp61, .Ltmp64, .LFT65, .Ltmp66, .Ltmp69, .Ltmp72, .LFT72, .LFT73, .Ltmp79, .LFT76"
+      },
+      "deflateResetKeep": {
+        "blocks": 18,
+        "input_size": "0x108",
+        "candidate_order": ".LBB017, .LFT77, .LFT78, .LFT79, .LFT80, .Ltmp83, .Ltmp85, .LFT84, .Ltmp89, .Ltmp86, .Ltmp87, .Ltmp88, .Ltmp84, .Ltmp82, .Ltmp81, .LFT81, .LFT82, .LFT83"
+      },
+      "deflate": {
+        "blocks": 163,
+        "input_size": "0xf08",
+        "candidate_order": ".LBB018, .LFT85, .LFT86, .LFT87, .LFT88, .LFT89, .Ltmp92, .LFT94, .Ltmp98, .Ltmp93, .LFT91, .LFT92, .Ltmp95, .Ltmp96, .LFT95, .Ltmp100, .LFT100, .Ltmp103, .Ltmp105, .LFT103, .LFT104, .Ltmp110, .Ltmp122, .Ltmp123, .Ltmp111, .LFT106, .Ltmp106, .Ltmp112, .Ltmp124, .LFT139, .Ltmp116, .Ltmp152, .LFT154, .LFT155, .Ltmp156, .Ltmp157, .LFT158, .Ltmp160, .LFT159, .Ltmp159, .Ltmp164, .LFT165, .Ltmp166, .Ltmp167, .LFT167, .Ltmp168, .Ltmp97, .LFT90, .Ltmp91, .Ltmp90, .LFT93, .Ltmp94, .LFT96, .LFT97, .LFT98, .Ltmp101, .LFT99, .LFT101, .LFT102, .Ltmp107, .Ltmp153, .LFT157, .Ltmp109, .LFT105, .LFT107, .LFT108, .LFT109, .Ltmp115, .LFT112, .Ltmp119, .LFT113, .Ltmp120, .Ltmp121, .LFT118, .LFT119, .LFT120, .LFT121, .Ltmp128, .LFT122, .LFT123, .Ltmp129, .LFT124, .Ltmp133, .LFT125, .LFT126, .Ltmp131, .LFT127, .LFT128, .Ltmp132, .LFT129, .Ltmp130, .Ltmp127, .LFT130, .LFT131, .Ltmp134, .Ltmp126, .Ltmp104, .LFT110, .Ltmp99, .Ltmp108, .Ltmp113, .LFT111, .Ltmp118, .LFT115, .Ltmp114, .LFT114, .Ltmp117, .LFT116, .LFT117, .Ltmp125, .LFT132, .Ltmp136, .LFT133, .LFT134, .LFT135, .Ltmp139, .LFT136, .LFT137, .Ltmp140, .LFT138, .Ltmp138, .Ltmp137, .LFT140, .LFT141, .Ltmp143, .Ltmp135, .Ltmp141, .LFT142, .Ltmp145, .LFT143, .LFT144, .LFT145, .Ltmp148, .LFT146, .LFT147, .Ltmp149, .LFT148, .Ltmp147, .Ltmp146, .LFT149, .LFT150, .Ltmp144, .Ltmp142, .LFT151, .LFT152, .LFT153, .Ltmp151, .Ltmp150, .Ltmp102, .LFT156, .Ltmp154, .Ltmp155, .LFT160, .LFT161, .LFT162, .Ltmp162, .Ltmp161, .Ltmp158, .Ltmp163, .LFT163, .LFT164, .LFT166, .Ltmp165"
+      },
+      "flush_pending": {
+        "blocks": 4,
+        "input_size": "0x94",
+        "candidate_order": ".LBB019, .LFT168, .LFT169, .Ltmp169"
+      },
+      "deflate_slow": {
+        "blocks": 63,
+        "input_size": "0x6d4",
+        "candidate_order": ".LBB020, .LFT180, .LFT181, .Ltmp181, .LFT182, .Ltmp183, .Ltmp182, .Ltmp184, .Ltmp177, .Ltmp176, .Ltmp180, .LFT183, .Ltmp185, .Ltmp170, .Ltmp172, .Ltmp175, .LFT174, .LFT175, .LFT176, .LFT177, .Ltmp178, .LFT178, .LFT179, .Ltmp179, .LFT170, .Ltmp173, .LFT172, .LFT184, .Ltmp186, .LFT185, .Ltmp187, .LFT190, .LFT191, .Ltmp174, .Ltmp191, .LFT193, .LFT194, .Ltmp194, .LFT197, .LFT198, .Ltmp198, .Ltmp199, .LFT171, .Ltmp171, .LFT173, .LFT186, .LFT187, .Ltmp189, .LFT188, .LFT189, .Ltmp190, .Ltmp188, .LFT192, .Ltmp192, .LFT195, .LFT196, .Ltmp197, .LFT199, .LFT200, .Ltmp200, .Ltmp195, .Ltmp193, .Ltmp196"
+      },
+      "longest_match": {
+        "blocks": 30,
+        "input_size": "0x208",
+        "candidate_order": ".LBB021, .Ltmp205, .Ltmp213, .Ltmp203, .Ltmp206, .Ltmp204, .Ltmp208, .Ltmp202, .Ltmp211, .LFT213, .LFT214, .Ltmp201, .LFT215, .Ltmp214, .LFT201, .LFT202, .LFT203, .LFT204, .Ltmp210, .LFT205, .LFT206, .LFT207, .LFT208, .LFT209, .LFT210, .LFT211, .LFT212, .Ltmp209, .Ltmp207, .Ltmp212"
+      },
+      "inflateReset2": {
+        "blocks": 26,
+        "input_size": "0x188",
+        "candidate_order": ".LBB022, .LFT216, .LFT217, .LFT218, .LFT219, .LFT220, .LFT221, .LFT222, .Ltmp218, .Ltmp225, .Ltmp220, .Ltmp222, .LFT225, .LFT226, .LFT227, .LFT228, .LFT229, .Ltmp223, .Ltmp224, .Ltmp215, .Ltmp217, .LFT223, .LFT224, .Ltmp221, .Ltmp216, .Ltmp219"
+      },
+      "inflateInit_": {
+        "blocks": 15,
+        "input_size": "0xec",
+        "candidate_order": ".LBB023, .LFT230, .LFT231, .LFT232, .LFT233, .Ltmp229, .Ltmp230, .Ltmp232, .LFT235, .Ltmp227, .LFT234, .LFT236, .Ltmp226, .Ltmp228, .Ltmp231"
+      },
+      "inflateEnd": {
+        "blocks": 10,
+        "input_size": "0x9c",
+        "candidate_order": ".LBB025, .LFT481, .LFT482, .LFT483, .LFT484, .LFT485, .LFT486, .Ltmp444, .LFT487, .Ltmp443"
+      },
+      "inflate_table": {
+        "blocks": 102,
+        "input_size": "0x620",
+        "candidate_order": ".LBB026, .LFT488, .Ltmp446, .LFT489, .Ltmp447, .Ltmp449, .Ltmp450, .Ltmp451, .Ltmp452, .Ltmp453, .Ltmp454, .Ltmp455, .LFT498, .Ltmp448, .Ltmp463, .LFT504, .LFT492, .LFT495, .Ltmp462, .Ltmp464, .LFT506, .LFT507, .LFT508, .LFT509, .LFT510, .LFT511, .LFT512, .LFT513, .LFT514, .LFT515, .LFT516, .LFT517, .LFT518, .LFT519, .LFT520, .Ltmp466, .LFT522, .LFT523, .Ltmp469, .Ltmp468, .Ltmp467, .LFT524, .Ltmp471, .LFT540, .LFT525, .LFT526, .Ltmp470, .Ltmp473, .Ltmp486, .LFT528, .LFT527, .Ltmp475, .Ltmp477, .LFT529, .Ltmp478, .LFT530, .Ltmp479, .Ltmp481, .Ltmp474, .Ltmp476, .LFT531, .LFT532, .LFT533, .LFT534, .LFT535, .Ltmp484, .LFT536, .Ltmp485, .Ltmp482, .LFT537, .LFT538, .Ltmp483, .Ltmp480, .Ltmp487, .Ltmp490, .Ltmp472, .LFT496, .Ltmp456, .LFT499, .LFT491, .LFT493, .LFT490, .LFT497, .Ltmp445, .LFT494, .Ltmp457, .LFT500, .Ltmp458, .LFT501, .Ltmp459, .LFT502, .Ltmp460, .LFT503, .LFT505, .LFT521, .Ltmp465, .LFT539, .LFT541, .Ltmp461, .LFT542, .Ltmp488, .Ltmp489"
+      },
+      "_tr_init": {
+        "blocks": 1,
+        "input_size": "0x48",
+        "candidate_order": ".LBB027"
+      },
+      "init_block": {
+        "blocks": 3,
+        "input_size": "0x100",
+        "candidate_order": ".LBB028, .Ltmp491, .LFT543"
+      },
+      "_tr_flush_bits": {
+        "blocks": 6,
+        "input_size": "0x90",
+        "candidate_order": ".LBB029, .Ltmp492, .LFT545, .Ltmp493, .Ltmp494, .LFT544"
+      },
+      "_tr_flush_block": {
+        "blocks": 119,
+        "input_size": "0x864",
+        "candidate_order": ".LBB030, .LFT546, .Ltmp496, .LFT552, .Ltmp511, .LFT557, .Ltmp508, .LFT555, .LFT556, .Ltmp512, .Ltmp506, .LFT554, .Ltmp513, .Ltmp510, .Ltmp505, .LFT553, .Ltmp507, .Ltmp509, .Ltmp504, .LFT558, .Ltmp520, .Ltmp518, .Ltmp521, .Ltmp516, .LFT559, .Ltmp517, .LFT560, .Ltmp524, .Ltmp519, .Ltmp522, .LFT563, .Ltmp515, .Ltmp526, .LFT565, .Ltmp527, .LFT580, .Ltmp543, .LFT581, .Ltmp544, .Ltmp546, .Ltmp549, .Ltmp550, .Ltmp552, .Ltmp553, .LFT587, .Ltmp555, .Ltmp556, .Ltmp557, .Ltmp554, .Ltmp560, .Ltmp561, .Ltmp558, .LFT589, .Ltmp559, .Ltmp551, .Ltmp545, .Ltmp562, .Ltmp528, .LFT566, .LFT564, .LFT547, .Ltmp497, .LFT548, .LFT549, .Ltmp500, .LFT588, .LFT590, .LFT591, .Ltmp564, .Ltmp565, .Ltmp499, .Ltmp498, .LFT550, .LFT551, .Ltmp502, .Ltmp495, .Ltmp501, .Ltmp514, .LFT561, .LFT562, .Ltmp523, .Ltmp525, .Ltmp529, .LFT567, .Ltmp530, .LFT568, .Ltmp503, .Ltmp532, .LFT569, .Ltmp531, .LFT570, .Ltmp533, .LFT571, .Ltmp534, .LFT572, .Ltmp535, .LFT573, .Ltmp536, .LFT574, .Ltmp537, .LFT575, .Ltmp538, .LFT576, .Ltmp539, .LFT577, .Ltmp540, .LFT578, .Ltmp541, .LFT579, .Ltmp542, .LFT582, .LFT583, .LFT584, .Ltmp548, .LFT585, .Ltmp547, .LFT586, .Ltmp563, .LFT592"
+      },
+      "build_tree": {
+        "blocks": 77,
+        "input_size": "0x714",
+        "candidate_order": ".LBB031, .LFT593, .LFT617, .Ltmp611, .LFT618, .Ltmp610, .Ltmp609, .Ltmp578, .LFT600, .Ltmp584, .Ltmp580, .LFT598, .Ltmp582, .Ltmp577, .LFT597, .Ltmp579, .Ltmp583, .Ltmp581, .Ltmp576, .LFT601, .LFT605, .Ltmp594, .Ltmp590, .LFT603, .Ltmp592, .Ltmp586, .LFT602, .Ltmp589, .Ltmp593, .Ltmp591, .Ltmp587, .Ltmp573, .Ltmp575, .Ltmp588, .Ltmp585, .LFT596, .Ltmp569, .Ltmp570, .Ltmp567, .LFT594, .Ltmp568, .Ltmp613, .Ltmp572, .LFT595, .LFT608, .Ltmp600, .LFT609, .Ltmp598, .Ltmp596, .LFT607, .Ltmp599, .LFT599, .LFT604, .Ltmp608, .Ltmp574, .LFT606, .LFT610, .Ltmp602, .Ltmp601, .LFT611, .LFT612, .LFT613, .Ltmp603, .Ltmp604, .Ltmp606, .LFT614, .Ltmp607, .Ltmp605, .LFT615, .Ltmp597, .Ltmp595, .LFT616, .Ltmp566, .Ltmp571, .Ltmp612, .LFT619, .Ltmp614"
+      },
+      "compress_block": {
+        "blocks": 29,
+        "input_size": "0x3b0",
+        "candidate_order": ".LBB032, .LFT620, .LFT622, .LFT623, .Ltmp622, .Ltmp630, .Ltmp628, .Ltmp616, .Ltmp618, .Ltmp621, .Ltmp629, .LFT621, .Ltmp619, .Ltmp620, .Ltmp623, .Ltmp626, .Ltmp627, .LFT627, .LFT628, .LFT624, .Ltmp624, .Ltmp625, .LFT626, .LFT625, .Ltmp617, .LFT629, .Ltmp632, .Ltmp631, .Ltmp615"
+      },
+      "pqdownheap": {
+        "blocks": 15,
+        "input_size": "0x108",
+        "candidate_order": ".LBB033, .Ltmp633, .Ltmp634, .LFT630, .Ltmp637, .Ltmp641, .Ltmp638, .LFT631, .Ltmp640, .Ltmp635, .LFT632, .Ltmp639, .LFT633, .Ltmp642, .Ltmp636"
+      },
+      "send_tree": {
+        "blocks": 43,
+        "input_size": "0x49c",
+        "candidate_order": ".LBB034, .LFT634, .LFT640, .Ltmp653, .LFT641, .Ltmp658, .Ltmp659, .Ltmp666, .LFT644, .Ltmp648, .LFT638, .LFT639, .Ltmp655, .Ltmp656, .Ltmp654, .Ltmp662, .Ltmp663, .Ltmp664, .Ltmp665, .Ltmp646, .LFT636, .Ltmp649, .LFT637, .Ltmp652, .Ltmp650, .LFT648, .Ltmp669, .Ltmp644, .LFT635, .Ltmp647, .Ltmp668, .Ltmp651, .Ltmp645, .Ltmp643, .LFT645, .LFT646, .LFT642, .Ltmp657, .LFT643, .Ltmp661, .LFT647, .Ltmp660, .Ltmp667"
+      },
+      "zcalloc": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB035"
+      },
+      "zcfree": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB036"
+      },
+      "adler32_z": {
+        "blocks": 20,
+        "input_size": "0x330",
+        "candidate_order": ".LBB037, .Ltmp670, .LFT650, .Ltmp672, .LFT652, .Ltmp671, .Ltmp677, .Ltmp676, .LFT653, .LFT654, .LFT655, .Ltmp675, .LFT656, .Ltmp680, .Ltmp678, .LFT649, .LFT651, .Ltmp674, .Ltmp673, .Ltmp679"
+      },
+      "adler32": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB038"
+      },
+      "inflate_fast": {
+        "blocks": 137,
+        "input_size": "0xb38",
+        "candidate_order": ".LBB039, .LFT661, .Ltmp689, .LFT657, .Ltmp681, .Ltmp682, .Ltmp720, .LFT660, .Ltmp687, .Ltmp685, .Ltmp683, .Ltmp688, .LFT663, .Ltmp690, .Ltmp691, .Ltmp694, .Ltmp696, .Ltmp697, .Ltmp712, .Ltmp726, .LFT694, .Ltmp719, .Ltmp728, .Ltmp727, .LFT695, .LFT675, .Ltmp713, .Ltmp693, .LFT664, .LFT658, .LFT659, .Ltmp684, .Ltmp753, .Ltmp754, .Ltmp686, .LFT665, .Ltmp695, .LFT662, .LFT666, .LFT667, .LFT668, .Ltmp698, .LFT669, .LFT670, .LFT671, .LFT672, .Ltmp703, .Ltmp734, .Ltmp705, .LFT673, .Ltmp735, .LFT674, .Ltmp707, .Ltmp709, .Ltmp749, .Ltmp711, .Ltmp751, .Ltmp747, .LFT676, .LFT677, .LFT678, .LFT679, .LFT680, .LFT681, .LFT682, .LFT683, .LFT684, .LFT685, .LFT686, .LFT687, .Ltmp717, .LFT688, .LFT689, .Ltmp700, .LFT690, .LFT691, .Ltmp723, .Ltmp701, .LFT692, .LFT693, .Ltmp725, .Ltmp716, .Ltmp702, .Ltmp710, .LFT701, .LFT702, .LFT703, .LFT704, .LFT705, .LFT706, .LFT707, .LFT708, .LFT709, .LFT710, .LFT711, .LFT712, .LFT713, .Ltmp742, .LFT714, .Ltmp744, .Ltmp746, .LFT717, .Ltmp718, .Ltmp722, .LFT696, .Ltmp724, .LFT697, .Ltmp729, .Ltmp731, .LFT698, .Ltmp732, .Ltmp704, .Ltmp733, .LFT699, .LFT700, .Ltmp706, .Ltmp721, .Ltmp730, .Ltmp745, .LFT715, .Ltmp715, .Ltmp708, .Ltmp748, .LFT716, .Ltmp740, .Ltmp741, .Ltmp736, .Ltmp752, .Ltmp743, .Ltmp750, .Ltmp714, .Ltmp739, .Ltmp738, .Ltmp737, .LFT718, .Ltmp699, .Ltmp692"
+      },
+      "_fini": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB040"
+      }
+    },
+    "guard-a": {
+      "_init": {
+        "blocks": 1,
+        "input_size": "0x18",
+        "candidate_order": ".LBB00"
+      },
+      "_start": {
+        "blocks": 2,
+        "input_size": "0x3c",
+        "candidate_order": ".LBB01, .Ltmp0"
+      },
+      "call_weak_fn": {
+        "blocks": 3,
+        "input_size": "0x14",
+        "candidate_order": ".LBB02, .LFT0, .Ltmp1"
+      },
+      "__do_global_dtors_aux": {
+        "blocks": 3,
+        "input_size": "0x38",
+        "candidate_order": ".LBB05, .LFT5, .Ltmp4"
+      },
+      "frame_dummy": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB06"
+      },
+      "main": {
+        "blocks": 30,
+        "input_size": "0x26c",
+        "candidate_order": ".LBB07, .LFT6, .LFT7, .Ltmp7, .Ltmp5, .Ltmp6, .LFT8, .LFT9, .LFT10, .LFT11, .Ltmp8, .Ltmp9, .LFT12, .LFT13, .LFT14, .LFT15, .LFT16, .LFT17, .LFT18, .Ltmp14, .Ltmp10, .LFT19, .LFT20, .LFT21, .LFT22, .LFT23, .Ltmp15, .Ltmp13, .Ltmp12, .Ltmp11"
+      },
+      "compress2": {
+        "blocks": 9,
+        "input_size": "0xf8",
+        "candidate_order": ".LBB08, .LFT24, .Ltmp20, .Ltmp21, .LFT25, .Ltmp17, .Ltmp18, .Ltmp19, .Ltmp16"
+      },
+      "compressBound": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB09"
+      },
+      "uncompress2": {
+        "blocks": 20,
+        "input_size": "0x164",
+        "candidate_order": ".LBB010, .LFT26, .Ltmp22, .Ltmp23, .Ltmp34, .Ltmp24, .Ltmp28, .Ltmp29, .LFT27, .Ltmp25, .Ltmp26, .Ltmp27, .LFT28, .Ltmp30, .Ltmp31, .LFT29, .LFT30, .LFT31, .Ltmp32, .Ltmp33"
+      },
+      "uncompress": {
+        "blocks": 1,
+        "input_size": "0x24",
+        "candidate_order": ".LBB011"
+      },
+      "deflateInit_": {
+        "blocks": 1,
+        "input_size": "0x1c",
+        "candidate_order": ".LBB012"
+      },
+      "deflateInit2_": {
+        "blocks": 32,
+        "input_size": "0x2b8",
+        "candidate_order": ".LBB013, .LFT32, .LFT33, .LFT34, .LFT35, .LFT36, .Ltmp43, .LFT37, .LFT38, .Ltmp35, .Ltmp38, .Ltmp39, .Ltmp40, .LFT39, .Ltmp41, .Ltmp42, .LFT40, .LFT41, .LFT42, .LFT43, .LFT44, .LFT45, .Ltmp37, .Ltmp36, .Ltmp44, .LFT46, .LFT47, .LFT48, .LFT49, .LFT50, .Ltmp46, .Ltmp45"
+      },
+      "deflateEnd": {
+        "blocks": 21,
+        "input_size": "0x138",
+        "candidate_order": ".LBB014, .LFT51, .LFT52, .LFT53, .LFT54, .Ltmp56, .Ltmp47, .Ltmp48, .LFT55, .Ltmp55, .LFT56, .Ltmp51, .LFT57, .Ltmp52, .LFT58, .Ltmp53, .LFT59, .Ltmp54, .Ltmp49, .Ltmp50, .LFT60"
+      },
+      "deflateReset": {
+        "blocks": 3,
+        "input_size": "0xa8",
+        "candidate_order": ".LBB015, .LFT61, .Ltmp57"
+      },
+      "fill_window": {
+        "blocks": 39,
+        "input_size": "0x394",
+        "candidate_order": ".LBB016, .Ltmp77, .LFT62, .LFT63, .Ltmp59, .Ltmp60, .Ltmp62, .LFT64, .Ltmp61, .Ltmp64, .Ltmp63, .LFT65, .Ltmp65, .Ltmp67, .LFT66, .Ltmp66, .Ltmp69, .Ltmp68, .Ltmp58, .LFT67, .LFT68, .LFT69, .LFT70, .Ltmp72, .Ltmp74, .Ltmp73, .Ltmp71, .LFT71, .Ltmp76, .LFT72, .Ltmp75, .LFT73, .Ltmp70, .LFT74, .LFT75, .Ltmp79, .LFT76, .Ltmp80, .Ltmp78"
+      },
+      "deflateResetKeep": {
+        "blocks": 18,
+        "input_size": "0x108",
+        "candidate_order": ".LBB017, .LFT77, .LFT78, .LFT79, .LFT80, .Ltmp82, .Ltmp81, .Ltmp83, .LFT81, .Ltmp89, .LFT82, .Ltmp86, .LFT83, .Ltmp87, .Ltmp88, .Ltmp84, .Ltmp85, .LFT84"
+      },
+      "deflate": {
+        "blocks": 163,
+        "input_size": "0xf08",
+        "candidate_order": ".LBB018, .LFT85, .LFT86, .LFT87, .LFT88, .LFT89, .LFT90, .Ltmp98, .Ltmp91, .Ltmp97, .Ltmp90, .Ltmp93, .LFT91, .LFT92, .Ltmp95, .LFT93, .Ltmp94, .Ltmp92, .LFT94, .Ltmp96, .LFT95, .LFT96, .LFT97, .LFT98, .Ltmp101, .LFT99, .Ltmp100, .LFT100, .Ltmp103, .LFT101, .LFT102, .Ltmp105, .LFT103, .LFT104, .Ltmp109, .Ltmp123, .LFT105, .Ltmp111, .LFT106, .Ltmp106, .LFT107, .LFT108, .LFT109, .Ltmp104, .LFT110, .Ltmp99, .Ltmp108, .Ltmp113, .LFT111, .Ltmp114, .Ltmp115, .LFT112, .Ltmp119, .LFT113, .Ltmp120, .Ltmp110, .LFT114, .Ltmp117, .Ltmp118, .LFT115, .Ltmp112, .LFT116, .LFT117, .Ltmp121, .LFT118, .LFT119, .LFT120, .LFT121, .Ltmp128, .LFT122, .LFT123, .Ltmp129, .LFT124, .Ltmp133, .LFT125, .LFT126, .Ltmp131, .LFT127, .LFT128, .Ltmp132, .LFT129, .Ltmp130, .Ltmp127, .LFT130, .LFT131, .Ltmp134, .Ltmp126, .Ltmp125, .LFT132, .Ltmp138, .Ltmp136, .LFT133, .LFT134, .LFT135, .Ltmp139, .LFT136, .LFT137, .Ltmp140, .LFT138, .Ltmp124, .LFT139, .Ltmp137, .LFT140, .LFT141, .Ltmp143, .Ltmp135, .Ltmp141, .LFT142, .Ltmp147, .Ltmp145, .LFT143, .LFT144, .LFT145, .Ltmp148, .LFT146, .LFT147, .Ltmp149, .LFT148, .Ltmp146, .LFT149, .LFT150, .Ltmp144, .Ltmp142, .LFT151, .LFT152, .LFT153, .Ltmp151, .Ltmp150, .Ltmp116, .Ltmp107, .Ltmp152, .LFT154, .LFT155, .LFT156, .Ltmp154, .Ltmp153, .LFT157, .Ltmp155, .Ltmp156, .Ltmp157, .LFT158, .Ltmp160, .LFT159, .LFT160, .LFT161, .LFT162, .Ltmp161, .Ltmp163, .LFT163, .LFT164, .Ltmp162, .Ltmp159, .Ltmp158, .Ltmp102, .Ltmp164, .LFT165, .LFT166, .Ltmp165, .Ltmp166, .Ltmp167, .LFT167, .Ltmp168, .Ltmp122"
+      },
+      "flush_pending": {
+        "blocks": 4,
+        "input_size": "0x94",
+        "candidate_order": ".LBB019, .LFT168, .LFT169, .Ltmp169"
+      },
+      "deflate_slow": {
+        "blocks": 63,
+        "input_size": "0x6d4",
+        "candidate_order": ".LBB020, .Ltmp185, .Ltmp170, .LFT170, .LFT171, .Ltmp173, .LFT172, .LFT173, .Ltmp172, .Ltmp175, .LFT174, .LFT175, .LFT176, .LFT177, .Ltmp179, .Ltmp178, .LFT178, .LFT179, .Ltmp177, .Ltmp176, .LFT180, .LFT181, .Ltmp183, .Ltmp181, .LFT182, .Ltmp180, .LFT183, .LFT184, .LFT185, .Ltmp182, .LFT186, .LFT187, .Ltmp184, .Ltmp188, .Ltmp189, .LFT188, .LFT189, .Ltmp190, .Ltmp186, .Ltmp187, .LFT190, .LFT191, .Ltmp174, .LFT192, .Ltmp191, .LFT193, .LFT194, .Ltmp192, .LFT195, .LFT196, .Ltmp193, .Ltmp194, .LFT197, .LFT198, .Ltmp198, .Ltmp196, .Ltmp197, .LFT199, .LFT200, .Ltmp200, .Ltmp195, .Ltmp171, .Ltmp199"
+      },
+      "longest_match": {
+        "blocks": 30,
+        "input_size": "0x208",
+        "candidate_order": ".LBB021, .Ltmp205, .Ltmp206, .Ltmp213, .Ltmp204, .Ltmp203, .Ltmp208, .Ltmp202, .Ltmp211, .LFT213, .LFT214, .Ltmp201, .LFT215, .Ltmp214, .LFT201, .LFT202, .LFT203, .LFT204, .Ltmp210, .LFT205, .LFT206, .LFT207, .LFT208, .LFT209, .LFT210, .LFT211, .LFT212, .Ltmp209, .Ltmp207, .Ltmp212"
+      },
+      "inflateReset2": {
+        "blocks": 26,
+        "input_size": "0x188",
+        "candidate_order": ".LBB022, .LFT216, .LFT217, .LFT218, .LFT219, .LFT220, .LFT221, .LFT222, .Ltmp215, .Ltmp217, .LFT223, .Ltmp218, .Ltmp225, .LFT224, .Ltmp220, .Ltmp221, .Ltmp222, .LFT225, .LFT226, .LFT227, .LFT228, .LFT229, .Ltmp223, .Ltmp219, .Ltmp216, .Ltmp224"
+      },
+      "inflateInit_": {
+        "blocks": 15,
+        "input_size": "0xec",
+        "candidate_order": ".LBB023, .LFT230, .LFT231, .LFT232, .LFT233, .LFT234, .Ltmp232, .LFT235, .LFT236, .Ltmp226, .Ltmp228, .Ltmp229, .Ltmp230, .Ltmp231, .Ltmp227"
+      },
+      "inflateEnd": {
+        "blocks": 10,
+        "input_size": "0x9c",
+        "candidate_order": ".LBB025, .LFT481, .LFT482, .LFT483, .LFT484, .LFT485, .LFT486, .LFT487, .Ltmp444, .Ltmp443"
+      },
+      "inflate_table": {
+        "blocks": 102,
+        "input_size": "0x620",
+        "candidate_order": ".LBB026, .LFT488, .Ltmp446, .LFT489, .LFT490, .Ltmp445, .Ltmp447, .LFT491, .Ltmp449, .LFT492, .Ltmp450, .LFT493, .Ltmp451, .LFT494, .Ltmp452, .LFT495, .Ltmp453, .LFT496, .Ltmp454, .LFT497, .Ltmp455, .LFT498, .Ltmp456, .LFT499, .Ltmp457, .LFT500, .Ltmp458, .LFT501, .Ltmp459, .LFT502, .Ltmp460, .LFT503, .Ltmp448, .Ltmp463, .LFT504, .LFT505, .Ltmp462, .Ltmp464, .LFT506, .LFT507, .LFT508, .LFT509, .LFT510, .LFT511, .LFT512, .LFT513, .LFT514, .LFT515, .LFT516, .LFT517, .LFT518, .LFT519, .LFT520, .LFT521, .Ltmp465, .Ltmp472, .Ltmp466, .LFT522, .Ltmp469, .Ltmp468, .LFT523, .Ltmp467, .LFT524, .LFT525, .LFT526, .Ltmp470, .Ltmp473, .Ltmp486, .Ltmp481, .LFT527, .Ltmp474, .LFT528, .Ltmp476, .Ltmp475, .Ltmp477, .LFT529, .Ltmp478, .LFT530, .LFT531, .LFT532, .Ltmp479, .LFT533, .LFT534, .LFT535, .Ltmp484, .LFT536, .Ltmp483, .Ltmp485, .Ltmp482, .LFT537, .LFT538, .Ltmp480, .LFT539, .Ltmp487, .Ltmp490, .Ltmp471, .LFT540, .LFT541, .Ltmp461, .LFT542, .Ltmp488, .Ltmp489"
+      },
+      "_tr_init": {
+        "blocks": 1,
+        "input_size": "0x48",
+        "candidate_order": ".LBB027"
+      },
+      "init_block": {
+        "blocks": 3,
+        "input_size": "0x100",
+        "candidate_order": ".LBB028, .Ltmp491, .LFT543"
+      },
+      "_tr_flush_bits": {
+        "blocks": 6,
+        "input_size": "0x90",
+        "candidate_order": ".LBB029, .LFT544, .Ltmp492, .LFT545, .Ltmp493, .Ltmp494"
+      },
+      "_tr_flush_block": {
+        "blocks": 119,
+        "input_size": "0x864",
+        "candidate_order": ".LBB030, .LFT546, .LFT547, .Ltmp499, .Ltmp497, .LFT548, .LFT549, .Ltmp495, .Ltmp498, .LFT550, .LFT551, .Ltmp502, .Ltmp500, .Ltmp496, .LFT552, .Ltmp507, .Ltmp510, .Ltmp505, .LFT553, .Ltmp506, .LFT554, .Ltmp513, .Ltmp508, .LFT555, .LFT556, .Ltmp512, .Ltmp509, .Ltmp511, .LFT557, .Ltmp514, .Ltmp504, .LFT558, .Ltmp518, .Ltmp521, .Ltmp516, .LFT559, .Ltmp517, .LFT560, .Ltmp524, .Ltmp519, .LFT561, .LFT562, .Ltmp523, .Ltmp520, .Ltmp522, .LFT563, .Ltmp525, .Ltmp515, .LFT564, .Ltmp526, .LFT565, .Ltmp528, .LFT566, .Ltmp529, .LFT567, .Ltmp530, .LFT568, .Ltmp503, .Ltmp532, .LFT569, .Ltmp531, .LFT570, .Ltmp533, .LFT571, .Ltmp534, .LFT572, .Ltmp535, .LFT573, .Ltmp536, .LFT574, .Ltmp537, .LFT575, .Ltmp538, .LFT576, .Ltmp539, .LFT577, .Ltmp540, .LFT578, .Ltmp541, .LFT579, .Ltmp542, .Ltmp527, .LFT580, .Ltmp501, .Ltmp543, .LFT581, .LFT582, .Ltmp544, .LFT583, .LFT584, .Ltmp546, .LFT585, .Ltmp547, .Ltmp548, .Ltmp549, .Ltmp550, .LFT586, .Ltmp552, .Ltmp553, .LFT587, .Ltmp554, .Ltmp555, .LFT588, .Ltmp556, .Ltmp557, .Ltmp560, .Ltmp561, .Ltmp558, .LFT589, .Ltmp559, .Ltmp551, .Ltmp545, .LFT590, .LFT591, .Ltmp563, .LFT592, .Ltmp564, .Ltmp565, .Ltmp562"
+      },
+      "build_tree": {
+        "blocks": 77,
+        "input_size": "0x714",
+        "candidate_order": ".LBB031, .LFT593, .Ltmp569, .Ltmp570, .Ltmp567, .LFT594, .Ltmp568, .Ltmp613, .Ltmp572, .LFT595, .Ltmp585, .Ltmp587, .Ltmp573, .LFT596, .Ltmp575, .Ltmp582, .Ltmp577, .LFT597, .Ltmp584, .Ltmp578, .Ltmp580, .LFT598, .LFT599, .Ltmp579, .LFT600, .Ltmp583, .Ltmp581, .Ltmp576, .LFT601, .Ltmp592, .Ltmp586, .LFT602, .Ltmp594, .Ltmp588, .Ltmp590, .LFT603, .LFT604, .Ltmp589, .LFT605, .Ltmp593, .Ltmp591, .Ltmp574, .LFT606, .Ltmp598, .Ltmp596, .LFT607, .LFT608, .Ltmp599, .Ltmp600, .LFT609, .Ltmp597, .LFT610, .Ltmp602, .Ltmp601, .LFT611, .LFT612, .LFT613, .Ltmp605, .Ltmp603, .Ltmp607, .Ltmp604, .Ltmp606, .LFT614, .LFT615, .Ltmp595, .LFT616, .Ltmp610, .Ltmp609, .LFT617, .Ltmp611, .LFT618, .Ltmp608, .Ltmp566, .Ltmp571, .Ltmp614, .Ltmp612, .LFT619"
+      },
+      "compress_block": {
+        "blocks": 29,
+        "input_size": "0x3b0",
+        "candidate_order": ".LBB032, .LFT620, .Ltmp621, .Ltmp630, .Ltmp628, .Ltmp616, .LFT621, .LFT622, .Ltmp618, .LFT623, .Ltmp619, .Ltmp620, .LFT624, .LFT625, .Ltmp624, .Ltmp625, .Ltmp623, .LFT626, .Ltmp626, .Ltmp627, .LFT627, .LFT628, .Ltmp622, .Ltmp629, .Ltmp615, .Ltmp617, .LFT629, .Ltmp631, .Ltmp632"
+      },
+      "pqdownheap": {
+        "blocks": 15,
+        "input_size": "0x108",
+        "candidate_order": ".LBB033, .Ltmp639, .Ltmp635, .Ltmp633, .Ltmp640, .Ltmp634, .LFT630, .Ltmp642, .Ltmp636, .Ltmp638, .LFT631, .LFT632, .Ltmp637, .LFT633, .Ltmp641"
+      },
+      "send_tree": {
+        "blocks": 43,
+        "input_size": "0x49c",
+        "candidate_order": ".LBB034, .LFT634, .Ltmp647, .Ltmp669, .Ltmp644, .LFT635, .Ltmp646, .LFT636, .Ltmp651, .Ltmp652, .Ltmp649, .LFT637, .Ltmp648, .LFT638, .LFT639, .LFT640, .Ltmp653, .LFT641, .LFT642, .Ltmp657, .LFT643, .Ltmp655, .Ltmp656, .Ltmp654, .LFT644, .Ltmp662, .Ltmp663, .LFT645, .Ltmp664, .Ltmp658, .Ltmp659, .LFT646, .Ltmp660, .Ltmp661, .LFT647, .Ltmp666, .Ltmp667, .Ltmp665, .Ltmp650, .LFT648, .Ltmp668, .Ltmp645, .Ltmp643"
+      },
+      "zcalloc": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB035"
+      },
+      "zcfree": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB036"
+      },
+      "adler32_z": {
+        "blocks": 20,
+        "input_size": "0x330",
+        "candidate_order": ".LBB037, .LFT649, .Ltmp670, .LFT650, .LFT651, .Ltmp674, .Ltmp673, .Ltmp671, .Ltmp672, .LFT652, .Ltmp677, .Ltmp676, .LFT653, .LFT654, .LFT655, .Ltmp675, .LFT656, .Ltmp679, .Ltmp680, .Ltmp678"
+      },
+      "adler32": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB038"
+      },
+      "inflate_fast": {
+        "blocks": 137,
+        "input_size": "0xb38",
+        "candidate_order": ".LBB039, .Ltmp687, .LFT657, .Ltmp681, .Ltmp685, .LFT658, .LFT659, .Ltmp682, .Ltmp720, .LFT660, .Ltmp683, .LFT661, .LFT662, .Ltmp689, .Ltmp688, .LFT663, .Ltmp690, .Ltmp693, .LFT664, .Ltmp691, .LFT665, .LFT666, .Ltmp694, .Ltmp695, .Ltmp696, .LFT667, .LFT668, .Ltmp698, .LFT669, .LFT670, .LFT671, .LFT672, .Ltmp703, .Ltmp734, .Ltmp705, .LFT673, .Ltmp735, .LFT674, .Ltmp707, .Ltmp709, .Ltmp749, .Ltmp697, .LFT675, .LFT676, .LFT677, .LFT678, .LFT679, .LFT680, .LFT681, .LFT682, .LFT683, .LFT684, .LFT685, .LFT686, .LFT687, .Ltmp717, .LFT688, .LFT689, .Ltmp727, .Ltmp700, .LFT690, .LFT691, .Ltmp701, .LFT692, .LFT693, .Ltmp716, .Ltmp702, .Ltmp718, .Ltmp712, .Ltmp726, .LFT694, .Ltmp719, .LFT695, .Ltmp728, .Ltmp722, .LFT696, .Ltmp724, .LFT697, .Ltmp729, .Ltmp731, .LFT698, .Ltmp723, .Ltmp704, .Ltmp733, .LFT699, .LFT700, .Ltmp706, .Ltmp721, .Ltmp710, .LFT701, .LFT702, .LFT703, .LFT704, .LFT705, .LFT706, .LFT707, .LFT708, .LFT709, .LFT710, .LFT711, .LFT712, .LFT713, .Ltmp742, .LFT714, .Ltmp730, .Ltmp745, .LFT715, .Ltmp725, .Ltmp732, .Ltmp711, .Ltmp751, .Ltmp715, .Ltmp708, .Ltmp748, .LFT716, .Ltmp740, .Ltmp741, .Ltmp736, .Ltmp752, .Ltmp743, .Ltmp750, .Ltmp744, .Ltmp746, .LFT717, .Ltmp747, .Ltmp714, .Ltmp739, .Ltmp738, .Ltmp713, .Ltmp737, .Ltmp684, .LFT718, .Ltmp753, .Ltmp692, .Ltmp699, .Ltmp754, .Ltmp686"
+      },
+      "_fini": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB040"
+      }
+    },
+    "guard-b": {
+      "_init": {
+        "blocks": 1,
+        "input_size": "0x18",
+        "candidate_order": ".LBB00"
+      },
+      "_start": {
+        "blocks": 2,
+        "input_size": "0x3c",
+        "candidate_order": ".LBB01, .Ltmp0"
+      },
+      "call_weak_fn": {
+        "blocks": 3,
+        "input_size": "0x14",
+        "candidate_order": ".LBB02, .LFT0, .Ltmp1"
+      },
+      "__do_global_dtors_aux": {
+        "blocks": 3,
+        "input_size": "0x38",
+        "candidate_order": ".LBB05, .LFT5, .Ltmp4"
+      },
+      "frame_dummy": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB06"
+      },
+      "main": {
+        "blocks": 30,
+        "input_size": "0x26c",
+        "candidate_order": ".LBB07, .LFT6, .LFT7, .Ltmp7, .Ltmp5, .Ltmp6, .LFT8, .LFT9, .LFT10, .LFT11, .Ltmp8, .Ltmp9, .LFT12, .LFT13, .LFT14, .LFT15, .LFT16, .LFT17, .LFT18, .Ltmp14, .Ltmp10, .LFT19, .LFT20, .LFT21, .LFT22, .LFT23, .Ltmp15, .Ltmp13, .Ltmp12, .Ltmp11"
+      },
+      "compress2": {
+        "blocks": 9,
+        "input_size": "0xf8",
+        "candidate_order": ".LBB08, .LFT24, .Ltmp20, .Ltmp21, .LFT25, .Ltmp17, .Ltmp18, .Ltmp19, .Ltmp16"
+      },
+      "compressBound": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB09"
+      },
+      "uncompress2": {
+        "blocks": 20,
+        "input_size": "0x164",
+        "candidate_order": ".LBB010, .LFT26, .Ltmp22, .Ltmp23, .Ltmp34, .Ltmp24, .Ltmp28, .Ltmp29, .LFT27, .Ltmp25, .Ltmp26, .Ltmp27, .LFT28, .Ltmp30, .Ltmp31, .LFT29, .LFT30, .LFT31, .Ltmp32, .Ltmp33"
+      },
+      "uncompress": {
+        "blocks": 1,
+        "input_size": "0x24",
+        "candidate_order": ".LBB011"
+      },
+      "deflateInit_": {
+        "blocks": 1,
+        "input_size": "0x1c",
+        "candidate_order": ".LBB012"
+      },
+      "deflateInit2_": {
+        "blocks": 32,
+        "input_size": "0x2b8",
+        "candidate_order": ".LBB013, .LFT32, .LFT33, .LFT34, .LFT35, .LFT36, .Ltmp43, .LFT37, .LFT38, .Ltmp35, .Ltmp38, .Ltmp39, .Ltmp40, .LFT39, .Ltmp41, .Ltmp42, .LFT40, .LFT41, .LFT42, .LFT43, .LFT44, .LFT45, .Ltmp37, .Ltmp36, .Ltmp44, .LFT46, .LFT47, .LFT48, .LFT49, .LFT50, .Ltmp46, .Ltmp45"
+      },
+      "deflateEnd": {
+        "blocks": 21,
+        "input_size": "0x138",
+        "candidate_order": ".LBB014, .LFT51, .LFT52, .LFT53, .LFT54, .Ltmp56, .Ltmp47, .Ltmp48, .LFT55, .Ltmp55, .LFT56, .Ltmp51, .LFT57, .Ltmp52, .LFT58, .Ltmp53, .LFT59, .Ltmp54, .Ltmp49, .Ltmp50, .LFT60"
+      },
+      "deflateReset": {
+        "blocks": 3,
+        "input_size": "0xa8",
+        "candidate_order": ".LBB015, .LFT61, .Ltmp57"
+      },
+      "fill_window": {
+        "blocks": 39,
+        "input_size": "0x394",
+        "candidate_order": ".LBB016, .Ltmp77, .LFT62, .LFT63, .Ltmp59, .Ltmp60, .Ltmp62, .LFT64, .Ltmp61, .Ltmp64, .Ltmp63, .LFT65, .Ltmp65, .Ltmp67, .LFT66, .Ltmp66, .Ltmp69, .Ltmp68, .Ltmp58, .LFT67, .LFT68, .LFT69, .LFT70, .Ltmp72, .Ltmp74, .Ltmp73, .Ltmp71, .LFT71, .Ltmp76, .LFT72, .Ltmp75, .LFT73, .Ltmp70, .LFT74, .LFT75, .Ltmp79, .LFT76, .Ltmp80, .Ltmp78"
+      },
+      "deflateResetKeep": {
+        "blocks": 18,
+        "input_size": "0x108",
+        "candidate_order": ".LBB017, .LFT77, .LFT78, .LFT79, .LFT80, .Ltmp82, .Ltmp81, .Ltmp83, .LFT81, .Ltmp89, .LFT82, .Ltmp86, .LFT83, .Ltmp87, .Ltmp88, .Ltmp84, .Ltmp85, .LFT84"
+      },
+      "deflate": {
+        "blocks": 163,
+        "input_size": "0xf08",
+        "candidate_order": ".LBB018, .LFT85, .LFT86, .LFT87, .LFT88, .LFT89, .LFT90, .Ltmp98, .Ltmp91, .Ltmp97, .Ltmp90, .Ltmp93, .LFT91, .LFT92, .Ltmp95, .LFT93, .Ltmp94, .Ltmp92, .LFT94, .Ltmp96, .LFT95, .LFT96, .LFT97, .LFT98, .Ltmp101, .LFT99, .Ltmp100, .LFT100, .Ltmp103, .LFT101, .LFT102, .Ltmp105, .LFT103, .LFT104, .Ltmp109, .Ltmp123, .LFT105, .Ltmp111, .LFT106, .Ltmp106, .LFT107, .LFT108, .LFT109, .Ltmp104, .LFT110, .Ltmp99, .Ltmp108, .Ltmp113, .LFT111, .Ltmp114, .Ltmp115, .LFT112, .Ltmp119, .LFT113, .Ltmp120, .Ltmp110, .LFT114, .Ltmp117, .Ltmp118, .LFT115, .Ltmp112, .LFT116, .LFT117, .Ltmp121, .LFT118, .LFT119, .LFT120, .LFT121, .Ltmp128, .LFT122, .LFT123, .Ltmp129, .LFT124, .Ltmp133, .LFT125, .LFT126, .Ltmp131, .LFT127, .LFT128, .Ltmp132, .LFT129, .Ltmp130, .Ltmp127, .LFT130, .LFT131, .Ltmp134, .Ltmp126, .Ltmp125, .LFT132, .Ltmp138, .Ltmp136, .LFT133, .LFT134, .LFT135, .Ltmp139, .LFT136, .LFT137, .Ltmp140, .LFT138, .Ltmp124, .LFT139, .Ltmp137, .LFT140, .LFT141, .Ltmp143, .Ltmp135, .Ltmp141, .LFT142, .Ltmp147, .Ltmp145, .LFT143, .LFT144, .LFT145, .Ltmp148, .LFT146, .LFT147, .Ltmp149, .LFT148, .Ltmp146, .LFT149, .LFT150, .Ltmp144, .Ltmp142, .LFT151, .LFT152, .LFT153, .Ltmp151, .Ltmp150, .Ltmp116, .Ltmp107, .Ltmp152, .LFT154, .LFT155, .LFT156, .Ltmp154, .Ltmp153, .LFT157, .Ltmp155, .Ltmp156, .Ltmp157, .LFT158, .Ltmp160, .LFT159, .LFT160, .LFT161, .LFT162, .Ltmp161, .Ltmp163, .LFT163, .LFT164, .Ltmp162, .Ltmp159, .Ltmp158, .Ltmp102, .Ltmp164, .LFT165, .LFT166, .Ltmp165, .Ltmp166, .Ltmp167, .LFT167, .Ltmp168, .Ltmp122"
+      },
+      "flush_pending": {
+        "blocks": 4,
+        "input_size": "0x94",
+        "candidate_order": ".LBB019, .LFT168, .LFT169, .Ltmp169"
+      },
+      "deflate_slow": {
+        "blocks": 63,
+        "input_size": "0x6d4",
+        "candidate_order": ".LBB020, .Ltmp185, .Ltmp170, .LFT170, .LFT171, .Ltmp173, .LFT172, .LFT173, .Ltmp172, .Ltmp175, .LFT174, .LFT175, .LFT176, .LFT177, .Ltmp179, .Ltmp178, .LFT178, .LFT179, .Ltmp177, .Ltmp176, .LFT180, .LFT181, .Ltmp183, .Ltmp181, .LFT182, .Ltmp180, .LFT183, .LFT184, .LFT185, .Ltmp182, .LFT186, .LFT187, .Ltmp184, .Ltmp188, .Ltmp189, .LFT188, .LFT189, .Ltmp190, .Ltmp186, .Ltmp187, .LFT190, .LFT191, .Ltmp174, .LFT192, .Ltmp191, .LFT193, .LFT194, .Ltmp192, .LFT195, .LFT196, .Ltmp193, .Ltmp194, .LFT197, .LFT198, .Ltmp198, .Ltmp196, .Ltmp197, .LFT199, .LFT200, .Ltmp200, .Ltmp195, .Ltmp171, .Ltmp199"
+      },
+      "longest_match": {
+        "blocks": 30,
+        "input_size": "0x208",
+        "candidate_order": ".LBB021, .Ltmp205, .Ltmp213, .Ltmp203, .Ltmp206, .Ltmp204, .Ltmp208, .Ltmp202, .Ltmp211, .LFT213, .LFT214, .Ltmp201, .LFT215, .Ltmp214, .LFT201, .LFT202, .LFT203, .LFT204, .Ltmp210, .LFT205, .LFT206, .LFT207, .LFT208, .LFT209, .LFT210, .LFT211, .LFT212, .Ltmp209, .Ltmp207, .Ltmp212"
+      },
+      "inflateReset2": {
+        "blocks": 26,
+        "input_size": "0x188",
+        "candidate_order": ".LBB022, .LFT216, .LFT217, .LFT218, .LFT219, .LFT220, .LFT221, .LFT222, .Ltmp215, .Ltmp217, .LFT223, .Ltmp218, .Ltmp225, .LFT224, .Ltmp220, .Ltmp221, .Ltmp222, .LFT225, .LFT226, .LFT227, .LFT228, .LFT229, .Ltmp223, .Ltmp219, .Ltmp216, .Ltmp224"
+      },
+      "inflateInit_": {
+        "blocks": 15,
+        "input_size": "0xec",
+        "candidate_order": ".LBB023, .LFT230, .LFT231, .LFT232, .LFT233, .LFT234, .Ltmp232, .LFT235, .LFT236, .Ltmp226, .Ltmp228, .Ltmp229, .Ltmp230, .Ltmp231, .Ltmp227"
+      },
+      "inflateEnd": {
+        "blocks": 10,
+        "input_size": "0x9c",
+        "candidate_order": ".LBB025, .LFT481, .LFT482, .LFT483, .LFT484, .LFT485, .LFT486, .LFT487, .Ltmp444, .Ltmp443"
+      },
+      "inflate_table": {
+        "blocks": 102,
+        "input_size": "0x620",
+        "candidate_order": ".LBB026, .LFT488, .Ltmp446, .LFT489, .LFT490, .Ltmp445, .Ltmp447, .LFT491, .Ltmp449, .LFT492, .Ltmp450, .LFT493, .Ltmp451, .LFT494, .Ltmp452, .LFT495, .Ltmp453, .LFT496, .Ltmp454, .LFT497, .Ltmp455, .LFT498, .Ltmp456, .LFT499, .Ltmp457, .LFT500, .Ltmp458, .LFT501, .Ltmp459, .LFT502, .Ltmp460, .LFT503, .Ltmp448, .Ltmp463, .LFT504, .LFT505, .Ltmp462, .Ltmp464, .LFT506, .LFT507, .LFT508, .LFT509, .LFT510, .LFT511, .LFT512, .LFT513, .LFT514, .LFT515, .LFT516, .LFT517, .LFT518, .LFT519, .LFT520, .LFT521, .Ltmp465, .Ltmp472, .Ltmp466, .LFT522, .Ltmp469, .Ltmp468, .LFT523, .Ltmp467, .LFT524, .LFT525, .LFT526, .Ltmp470, .Ltmp473, .Ltmp486, .Ltmp481, .LFT527, .Ltmp474, .LFT528, .Ltmp476, .Ltmp475, .Ltmp477, .LFT529, .Ltmp478, .LFT530, .LFT531, .LFT532, .Ltmp479, .LFT533, .LFT534, .LFT535, .Ltmp484, .LFT536, .Ltmp483, .Ltmp485, .Ltmp482, .LFT537, .LFT538, .Ltmp480, .LFT539, .Ltmp487, .Ltmp490, .Ltmp471, .LFT540, .LFT541, .Ltmp461, .LFT542, .Ltmp488, .Ltmp489"
+      },
+      "_tr_init": {
+        "blocks": 1,
+        "input_size": "0x48",
+        "candidate_order": ".LBB027"
+      },
+      "init_block": {
+        "blocks": 3,
+        "input_size": "0x100",
+        "candidate_order": ".LBB028, .Ltmp491, .LFT543"
+      },
+      "_tr_flush_bits": {
+        "blocks": 6,
+        "input_size": "0x90",
+        "candidate_order": ".LBB029, .LFT544, .Ltmp492, .LFT545, .Ltmp493, .Ltmp494"
+      },
+      "_tr_flush_block": {
+        "blocks": 119,
+        "input_size": "0x864",
+        "candidate_order": ".LBB030, .LFT546, .LFT547, .Ltmp499, .Ltmp497, .LFT548, .LFT549, .Ltmp495, .Ltmp498, .LFT550, .LFT551, .Ltmp502, .Ltmp500, .Ltmp496, .LFT552, .Ltmp507, .Ltmp510, .Ltmp505, .LFT553, .Ltmp506, .LFT554, .Ltmp513, .Ltmp508, .LFT555, .LFT556, .Ltmp512, .Ltmp509, .Ltmp511, .LFT557, .Ltmp514, .Ltmp504, .LFT558, .Ltmp518, .Ltmp521, .Ltmp516, .LFT559, .Ltmp517, .LFT560, .Ltmp524, .Ltmp519, .LFT561, .LFT562, .Ltmp523, .Ltmp520, .Ltmp522, .LFT563, .Ltmp525, .Ltmp515, .LFT564, .Ltmp526, .LFT565, .Ltmp528, .LFT566, .Ltmp529, .LFT567, .Ltmp530, .LFT568, .Ltmp503, .Ltmp532, .LFT569, .Ltmp531, .LFT570, .Ltmp533, .LFT571, .Ltmp534, .LFT572, .Ltmp535, .LFT573, .Ltmp536, .LFT574, .Ltmp537, .LFT575, .Ltmp538, .LFT576, .Ltmp539, .LFT577, .Ltmp540, .LFT578, .Ltmp541, .LFT579, .Ltmp542, .Ltmp527, .LFT580, .Ltmp501, .Ltmp543, .LFT581, .LFT582, .Ltmp544, .LFT583, .LFT584, .Ltmp546, .LFT585, .Ltmp547, .Ltmp548, .Ltmp549, .Ltmp550, .LFT586, .Ltmp552, .Ltmp553, .LFT587, .Ltmp554, .Ltmp555, .LFT588, .Ltmp556, .Ltmp557, .Ltmp560, .Ltmp561, .Ltmp558, .LFT589, .Ltmp559, .Ltmp551, .Ltmp545, .LFT590, .LFT591, .Ltmp563, .LFT592, .Ltmp564, .Ltmp565, .Ltmp562"
+      },
+      "build_tree": {
+        "blocks": 77,
+        "input_size": "0x714",
+        "candidate_order": ".LBB031, .LFT593, .Ltmp569, .Ltmp570, .Ltmp567, .LFT594, .Ltmp568, .Ltmp613, .Ltmp572, .LFT595, .Ltmp585, .Ltmp587, .Ltmp573, .LFT596, .Ltmp575, .Ltmp582, .Ltmp577, .LFT597, .Ltmp584, .Ltmp578, .Ltmp580, .LFT598, .LFT599, .Ltmp579, .LFT600, .Ltmp583, .Ltmp581, .Ltmp576, .LFT601, .Ltmp592, .Ltmp586, .LFT602, .Ltmp594, .Ltmp588, .Ltmp590, .LFT603, .LFT604, .Ltmp589, .LFT605, .Ltmp593, .Ltmp591, .Ltmp574, .LFT606, .Ltmp598, .Ltmp596, .LFT607, .LFT608, .Ltmp599, .Ltmp600, .LFT609, .Ltmp597, .LFT610, .Ltmp602, .Ltmp601, .LFT611, .LFT612, .LFT613, .Ltmp605, .Ltmp603, .Ltmp607, .Ltmp604, .Ltmp606, .LFT614, .LFT615, .Ltmp595, .LFT616, .Ltmp610, .Ltmp609, .LFT617, .Ltmp611, .LFT618, .Ltmp608, .Ltmp566, .Ltmp571, .Ltmp614, .Ltmp612, .LFT619"
+      },
+      "compress_block": {
+        "blocks": 29,
+        "input_size": "0x3b0",
+        "candidate_order": ".LBB032, .LFT620, .Ltmp621, .Ltmp630, .Ltmp628, .Ltmp616, .LFT621, .LFT622, .Ltmp618, .LFT623, .Ltmp619, .Ltmp620, .LFT624, .LFT625, .Ltmp624, .Ltmp625, .Ltmp623, .LFT626, .Ltmp626, .Ltmp627, .LFT627, .LFT628, .Ltmp622, .Ltmp629, .Ltmp615, .Ltmp617, .LFT629, .Ltmp631, .Ltmp632"
+      },
+      "pqdownheap": {
+        "blocks": 15,
+        "input_size": "0x108",
+        "candidate_order": ".LBB033, .Ltmp639, .Ltmp635, .Ltmp633, .Ltmp640, .Ltmp634, .LFT630, .Ltmp642, .Ltmp636, .Ltmp638, .LFT631, .LFT632, .Ltmp637, .LFT633, .Ltmp641"
+      },
+      "send_tree": {
+        "blocks": 43,
+        "input_size": "0x49c",
+        "candidate_order": ".LBB034, .LFT634, .Ltmp647, .Ltmp669, .Ltmp644, .LFT635, .Ltmp646, .LFT636, .Ltmp651, .Ltmp652, .Ltmp649, .LFT637, .Ltmp648, .LFT638, .LFT639, .LFT640, .Ltmp653, .LFT641, .LFT642, .Ltmp657, .LFT643, .Ltmp655, .Ltmp656, .Ltmp654, .LFT644, .Ltmp662, .Ltmp663, .LFT645, .Ltmp664, .Ltmp658, .Ltmp659, .LFT646, .Ltmp660, .Ltmp661, .LFT647, .Ltmp666, .Ltmp667, .Ltmp665, .Ltmp650, .LFT648, .Ltmp668, .Ltmp645, .Ltmp643"
+      },
+      "zcalloc": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB035"
+      },
+      "zcfree": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB036"
+      },
+      "adler32_z": {
+        "blocks": 20,
+        "input_size": "0x330",
+        "candidate_order": ".LBB037, .LFT649, .Ltmp670, .LFT650, .LFT651, .Ltmp674, .Ltmp673, .Ltmp671, .Ltmp672, .LFT652, .Ltmp677, .Ltmp676, .LFT653, .LFT654, .LFT655, .Ltmp675, .LFT656, .Ltmp679, .Ltmp680, .Ltmp678"
+      },
+      "adler32": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB038"
+      },
+      "inflate_fast": {
+        "blocks": 137,
+        "input_size": "0xb38",
+        "candidate_order": ".LBB039, .Ltmp687, .LFT657, .Ltmp681, .Ltmp685, .LFT658, .LFT659, .Ltmp682, .Ltmp720, .LFT660, .Ltmp683, .LFT661, .LFT662, .Ltmp689, .Ltmp688, .LFT663, .Ltmp690, .Ltmp693, .LFT664, .Ltmp691, .LFT665, .LFT666, .Ltmp694, .Ltmp695, .Ltmp696, .LFT667, .LFT668, .Ltmp698, .LFT669, .LFT670, .LFT671, .LFT672, .Ltmp703, .Ltmp734, .Ltmp705, .LFT673, .Ltmp735, .LFT674, .Ltmp707, .Ltmp709, .Ltmp749, .Ltmp697, .LFT675, .LFT676, .LFT677, .LFT678, .LFT679, .LFT680, .LFT681, .LFT682, .LFT683, .LFT684, .LFT685, .LFT686, .LFT687, .Ltmp717, .LFT688, .LFT689, .Ltmp727, .Ltmp700, .LFT690, .LFT691, .Ltmp701, .LFT692, .LFT693, .Ltmp716, .Ltmp702, .Ltmp718, .Ltmp712, .Ltmp726, .LFT694, .Ltmp719, .LFT695, .Ltmp728, .Ltmp722, .LFT696, .Ltmp724, .LFT697, .Ltmp729, .Ltmp731, .LFT698, .Ltmp723, .Ltmp704, .Ltmp733, .LFT699, .LFT700, .Ltmp706, .Ltmp721, .Ltmp710, .LFT701, .LFT702, .LFT703, .LFT704, .LFT705, .LFT706, .LFT707, .LFT708, .LFT709, .LFT710, .LFT711, .LFT712, .LFT713, .Ltmp742, .LFT714, .Ltmp730, .Ltmp745, .LFT715, .Ltmp725, .Ltmp732, .Ltmp711, .Ltmp751, .Ltmp715, .Ltmp708, .Ltmp748, .LFT716, .Ltmp740, .Ltmp741, .Ltmp736, .Ltmp752, .Ltmp743, .Ltmp750, .Ltmp744, .Ltmp746, .LFT717, .Ltmp747, .Ltmp714, .Ltmp739, .Ltmp738, .Ltmp713, .Ltmp737, .Ltmp684, .LFT718, .Ltmp753, .Ltmp692, .Ltmp699, .Ltmp754, .Ltmp686"
+      },
+      "_fini": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB040"
+      }
+    },
+    "merged": {
+      "_init": {
+        "blocks": 1,
+        "input_size": "0x18",
+        "candidate_order": ".LBB00"
+      },
+      "_start": {
+        "blocks": 2,
+        "input_size": "0x3c",
+        "candidate_order": ".LBB01, .Ltmp0"
+      },
+      "call_weak_fn": {
+        "blocks": 3,
+        "input_size": "0x14",
+        "candidate_order": ".LBB02, .Ltmp1, .LFT0"
+      },
+      "__do_global_dtors_aux": {
+        "blocks": 3,
+        "input_size": "0x38",
+        "candidate_order": ".LBB05, .LFT5, .Ltmp4"
+      },
+      "frame_dummy": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB06"
+      },
+      "main": {
+        "blocks": 30,
+        "input_size": "0x26c",
+        "candidate_order": ".LBB07, .LFT6, .Ltmp6, .LFT8, .LFT9, .LFT10, .LFT11, .Ltmp9, .LFT12, .LFT13, .LFT14, .LFT15, .LFT16, .LFT17, .LFT18, .Ltmp10, .LFT19, .LFT20, .LFT21, .LFT22, .LFT23, .Ltmp15, .Ltmp14, .Ltmp11, .Ltmp7, .LFT7, .Ltmp5, .Ltmp8, .Ltmp13, .Ltmp12"
+      },
+      "compress2": {
+        "blocks": 9,
+        "input_size": "0xf8",
+        "candidate_order": ".LBB08, .LFT24, .Ltmp17, .Ltmp18, .Ltmp21, .Ltmp19, .Ltmp16, .LFT25, .Ltmp20"
+      },
+      "compressBound": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB09"
+      },
+      "uncompress2": {
+        "blocks": 20,
+        "input_size": "0x164",
+        "candidate_order": ".LBB010, .LFT26, .Ltmp23, .Ltmp24, .Ltmp25, .Ltmp26, .Ltmp29, .Ltmp27, .LFT28, .Ltmp31, .LFT29, .Ltmp33, .Ltmp34, .Ltmp22, .LFT27, .Ltmp28, .Ltmp30, .LFT30, .LFT31, .Ltmp32"
+      },
+      "uncompress": {
+        "blocks": 1,
+        "input_size": "0x24",
+        "candidate_order": ".LBB011"
+      },
+      "deflateInit_": {
+        "blocks": 1,
+        "input_size": "0x1c",
+        "candidate_order": ".LBB012"
+      },
+      "deflateInit2_": {
+        "blocks": 32,
+        "input_size": "0x2b8",
+        "candidate_order": ".LBB013, .LFT32, .LFT33, .LFT34, .LFT35, .Ltmp38, .Ltmp39, .Ltmp43, .LFT37, .Ltmp41, .Ltmp42, .LFT40, .LFT41, .LFT42, .LFT43, .LFT44, .LFT45, .Ltmp44, .LFT46, .LFT47, .LFT48, .LFT49, .LFT50, .LFT36, .LFT38, .Ltmp35, .Ltmp36, .Ltmp40, .LFT39, .Ltmp37, .Ltmp46, .Ltmp45"
+      },
+      "deflateEnd": {
+        "blocks": 21,
+        "input_size": "0x138",
+        "candidate_order": ".LBB014, .LFT51, .LFT52, .LFT53, .LFT54, .Ltmp48, .Ltmp50, .Ltmp55, .LFT56, .Ltmp51, .LFT57, .Ltmp52, .LFT58, .Ltmp53, .LFT59, .Ltmp54, .Ltmp49, .Ltmp47, .LFT55, .LFT60, .Ltmp56"
+      },
+      "deflateReset": {
+        "blocks": 3,
+        "input_size": "0xa8",
+        "candidate_order": ".LBB015, .LFT61, .Ltmp57"
+      },
+      "fill_window": {
+        "blocks": 39,
+        "input_size": "0x394",
+        "candidate_order": ".LBB016, .Ltmp77, .Ltmp58, .Ltmp70, .Ltmp78, .Ltmp68, .LFT67, .LFT68, .LFT69, .LFT70, .Ltmp74, .Ltmp73, .Ltmp71, .LFT71, .Ltmp76, .Ltmp75, .LFT62, .Ltmp59, .LFT74, .LFT75, .Ltmp80, .Ltmp60, .Ltmp62, .LFT64, .Ltmp63, .Ltmp65, .Ltmp67, .LFT66, .LFT63, .Ltmp61, .Ltmp64, .LFT65, .Ltmp66, .Ltmp69, .Ltmp72, .LFT72, .LFT73, .Ltmp79, .LFT76"
+      },
+      "deflateResetKeep": {
+        "blocks": 18,
+        "input_size": "0x108",
+        "candidate_order": ".LBB017, .LFT77, .LFT78, .LFT79, .LFT80, .Ltmp83, .Ltmp85, .LFT84, .Ltmp89, .Ltmp86, .Ltmp87, .Ltmp88, .Ltmp84, .Ltmp82, .Ltmp81, .LFT81, .LFT82, .LFT83"
+      },
+      "deflate": {
+        "blocks": 163,
+        "input_size": "0xf08",
+        "candidate_order": ".LBB018, .LFT85, .LFT86, .LFT87, .LFT88, .LFT89, .Ltmp92, .LFT94, .Ltmp98, .Ltmp93, .LFT91, .LFT92, .Ltmp95, .Ltmp96, .LFT95, .Ltmp100, .LFT100, .Ltmp103, .Ltmp105, .LFT103, .LFT104, .Ltmp110, .Ltmp122, .Ltmp123, .Ltmp111, .LFT106, .Ltmp106, .Ltmp112, .Ltmp124, .LFT139, .Ltmp116, .Ltmp152, .LFT154, .LFT155, .Ltmp156, .Ltmp157, .LFT158, .Ltmp160, .LFT159, .Ltmp159, .Ltmp164, .LFT165, .Ltmp166, .Ltmp167, .LFT167, .Ltmp168, .Ltmp97, .LFT90, .Ltmp91, .Ltmp90, .LFT93, .Ltmp94, .LFT96, .LFT97, .LFT98, .Ltmp101, .LFT99, .LFT101, .LFT102, .Ltmp107, .Ltmp153, .LFT157, .Ltmp109, .LFT105, .LFT107, .LFT108, .LFT109, .Ltmp115, .LFT112, .Ltmp119, .LFT113, .Ltmp120, .Ltmp121, .LFT118, .LFT119, .LFT120, .LFT121, .Ltmp128, .LFT122, .LFT123, .Ltmp129, .LFT124, .Ltmp133, .LFT125, .LFT126, .Ltmp131, .LFT127, .LFT128, .Ltmp132, .LFT129, .Ltmp130, .Ltmp127, .LFT130, .LFT131, .Ltmp134, .Ltmp126, .Ltmp104, .LFT110, .Ltmp99, .Ltmp108, .Ltmp113, .LFT111, .Ltmp118, .LFT115, .Ltmp114, .LFT114, .Ltmp117, .LFT116, .LFT117, .Ltmp125, .LFT132, .Ltmp136, .LFT133, .LFT134, .LFT135, .Ltmp139, .LFT136, .LFT137, .Ltmp140, .LFT138, .Ltmp138, .Ltmp137, .LFT140, .LFT141, .Ltmp143, .Ltmp135, .Ltmp141, .LFT142, .Ltmp145, .LFT143, .LFT144, .LFT145, .Ltmp148, .LFT146, .LFT147, .Ltmp149, .LFT148, .Ltmp147, .Ltmp146, .LFT149, .LFT150, .Ltmp144, .Ltmp142, .LFT151, .LFT152, .LFT153, .Ltmp151, .Ltmp150, .Ltmp102, .LFT156, .Ltmp154, .Ltmp155, .LFT160, .LFT161, .LFT162, .Ltmp162, .Ltmp161, .Ltmp158, .Ltmp163, .LFT163, .LFT164, .LFT166, .Ltmp165"
+      },
+      "flush_pending": {
+        "blocks": 4,
+        "input_size": "0x94",
+        "candidate_order": ".LBB019, .LFT168, .LFT169, .Ltmp169"
+      },
+      "deflate_slow": {
+        "blocks": 63,
+        "input_size": "0x6d4",
+        "candidate_order": ".LBB020, .LFT180, .LFT181, .Ltmp181, .LFT182, .Ltmp183, .Ltmp182, .Ltmp184, .Ltmp177, .Ltmp176, .Ltmp180, .LFT183, .Ltmp185, .Ltmp170, .Ltmp172, .Ltmp175, .LFT174, .LFT175, .LFT176, .LFT177, .Ltmp178, .LFT178, .LFT179, .Ltmp179, .LFT170, .Ltmp173, .LFT172, .LFT184, .Ltmp186, .LFT185, .Ltmp187, .LFT190, .LFT191, .Ltmp174, .Ltmp191, .LFT193, .Ltmp193, .LFT194, .Ltmp194, .LFT197, .LFT198, .Ltmp198, .Ltmp199, .LFT186, .Ltmp188, .Ltmp189, .LFT188, .LFT189, .Ltmp190, .LFT171, .Ltmp171, .LFT173, .LFT187, .LFT192, .Ltmp192, .LFT195, .LFT196, .Ltmp197, .LFT199, .LFT200, .Ltmp200, .Ltmp195, .Ltmp196"
+      },
+      "longest_match": {
+        "blocks": 30,
+        "input_size": "0x208",
+        "candidate_order": ".LBB021, .Ltmp205, .Ltmp213, .Ltmp206, .Ltmp203, .Ltmp204, .Ltmp208, .Ltmp202, .Ltmp211, .LFT213, .LFT214, .Ltmp201, .LFT215, .Ltmp214, .LFT201, .LFT202, .LFT203, .LFT204, .Ltmp210, .LFT205, .LFT206, .LFT207, .LFT208, .LFT209, .LFT210, .LFT211, .LFT212, .Ltmp209, .Ltmp207, .Ltmp212"
+      },
+      "inflateReset2": {
+        "blocks": 26,
+        "input_size": "0x188",
+        "candidate_order": ".LBB022, .LFT216, .LFT217, .LFT218, .LFT219, .LFT220, .LFT221, .LFT222, .Ltmp218, .Ltmp225, .Ltmp220, .Ltmp222, .LFT225, .LFT226, .LFT227, .LFT228, .LFT229, .Ltmp223, .Ltmp224, .Ltmp215, .Ltmp217, .LFT223, .LFT224, .Ltmp221, .Ltmp216, .Ltmp219"
+      },
+      "inflateInit_": {
+        "blocks": 15,
+        "input_size": "0xec",
+        "candidate_order": ".LBB023, .LFT230, .LFT231, .LFT232, .LFT233, .Ltmp229, .Ltmp230, .Ltmp232, .LFT235, .Ltmp227, .LFT234, .LFT236, .Ltmp226, .Ltmp228, .Ltmp231"
+      },
+      "inflateEnd": {
+        "blocks": 10,
+        "input_size": "0x9c",
+        "candidate_order": ".LBB025, .LFT481, .LFT482, .LFT483, .LFT484, .LFT485, .LFT486, .Ltmp444, .LFT487, .Ltmp443"
+      },
+      "inflate_table": {
+        "blocks": 102,
+        "input_size": "0x620",
+        "candidate_order": ".LBB026, .LFT488, .Ltmp446, .LFT489, .Ltmp447, .Ltmp449, .Ltmp450, .Ltmp451, .Ltmp452, .Ltmp453, .Ltmp454, .Ltmp455, .LFT498, .Ltmp448, .Ltmp463, .LFT504, .LFT492, .LFT495, .Ltmp462, .Ltmp464, .LFT506, .LFT507, .LFT508, .LFT509, .LFT510, .LFT511, .LFT512, .LFT513, .LFT514, .LFT515, .LFT516, .LFT517, .LFT518, .LFT519, .LFT520, .Ltmp466, .LFT522, .LFT523, .Ltmp469, .Ltmp468, .Ltmp467, .LFT524, .Ltmp471, .LFT540, .LFT525, .LFT526, .Ltmp470, .Ltmp473, .Ltmp486, .LFT528, .LFT527, .Ltmp475, .Ltmp477, .LFT529, .Ltmp478, .LFT530, .Ltmp479, .Ltmp481, .Ltmp474, .Ltmp476, .LFT531, .LFT532, .LFT533, .LFT534, .LFT535, .Ltmp484, .LFT536, .Ltmp485, .Ltmp482, .LFT537, .LFT538, .Ltmp483, .Ltmp480, .Ltmp487, .Ltmp490, .Ltmp472, .LFT496, .LFT491, .Ltmp456, .LFT499, .Ltmp457, .Ltmp458, .LFT501, .LFT493, .LFT490, .LFT497, .Ltmp445, .LFT494, .LFT500, .Ltmp459, .LFT502, .Ltmp460, .LFT503, .LFT505, .LFT521, .Ltmp465, .LFT539, .LFT541, .Ltmp461, .LFT542, .Ltmp488, .Ltmp489"
+      },
+      "_tr_init": {
+        "blocks": 1,
+        "input_size": "0x48",
+        "candidate_order": ".LBB027"
+      },
+      "init_block": {
+        "blocks": 3,
+        "input_size": "0x100",
+        "candidate_order": ".LBB028, .Ltmp491, .LFT543"
+      },
+      "_tr_flush_bits": {
+        "blocks": 6,
+        "input_size": "0x90",
+        "candidate_order": ".LBB029, .Ltmp492, .LFT545, .Ltmp493, .Ltmp494, .LFT544"
+      },
+      "_tr_flush_block": {
+        "blocks": 119,
+        "input_size": "0x864",
+        "candidate_order": ".LBB030, .LFT546, .Ltmp496, .LFT552, .LFT547, .Ltmp499, .Ltmp497, .LFT548, .LFT549, .Ltmp500, .Ltmp511, .LFT557, .Ltmp508, .LFT555, .LFT556, .Ltmp512, .Ltmp506, .LFT554, .Ltmp513, .Ltmp510, .Ltmp505, .LFT553, .Ltmp507, .Ltmp509, .Ltmp504, .LFT558, .Ltmp520, .Ltmp518, .Ltmp521, .Ltmp516, .LFT559, .Ltmp517, .LFT560, .Ltmp524, .Ltmp519, .Ltmp522, .LFT563, .Ltmp515, .Ltmp526, .LFT565, .Ltmp527, .LFT580, .Ltmp543, .LFT581, .Ltmp544, .Ltmp546, .Ltmp549, .Ltmp550, .Ltmp552, .Ltmp553, .LFT587, .Ltmp555, .Ltmp556, .Ltmp557, .Ltmp554, .Ltmp560, .Ltmp561, .Ltmp558, .LFT589, .Ltmp559, .Ltmp551, .Ltmp545, .Ltmp562, .Ltmp528, .LFT566, .Ltmp514, .Ltmp498, .LFT550, .Ltmp502, .LFT564, .LFT590, .LFT591, .Ltmp564, .Ltmp565, .LFT588, .Ltmp525, .Ltmp495, .Ltmp501, .LFT551, .Ltmp503, .Ltmp532, .LFT569, .LFT561, .LFT562, .Ltmp523, .Ltmp529, .LFT567, .Ltmp530, .LFT568, .Ltmp531, .LFT570, .Ltmp533, .LFT571, .Ltmp534, .LFT572, .Ltmp535, .LFT573, .Ltmp536, .LFT574, .Ltmp537, .LFT575, .Ltmp538, .LFT576, .Ltmp539, .LFT577, .Ltmp540, .LFT578, .Ltmp541, .LFT579, .Ltmp542, .LFT582, .LFT583, .LFT584, .Ltmp548, .LFT585, .Ltmp547, .LFT586, .Ltmp563, .LFT592"
+      },
+      "build_tree": {
+        "blocks": 77,
+        "input_size": "0x714",
+        "candidate_order": ".LBB031, .LFT593, .LFT617, .Ltmp611, .LFT618, .Ltmp610, .Ltmp609, .Ltmp578, .LFT600, .Ltmp584, .Ltmp580, .LFT598, .Ltmp582, .Ltmp577, .LFT597, .Ltmp579, .Ltmp583, .Ltmp581, .Ltmp576, .LFT601, .LFT605, .Ltmp594, .Ltmp590, .LFT603, .Ltmp592, .Ltmp586, .LFT602, .Ltmp589, .Ltmp593, .Ltmp591, .Ltmp587, .Ltmp573, .Ltmp575, .Ltmp588, .Ltmp585, .LFT596, .Ltmp569, .Ltmp570, .Ltmp567, .LFT594, .Ltmp568, .Ltmp613, .Ltmp572, .LFT595, .LFT608, .Ltmp600, .LFT609, .Ltmp598, .Ltmp596, .LFT607, .Ltmp599, .LFT599, .LFT604, .Ltmp608, .Ltmp574, .LFT606, .LFT610, .Ltmp602, .Ltmp601, .LFT611, .LFT612, .LFT613, .Ltmp603, .Ltmp604, .Ltmp606, .LFT614, .Ltmp607, .Ltmp605, .LFT615, .Ltmp597, .Ltmp595, .LFT616, .Ltmp566, .Ltmp571, .Ltmp612, .LFT619, .Ltmp614"
+      },
+      "compress_block": {
+        "blocks": 29,
+        "input_size": "0x3b0",
+        "candidate_order": ".LBB032, .LFT620, .LFT622, .LFT623, .Ltmp622, .Ltmp630, .Ltmp628, .Ltmp616, .Ltmp618, .Ltmp621, .Ltmp629, .LFT621, .Ltmp619, .Ltmp620, .LFT624, .Ltmp624, .Ltmp625, .Ltmp623, .Ltmp626, .Ltmp627, .LFT627, .LFT628, .LFT626, .LFT625, .Ltmp617, .LFT629, .Ltmp632, .Ltmp631, .Ltmp615"
+      },
+      "pqdownheap": {
+        "blocks": 15,
+        "input_size": "0x108",
+        "candidate_order": ".LBB033, .Ltmp633, .Ltmp634, .LFT630, .Ltmp637, .Ltmp641, .Ltmp638, .LFT631, .Ltmp640, .Ltmp635, .LFT632, .Ltmp639, .LFT633, .Ltmp642, .Ltmp636"
+      },
+      "send_tree": {
+        "blocks": 43,
+        "input_size": "0x49c",
+        "candidate_order": ".LBB034, .LFT634, .Ltmp653, .LFT641, .Ltmp658, .Ltmp659, .Ltmp666, .LFT644, .Ltmp648, .LFT638, .LFT639, .Ltmp655, .Ltmp656, .Ltmp654, .Ltmp662, .Ltmp663, .Ltmp664, .Ltmp665, .Ltmp646, .LFT636, .Ltmp649, .LFT637, .Ltmp652, .Ltmp650, .LFT648, .Ltmp669, .Ltmp644, .LFT635, .Ltmp647, .Ltmp668, .Ltmp651, .Ltmp645, .Ltmp643, .LFT645, .LFT640, .LFT642, .LFT646, .Ltmp657, .Ltmp660, .LFT643, .Ltmp661, .Ltmp667, .LFT647"
+      },
+      "zcalloc": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB035"
+      },
+      "zcfree": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB036"
+      },
+      "adler32_z": {
+        "blocks": 20,
+        "input_size": "0x330",
+        "candidate_order": ".LBB037, .Ltmp670, .LFT650, .Ltmp672, .LFT652, .Ltmp671, .Ltmp677, .Ltmp676, .LFT653, .LFT654, .LFT655, .Ltmp675, .LFT656, .Ltmp679, .Ltmp680, .Ltmp678, .LFT649, .LFT651, .Ltmp674, .Ltmp673"
+      },
+      "adler32": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB038"
+      },
+      "inflate_fast": {
+        "blocks": 137,
+        "input_size": "0xb38",
+        "candidate_order": ".LBB039, .LFT657, .Ltmp681, .Ltmp682, .Ltmp720, .LFT660, .Ltmp687, .Ltmp727, .Ltmp685, .Ltmp683, .LFT661, .Ltmp689, .Ltmp688, .LFT663, .Ltmp690, .Ltmp691, .Ltmp694, .Ltmp696, .Ltmp697, .Ltmp712, .Ltmp726, .LFT694, .Ltmp719, .Ltmp728, .LFT695, .Ltmp693, .LFT664, .LFT675, .Ltmp713, .LFT665, .Ltmp695, .LFT658, .LFT659, .Ltmp684, .Ltmp753, .Ltmp754, .Ltmp686, .LFT662, .LFT666, .LFT667, .LFT668, .Ltmp698, .LFT669, .LFT670, .LFT671, .LFT672, .Ltmp703, .Ltmp734, .Ltmp705, .LFT673, .Ltmp735, .LFT674, .Ltmp707, .Ltmp709, .Ltmp749, .Ltmp711, .Ltmp751, .Ltmp747, .LFT676, .LFT677, .LFT678, .LFT679, .LFT680, .LFT681, .LFT682, .LFT683, .LFT684, .LFT685, .LFT686, .LFT687, .Ltmp717, .LFT688, .LFT689, .Ltmp700, .LFT690, .LFT691, .Ltmp723, .Ltmp701, .LFT692, .LFT693, .Ltmp725, .Ltmp716, .Ltmp702, .Ltmp710, .LFT701, .LFT702, .LFT703, .LFT704, .LFT705, .LFT706, .LFT707, .LFT708, .LFT709, .LFT710, .LFT711, .LFT712, .LFT713, .Ltmp742, .LFT714, .Ltmp744, .Ltmp746, .LFT717, .Ltmp718, .Ltmp722, .LFT696, .Ltmp724, .LFT697, .Ltmp729, .Ltmp731, .LFT698, .Ltmp732, .Ltmp704, .Ltmp733, .LFT699, .LFT700, .Ltmp706, .Ltmp721, .Ltmp730, .Ltmp745, .LFT715, .Ltmp715, .Ltmp708, .Ltmp748, .LFT716, .Ltmp740, .Ltmp741, .Ltmp736, .Ltmp752, .Ltmp743, .Ltmp750, .Ltmp714, .Ltmp739, .Ltmp738, .Ltmp737, .LFT718, .Ltmp699, .Ltmp692"
+      },
+      "_fini": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB040"
+      }
+    },
+    "none": {}
+  },
+  "whole_program_normalized_instruction_equality": {
+    "deflate_slow": {
+      "guard-a/none": true,
+      "guard-b/none": true,
+      "guard-a/single-a": false,
+      "guard-b/single-b": false,
+      "guard-a/guard-b": true
+    },
+    "longest_match": {
+      "guard-a/none": false,
+      "guard-b/none": false,
+      "guard-a/single-a": true,
+      "guard-b/single-b": true,
+      "guard-a/guard-b": false
+    },
+    "inflate": {
+      "guard-a/none": true,
+      "guard-b/none": true,
+      "guard-a/single-a": false,
+      "guard-b/single-b": false,
+      "guard-a/guard-b": true
+    },
+    "inflate_fast": {
+      "guard-a/none": true,
+      "guard-b/none": true,
+      "guard-a/single-a": false,
+      "guard-b/single-b": false,
+      "guard-a/guard-b": true
+    },
+    "_tr_flush_block": {
+      "guard-a/none": true,
+      "guard-b/none": true,
+      "guard-a/single-a": false,
+      "guard-b/single-b": false,
+      "guard-a/guard-b": true
+    },
+    "compress2": {
+      "guard-a/none": true,
+      "guard-b/none": true,
+      "guard-a/single-a": false,
+      "guard-b/single-b": false,
+      "guard-a/guard-b": true
+    },
+    "uncompress2": {
+      "guard-a/none": true,
+      "guard-b/none": true,
+      "guard-a/single-a": false,
+      "guard-b/single-b": false,
+      "guard-a/guard-b": true
+    },
+    "adler32_z": {
+      "guard-a/none": true,
+      "guard-b/none": true,
+      "guard-a/single-a": false,
+      "guard-b/single-b": false,
+      "guard-a/guard-b": true
+    },
+    "compress_block": {
+      "guard-a/none": true,
+      "guard-b/none": true,
+      "guard-a/single-a": false,
+      "guard-b/single-b": false,
+      "guard-a/guard-b": true
+    },
+    "build_tree": {
+      "guard-a/none": true,
+      "guard-b/none": true,
+      "guard-a/single-a": false,
+      "guard-b/single-b": false,
+      "guard-a/guard-b": true
+    }
+  },
+  "isolated_function_decisions": {
+    "deflate_slow": {
+      "a": {
+        "accepted": 0,
+        "preserved-disagreement": 1,
+        "preserved-missing-counts": 0,
+        "skipped-no-swap": 0
+      },
+      "b": {
+        "accepted": 0,
+        "preserved-disagreement": 1,
+        "preserved-missing-counts": 0,
+        "skipped-no-swap": 0
+      }
+    },
+    "longest_match": {
+      "a": {
+        "accepted": 1,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 0,
+        "skipped-no-swap": 0
+      },
+      "b": {
+        "accepted": 1,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 0,
+        "skipped-no-swap": 0
+      }
+    },
+    "inflate": {
+      "a": {
+        "accepted": 0,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 0,
+        "skipped-no-swap": 0
+      },
+      "b": {
+        "accepted": 0,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 0,
+        "skipped-no-swap": 0
+      }
+    },
+    "inflate_fast": {
+      "a": {
+        "accepted": 0,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 1,
+        "skipped-no-swap": 0
+      },
+      "b": {
+        "accepted": 0,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 1,
+        "skipped-no-swap": 0
+      }
+    },
+    "_tr_flush_block": {
+      "a": {
+        "accepted": 0,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 1,
+        "skipped-no-swap": 0
+      },
+      "b": {
+        "accepted": 0,
+        "preserved-disagreement": 1,
+        "preserved-missing-counts": 0,
+        "skipped-no-swap": 0
+      }
+    },
+    "compress2": {
+      "a": {
+        "accepted": 0,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 1,
+        "skipped-no-swap": 0
+      },
+      "b": {
+        "accepted": 0,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 1,
+        "skipped-no-swap": 0
+      }
+    },
+    "uncompress2": {
+      "a": {
+        "accepted": 0,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 1,
+        "skipped-no-swap": 0
+      },
+      "b": {
+        "accepted": 0,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 1,
+        "skipped-no-swap": 0
+      }
+    },
+    "adler32_z": {
+      "a": {
+        "accepted": 0,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 1,
+        "skipped-no-swap": 0
+      },
+      "b": {
+        "accepted": 0,
+        "preserved-disagreement": 0,
+        "preserved-missing-counts": 1,
+        "skipped-no-swap": 0
+      }
+    },
+    "compress_block": {
+      "a": {
+        "accepted": 0,
+        "preserved-disagreement": 1,
+        "preserved-missing-counts": 0,
+        "skipped-no-swap": 0
+      },
+      "b": {
+        "accepted": 0,
+        "preserved-disagreement": 1,
+        "preserved-missing-counts": 0,
+        "skipped-no-swap": 0
+      }
+    },
+    "build_tree": {
+      "a": {
+        "accepted": 0,
+        "preserved-disagreement": 1,
+        "preserved-missing-counts": 0,
+        "skipped-no-swap": 0
+      },
+      "b": {
+        "accepted": 0,
+        "preserved-disagreement": 1,
+        "preserved-missing-counts": 0,
+        "skipped-no-swap": 0
+      }
+    }
+  },
+  "single_profile_candidate_layouts": {
+    "a": {
+      "_init": {
+        "blocks": 1,
+        "input_size": "0x18",
+        "candidate_order": ".LBB00"
+      },
+      "_start": {
+        "blocks": 2,
+        "input_size": "0x3c",
+        "candidate_order": ".LBB01, .Ltmp0"
+      },
+      "call_weak_fn": {
+        "blocks": 3,
+        "input_size": "0x14",
+        "candidate_order": ".LBB02, .Ltmp1, .LFT0"
+      },
+      "__do_global_dtors_aux": {
+        "blocks": 3,
+        "input_size": "0x38",
+        "candidate_order": ".LBB05, .LFT5, .Ltmp4"
+      },
+      "frame_dummy": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB06"
+      },
+      "main": {
+        "blocks": 30,
+        "input_size": "0x26c",
+        "candidate_order": ".LBB07, .LFT6, .Ltmp6, .LFT8, .LFT9, .LFT10, .LFT11, .Ltmp9, .LFT12, .LFT13, .LFT14, .LFT15, .LFT16, .LFT17, .LFT18, .Ltmp10, .LFT19, .LFT20, .LFT21, .LFT22, .LFT23, .Ltmp15, .Ltmp14, .Ltmp11, .Ltmp7, .LFT7, .Ltmp5, .Ltmp8, .Ltmp13, .Ltmp12"
+      },
+      "compress2": {
+        "blocks": 9,
+        "input_size": "0xf8",
+        "candidate_order": ".LBB08, .LFT24, .Ltmp17, .Ltmp18, .Ltmp21, .Ltmp19, .Ltmp16, .LFT25, .Ltmp20"
+      },
+      "compressBound": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB09"
+      },
+      "uncompress2": {
+        "blocks": 20,
+        "input_size": "0x164",
+        "candidate_order": ".LBB010, .LFT26, .Ltmp23, .Ltmp24, .Ltmp25, .Ltmp26, .Ltmp29, .Ltmp27, .LFT28, .Ltmp31, .LFT29, .Ltmp33, .Ltmp34, .Ltmp22, .LFT27, .Ltmp28, .Ltmp30, .LFT30, .LFT31, .Ltmp32"
+      },
+      "uncompress": {
+        "blocks": 1,
+        "input_size": "0x24",
+        "candidate_order": ".LBB011"
+      },
+      "deflateInit_": {
+        "blocks": 1,
+        "input_size": "0x1c",
+        "candidate_order": ".LBB012"
+      },
+      "deflateInit2_": {
+        "blocks": 32,
+        "input_size": "0x2b8",
+        "candidate_order": ".LBB013, .LFT32, .LFT33, .LFT34, .LFT35, .Ltmp38, .Ltmp39, .Ltmp43, .LFT37, .Ltmp41, .Ltmp42, .LFT40, .LFT41, .LFT42, .LFT43, .LFT44, .LFT45, .Ltmp44, .LFT46, .LFT47, .LFT48, .LFT49, .LFT50, .LFT36, .LFT38, .Ltmp35, .Ltmp36, .Ltmp40, .LFT39, .Ltmp37, .Ltmp46, .Ltmp45"
+      },
+      "deflateEnd": {
+        "blocks": 21,
+        "input_size": "0x138",
+        "candidate_order": ".LBB014, .LFT51, .LFT52, .LFT53, .LFT54, .Ltmp48, .Ltmp50, .Ltmp55, .LFT56, .Ltmp51, .LFT57, .Ltmp52, .LFT58, .Ltmp53, .LFT59, .Ltmp54, .Ltmp49, .Ltmp47, .LFT55, .LFT60, .Ltmp56"
+      },
+      "deflateReset": {
+        "blocks": 3,
+        "input_size": "0xa8",
+        "candidate_order": ".LBB015, .LFT61, .Ltmp57"
+      },
+      "fill_window": {
+        "blocks": 39,
+        "input_size": "0x394",
+        "candidate_order": ".LBB016, .Ltmp77, .LFT62, .Ltmp59, .Ltmp68, .Ltmp58, .LFT67, .LFT68, .LFT69, .LFT70, .Ltmp74, .Ltmp73, .Ltmp71, .LFT71, .Ltmp76, .Ltmp75, .Ltmp70, .Ltmp78, .LFT74, .LFT75, .Ltmp80, .Ltmp60, .Ltmp62, .LFT64, .Ltmp63, .Ltmp65, .Ltmp67, .LFT66, .LFT63, .Ltmp61, .Ltmp64, .LFT65, .Ltmp66, .Ltmp69, .Ltmp72, .LFT72, .LFT73, .Ltmp79, .LFT76"
+      },
+      "deflateResetKeep": {
+        "blocks": 18,
+        "input_size": "0x108",
+        "candidate_order": ".LBB017, .LFT77, .LFT78, .LFT79, .LFT80, .Ltmp83, .Ltmp85, .LFT84, .Ltmp89, .Ltmp86, .Ltmp87, .Ltmp88, .Ltmp84, .Ltmp82, .Ltmp81, .LFT81, .LFT82, .LFT83"
+      },
+      "deflate": {
+        "blocks": 163,
+        "input_size": "0xf08",
+        "candidate_order": ".LBB018, .LFT85, .LFT86, .LFT87, .LFT88, .LFT89, .Ltmp92, .LFT94, .Ltmp98, .Ltmp93, .LFT91, .LFT92, .Ltmp95, .Ltmp96, .LFT95, .Ltmp100, .LFT100, .Ltmp103, .Ltmp105, .LFT103, .LFT104, .Ltmp110, .Ltmp122, .Ltmp123, .Ltmp111, .LFT106, .Ltmp106, .Ltmp112, .Ltmp124, .LFT139, .Ltmp116, .Ltmp152, .LFT154, .LFT155, .Ltmp156, .Ltmp157, .LFT158, .Ltmp160, .LFT159, .Ltmp159, .Ltmp164, .LFT165, .Ltmp166, .Ltmp167, .LFT167, .Ltmp168, .Ltmp97, .LFT90, .Ltmp91, .Ltmp90, .LFT93, .Ltmp94, .LFT96, .LFT97, .LFT98, .Ltmp101, .LFT99, .LFT101, .LFT102, .Ltmp107, .Ltmp153, .LFT157, .Ltmp109, .LFT105, .LFT107, .LFT108, .LFT109, .Ltmp115, .LFT112, .Ltmp119, .LFT113, .Ltmp120, .Ltmp121, .LFT118, .LFT119, .LFT120, .LFT121, .Ltmp128, .LFT122, .LFT123, .Ltmp129, .LFT124, .Ltmp133, .LFT125, .LFT126, .Ltmp131, .LFT127, .LFT128, .Ltmp132, .LFT129, .Ltmp130, .Ltmp127, .LFT130, .LFT131, .Ltmp134, .Ltmp126, .Ltmp104, .LFT110, .Ltmp99, .Ltmp108, .Ltmp113, .LFT111, .Ltmp118, .LFT115, .Ltmp114, .LFT114, .Ltmp117, .LFT116, .LFT117, .Ltmp125, .LFT132, .Ltmp136, .LFT133, .LFT134, .LFT135, .Ltmp139, .LFT136, .LFT137, .Ltmp140, .LFT138, .Ltmp138, .Ltmp137, .LFT140, .LFT141, .Ltmp143, .Ltmp135, .Ltmp141, .LFT142, .Ltmp145, .LFT143, .LFT144, .LFT145, .Ltmp148, .LFT146, .LFT147, .Ltmp149, .LFT148, .Ltmp147, .Ltmp146, .LFT149, .LFT150, .Ltmp144, .Ltmp142, .LFT151, .LFT152, .LFT153, .Ltmp151, .Ltmp150, .Ltmp102, .LFT156, .Ltmp154, .Ltmp155, .LFT160, .LFT161, .LFT162, .Ltmp162, .Ltmp161, .Ltmp158, .Ltmp163, .LFT163, .LFT164, .LFT166, .Ltmp165"
+      },
+      "flush_pending": {
+        "blocks": 4,
+        "input_size": "0x94",
+        "candidate_order": ".LBB019, .LFT168, .LFT169, .Ltmp169"
+      },
+      "deflate_slow": {
+        "blocks": 63,
+        "input_size": "0x6d4",
+        "candidate_order": ".LBB020, .Ltmp180, .Ltmp184, .Ltmp170, .Ltmp172, .Ltmp175, .LFT174, .LFT175, .LFT176, .Ltmp177, .Ltmp176, .LFT180, .LFT181, .Ltmp181, .LFT182, .Ltmp183, .Ltmp182, .LFT186, .Ltmp188, .Ltmp189, .LFT188, .LFT189, .Ltmp190, .LFT177, .Ltmp178, .LFT178, .LFT179, .LFT183, .Ltmp185, .LFT170, .Ltmp173, .LFT172, .Ltmp174, .Ltmp191, .LFT193, .Ltmp193, .Ltmp194, .LFT197, .LFT198, .Ltmp198, .Ltmp199, .LFT171, .Ltmp171, .LFT173, .Ltmp179, .LFT184, .LFT185, .Ltmp187, .LFT190, .LFT191, .LFT187, .Ltmp186, .LFT192, .LFT194, .Ltmp192, .LFT195, .LFT196, .Ltmp197, .LFT199, .LFT200, .Ltmp200, .Ltmp195, .Ltmp196"
+      },
+      "longest_match": {
+        "blocks": 30,
+        "input_size": "0x208",
+        "candidate_order": ".LBB021, .Ltmp205, .Ltmp206, .Ltmp213, .Ltmp204, .Ltmp203, .Ltmp208, .Ltmp202, .Ltmp211, .LFT213, .LFT214, .Ltmp201, .LFT215, .Ltmp214, .LFT201, .LFT202, .LFT203, .LFT204, .Ltmp210, .LFT205, .LFT206, .LFT207, .LFT208, .LFT209, .LFT210, .LFT211, .LFT212, .Ltmp209, .Ltmp207, .Ltmp212"
+      },
+      "inflateReset2": {
+        "blocks": 26,
+        "input_size": "0x188",
+        "candidate_order": ".LBB022, .LFT216, .LFT217, .LFT218, .LFT219, .LFT220, .LFT221, .LFT222, .Ltmp218, .Ltmp225, .Ltmp220, .Ltmp222, .LFT225, .LFT226, .LFT227, .LFT228, .LFT229, .Ltmp223, .Ltmp224, .Ltmp215, .Ltmp217, .LFT223, .LFT224, .Ltmp221, .Ltmp216, .Ltmp219"
+      },
+      "inflateInit_": {
+        "blocks": 15,
+        "input_size": "0xec",
+        "candidate_order": ".LBB023, .LFT230, .LFT231, .LFT232, .LFT233, .Ltmp229, .Ltmp230, .Ltmp232, .LFT235, .Ltmp227, .LFT234, .LFT236, .Ltmp226, .Ltmp228, .Ltmp231"
+      },
+      "inflateEnd": {
+        "blocks": 10,
+        "input_size": "0x9c",
+        "candidate_order": ".LBB025, .LFT481, .LFT482, .LFT483, .LFT484, .LFT485, .LFT486, .Ltmp444, .LFT487, .Ltmp443"
+      },
+      "inflate_table": {
+        "blocks": 102,
+        "input_size": "0x620",
+        "candidate_order": ".LBB026, .LFT488, .Ltmp446, .LFT489, .Ltmp447, .Ltmp449, .Ltmp450, .Ltmp451, .Ltmp452, .Ltmp453, .Ltmp454, .Ltmp455, .Ltmp456, .LFT499, .Ltmp457, .Ltmp458, .LFT501, .LFT498, .LFT492, .Ltmp448, .Ltmp463, .LFT504, .Ltmp462, .Ltmp464, .LFT506, .LFT507, .LFT508, .LFT509, .LFT510, .LFT511, .LFT512, .LFT513, .LFT514, .LFT515, .LFT516, .LFT517, .LFT518, .LFT519, .LFT520, .Ltmp466, .LFT522, .LFT523, .Ltmp469, .Ltmp468, .Ltmp467, .LFT524, .Ltmp471, .LFT540, .LFT525, .LFT526, .Ltmp470, .Ltmp473, .LFT528, .LFT527, .Ltmp475, .Ltmp477, .LFT529, .Ltmp478, .LFT530, .LFT531, .LFT532, .Ltmp479, .LFT533, .Ltmp481, .Ltmp474, .Ltmp476, .Ltmp483, .Ltmp485, .Ltmp482, .LFT537, .LFT538, .Ltmp486, .LFT534, .LFT535, .Ltmp484, .LFT536, .Ltmp480, .Ltmp487, .Ltmp490, .Ltmp472, .LFT490, .Ltmp445, .LFT491, .LFT493, .LFT494, .LFT495, .LFT496, .LFT497, .LFT500, .Ltmp459, .LFT502, .Ltmp460, .LFT503, .LFT505, .LFT521, .Ltmp465, .LFT539, .LFT541, .Ltmp461, .LFT542, .Ltmp488, .Ltmp489"
+      },
+      "_tr_init": {
+        "blocks": 1,
+        "input_size": "0x48",
+        "candidate_order": ".LBB027"
+      },
+      "init_block": {
+        "blocks": 3,
+        "input_size": "0x100",
+        "candidate_order": ".LBB028, .Ltmp491, .LFT543"
+      },
+      "_tr_flush_bits": {
+        "blocks": 6,
+        "input_size": "0x90",
+        "candidate_order": ".LBB029, .Ltmp492, .Ltmp494, .LFT545, .Ltmp493, .LFT544"
+      },
+      "_tr_flush_block": {
+        "blocks": 119,
+        "input_size": "0x864",
+        "candidate_order": ".LBB030, .LFT546, .LFT547, .Ltmp499, .Ltmp497, .LFT548, .Ltmp498, .LFT550, .Ltmp502, .Ltmp500, .Ltmp496, .LFT552, .Ltmp514, .Ltmp509, .Ltmp507, .Ltmp510, .Ltmp505, .LFT553, .Ltmp506, .LFT554, .Ltmp513, .Ltmp508, .Ltmp511, .LFT557, .LFT555, .LFT556, .Ltmp512, .Ltmp504, .LFT558, .Ltmp520, .Ltmp518, .Ltmp521, .Ltmp516, .LFT559, .Ltmp517, .LFT560, .Ltmp524, .Ltmp519, .Ltmp522, .LFT563, .Ltmp525, .Ltmp515, .Ltmp526, .LFT565, .Ltmp527, .LFT580, .Ltmp543, .Ltmp544, .Ltmp546, .Ltmp549, .Ltmp550, .Ltmp552, .Ltmp553, .Ltmp554, .Ltmp555, .LFT588, .Ltmp557, .Ltmp560, .Ltmp561, .Ltmp558, .LFT589, .Ltmp559, .Ltmp551, .Ltmp545, .LFT590, .LFT591, .Ltmp564, .Ltmp565, .Ltmp562, .LFT549, .Ltmp495, .Ltmp501, .LFT551, .Ltmp503, .Ltmp532, .LFT569, .LFT561, .LFT562, .Ltmp523, .LFT564, .Ltmp528, .LFT566, .Ltmp529, .LFT567, .Ltmp530, .LFT568, .Ltmp531, .LFT570, .Ltmp533, .LFT571, .Ltmp534, .LFT572, .Ltmp535, .LFT573, .Ltmp536, .LFT574, .Ltmp537, .LFT575, .Ltmp538, .LFT576, .Ltmp539, .LFT577, .Ltmp540, .LFT578, .Ltmp541, .LFT579, .Ltmp542, .LFT581, .LFT582, .LFT583, .LFT584, .Ltmp548, .LFT585, .Ltmp547, .LFT586, .LFT587, .Ltmp556, .Ltmp563, .LFT592"
+      },
+      "build_tree": {
+        "blocks": 77,
+        "input_size": "0x714",
+        "candidate_order": ".LBB031, .LFT593, .LFT594, .Ltmp570, .Ltmp567, .Ltmp569, .Ltmp568, .Ltmp613, .Ltmp572, .LFT595, .Ltmp578, .LFT600, .Ltmp584, .Ltmp580, .LFT598, .Ltmp582, .Ltmp577, .LFT597, .Ltmp579, .Ltmp583, .LFT596, .LFT599, .Ltmp581, .Ltmp576, .LFT601, .Ltmp585, .LFT604, .Ltmp591, .Ltmp587, .Ltmp573, .Ltmp575, .LFT605, .Ltmp594, .Ltmp590, .LFT603, .Ltmp592, .Ltmp586, .LFT602, .Ltmp589, .Ltmp593, .Ltmp588, .Ltmp574, .LFT606, .Ltmp599, .Ltmp600, .LFT609, .Ltmp598, .Ltmp596, .LFT607, .LFT608, .Ltmp597, .Ltmp595, .LFT616, .LFT617, .Ltmp611, .LFT618, .Ltmp610, .Ltmp609, .Ltmp608, .LFT610, .Ltmp602, .Ltmp601, .LFT611, .LFT612, .LFT613, .Ltmp603, .Ltmp605, .Ltmp607, .Ltmp604, .Ltmp606, .LFT614, .LFT615, .Ltmp566, .Ltmp571, .Ltmp612, .LFT619, .Ltmp614"
+      },
+      "compress_block": {
+        "blocks": 29,
+        "input_size": "0x3b0",
+        "candidate_order": ".LBB032, .LFT620, .LFT622, .LFT628, .Ltmp622, .Ltmp630, .Ltmp628, .Ltmp616, .LFT621, .Ltmp619, .Ltmp620, .LFT624, .Ltmp624, .Ltmp625, .Ltmp623, .Ltmp626, .Ltmp627, .LFT627, .Ltmp629, .LFT626, .LFT625, .Ltmp618, .LFT623, .Ltmp621, .Ltmp617, .Ltmp631, .LFT629, .Ltmp632, .Ltmp615"
+      },
+      "pqdownheap": {
+        "blocks": 15,
+        "input_size": "0x108",
+        "candidate_order": ".LBB033, .Ltmp633, .Ltmp634, .LFT630, .Ltmp637, .Ltmp641, .Ltmp636, .LFT633, .Ltmp642, .Ltmp638, .LFT631, .Ltmp640, .LFT632, .Ltmp639, .Ltmp635"
+      },
+      "send_tree": {
+        "blocks": 43,
+        "input_size": "0x49c",
+        "candidate_order": ".LBB034, .LFT634, .Ltmp657, .Ltmp660, .LFT643, .Ltmp661, .Ltmp667, .Ltmp648, .Ltmp653, .LFT641, .Ltmp658, .Ltmp659, .Ltmp666, .Ltmp665, .Ltmp668, .Ltmp647, .Ltmp669, .Ltmp644, .LFT635, .Ltmp646, .LFT636, .Ltmp649, .LFT637, .Ltmp652, .Ltmp650, .LFT648, .Ltmp651, .Ltmp645, .Ltmp643, .LFT638, .LFT639, .Ltmp655, .LFT640, .Ltmp656, .Ltmp654, .Ltmp662, .LFT644, .Ltmp663, .Ltmp664, .LFT642, .LFT647, .LFT646, .LFT645"
+      },
+      "zcalloc": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB035"
+      },
+      "zcfree": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB036"
+      },
+      "adler32_z": {
+        "blocks": 20,
+        "input_size": "0x330",
+        "candidate_order": ".LBB037, .Ltmp670, .LFT650, .Ltmp672, .LFT652, .Ltmp671, .Ltmp677, .Ltmp676, .LFT653, .LFT654, .LFT655, .Ltmp675, .LFT656, .Ltmp679, .Ltmp680, .Ltmp678, .LFT649, .LFT651, .Ltmp674, .Ltmp673"
+      },
+      "adler32": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB038"
+      },
+      "inflate_fast": {
+        "blocks": 137,
+        "input_size": "0xb38",
+        "candidate_order": ".LBB039, .LFT663, .Ltmp727, .Ltmp720, .LFT660, .Ltmp687, .LFT657, .Ltmp681, .Ltmp685, .Ltmp683, .LFT661, .Ltmp689, .Ltmp688, .Ltmp690, .Ltmp691, .Ltmp694, .Ltmp696, .Ltmp697, .Ltmp712, .Ltmp726, .LFT694, .Ltmp719, .LFT695, .Ltmp728, .LFT665, .Ltmp695, .Ltmp693, .LFT664, .LFT658, .LFT659, .Ltmp682, .Ltmp684, .Ltmp753, .Ltmp754, .Ltmp686, .LFT662, .LFT666, .LFT667, .LFT668, .Ltmp698, .LFT669, .LFT670, .LFT671, .LFT672, .Ltmp703, .Ltmp734, .Ltmp705, .LFT673, .Ltmp735, .LFT674, .Ltmp707, .Ltmp709, .Ltmp749, .Ltmp711, .Ltmp751, .Ltmp747, .LFT675, .LFT676, .LFT677, .LFT678, .LFT679, .LFT680, .LFT681, .LFT682, .LFT683, .LFT684, .LFT685, .LFT686, .LFT687, .Ltmp717, .LFT688, .LFT689, .Ltmp700, .LFT690, .LFT691, .Ltmp723, .Ltmp701, .LFT692, .LFT693, .Ltmp725, .Ltmp716, .Ltmp702, .Ltmp710, .LFT701, .LFT702, .LFT703, .LFT704, .LFT705, .LFT706, .LFT707, .LFT708, .LFT709, .LFT710, .LFT711, .LFT712, .LFT713, .Ltmp742, .LFT714, .Ltmp744, .Ltmp746, .LFT717, .Ltmp718, .Ltmp722, .LFT696, .Ltmp724, .LFT697, .Ltmp729, .Ltmp731, .LFT698, .Ltmp732, .Ltmp704, .Ltmp733, .LFT699, .LFT700, .Ltmp706, .Ltmp721, .Ltmp730, .Ltmp745, .LFT715, .Ltmp715, .Ltmp708, .Ltmp748, .LFT716, .Ltmp740, .Ltmp741, .Ltmp736, .Ltmp752, .Ltmp743, .Ltmp750, .Ltmp714, .Ltmp739, .Ltmp738, .Ltmp713, .Ltmp737, .LFT718, .Ltmp699, .Ltmp692"
+      },
+      "_fini": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB040"
+      }
+    },
+    "b": {
+      "_init": {
+        "blocks": 1,
+        "input_size": "0x18",
+        "candidate_order": ".LBB00"
+      },
+      "_start": {
+        "blocks": 2,
+        "input_size": "0x3c",
+        "candidate_order": ".LBB01, .Ltmp0"
+      },
+      "call_weak_fn": {
+        "blocks": 3,
+        "input_size": "0x14",
+        "candidate_order": ".LBB02, .Ltmp1, .LFT0"
+      },
+      "__do_global_dtors_aux": {
+        "blocks": 3,
+        "input_size": "0x38",
+        "candidate_order": ".LBB05, .LFT5, .Ltmp4"
+      },
+      "frame_dummy": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB06"
+      },
+      "main": {
+        "blocks": 30,
+        "input_size": "0x26c",
+        "candidate_order": ".LBB07, .LFT6, .Ltmp6, .LFT8, .LFT9, .LFT10, .LFT11, .Ltmp9, .LFT12, .LFT13, .LFT14, .LFT15, .LFT16, .LFT17, .LFT18, .Ltmp10, .LFT19, .LFT20, .LFT21, .LFT22, .LFT23, .Ltmp15, .Ltmp14, .Ltmp11, .Ltmp7, .LFT7, .Ltmp5, .Ltmp8, .Ltmp13, .Ltmp12"
+      },
+      "compress2": {
+        "blocks": 9,
+        "input_size": "0xf8",
+        "candidate_order": ".LBB08, .LFT24, .Ltmp17, .Ltmp18, .Ltmp21, .Ltmp19, .Ltmp16, .LFT25, .Ltmp20"
+      },
+      "compressBound": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB09"
+      },
+      "uncompress2": {
+        "blocks": 20,
+        "input_size": "0x164",
+        "candidate_order": ".LBB010, .LFT26, .Ltmp23, .Ltmp24, .Ltmp25, .Ltmp26, .Ltmp29, .Ltmp27, .LFT28, .Ltmp31, .LFT29, .Ltmp33, .Ltmp34, .Ltmp22, .LFT27, .Ltmp28, .Ltmp30, .LFT30, .LFT31, .Ltmp32"
+      },
+      "uncompress": {
+        "blocks": 1,
+        "input_size": "0x24",
+        "candidate_order": ".LBB011"
+      },
+      "deflateInit_": {
+        "blocks": 1,
+        "input_size": "0x1c",
+        "candidate_order": ".LBB012"
+      },
+      "deflateInit2_": {
+        "blocks": 32,
+        "input_size": "0x2b8",
+        "candidate_order": ".LBB013, .LFT32, .LFT33, .LFT34, .LFT35, .Ltmp38, .Ltmp39, .Ltmp43, .LFT37, .Ltmp41, .Ltmp42, .LFT40, .LFT41, .LFT42, .LFT43, .LFT44, .LFT45, .Ltmp44, .LFT46, .LFT47, .LFT48, .LFT49, .LFT50, .LFT36, .LFT38, .Ltmp35, .Ltmp36, .Ltmp40, .LFT39, .Ltmp37, .Ltmp46, .Ltmp45"
+      },
+      "deflateEnd": {
+        "blocks": 21,
+        "input_size": "0x138",
+        "candidate_order": ".LBB014, .LFT51, .LFT52, .LFT53, .LFT54, .Ltmp48, .Ltmp50, .Ltmp55, .LFT56, .Ltmp51, .LFT57, .Ltmp52, .LFT58, .Ltmp53, .LFT59, .Ltmp54, .Ltmp49, .Ltmp47, .LFT55, .LFT60, .Ltmp56"
+      },
+      "deflateReset": {
+        "blocks": 3,
+        "input_size": "0xa8",
+        "candidate_order": ".LBB015, .LFT61, .Ltmp57"
+      },
+      "fill_window": {
+        "blocks": 39,
+        "input_size": "0x394",
+        "candidate_order": ".LBB016, .Ltmp77, .Ltmp58, .Ltmp70, .Ltmp78, .Ltmp68, .LFT67, .LFT68, .LFT69, .LFT70, .Ltmp74, .Ltmp73, .Ltmp71, .LFT71, .Ltmp76, .Ltmp75, .LFT62, .Ltmp59, .LFT74, .LFT75, .Ltmp80, .Ltmp60, .Ltmp62, .LFT64, .Ltmp63, .Ltmp65, .Ltmp67, .LFT66, .LFT63, .Ltmp61, .Ltmp64, .LFT65, .Ltmp66, .Ltmp69, .Ltmp72, .LFT72, .LFT73, .Ltmp79, .LFT76"
+      },
+      "deflateResetKeep": {
+        "blocks": 18,
+        "input_size": "0x108",
+        "candidate_order": ".LBB017, .LFT77, .LFT78, .LFT79, .LFT80, .Ltmp83, .Ltmp85, .LFT84, .Ltmp89, .Ltmp86, .Ltmp87, .Ltmp88, .Ltmp84, .Ltmp82, .Ltmp81, .LFT81, .LFT82, .LFT83"
+      },
+      "deflate": {
+        "blocks": 163,
+        "input_size": "0xf08",
+        "candidate_order": ".LBB018, .LFT85, .LFT86, .LFT87, .LFT88, .LFT89, .Ltmp92, .LFT94, .Ltmp98, .Ltmp93, .LFT91, .LFT92, .Ltmp95, .Ltmp96, .LFT95, .Ltmp100, .LFT100, .Ltmp103, .Ltmp105, .LFT103, .LFT104, .Ltmp110, .Ltmp122, .Ltmp123, .Ltmp111, .LFT106, .Ltmp106, .Ltmp112, .Ltmp124, .LFT139, .Ltmp116, .Ltmp152, .LFT154, .LFT155, .Ltmp156, .Ltmp157, .LFT158, .Ltmp160, .LFT159, .Ltmp159, .Ltmp164, .LFT165, .Ltmp166, .Ltmp167, .LFT167, .Ltmp168, .Ltmp97, .LFT90, .Ltmp91, .Ltmp90, .LFT93, .Ltmp94, .LFT96, .LFT97, .LFT98, .Ltmp101, .LFT99, .LFT101, .LFT102, .Ltmp107, .Ltmp153, .LFT157, .Ltmp109, .LFT105, .LFT107, .LFT108, .LFT109, .Ltmp115, .LFT112, .Ltmp119, .LFT113, .Ltmp120, .Ltmp121, .LFT118, .LFT119, .LFT120, .LFT121, .Ltmp128, .LFT122, .LFT123, .Ltmp129, .LFT124, .Ltmp133, .LFT125, .LFT126, .Ltmp131, .LFT127, .LFT128, .Ltmp132, .LFT129, .Ltmp130, .Ltmp127, .LFT130, .LFT131, .Ltmp134, .Ltmp126, .Ltmp104, .LFT110, .Ltmp99, .Ltmp108, .Ltmp113, .LFT111, .Ltmp118, .LFT115, .Ltmp114, .LFT114, .Ltmp117, .LFT116, .LFT117, .Ltmp125, .LFT132, .Ltmp136, .LFT133, .LFT134, .LFT135, .Ltmp139, .LFT136, .LFT137, .Ltmp140, .LFT138, .Ltmp138, .Ltmp137, .LFT140, .LFT141, .Ltmp143, .Ltmp135, .Ltmp141, .LFT142, .Ltmp145, .LFT143, .LFT144, .LFT145, .Ltmp148, .LFT146, .LFT147, .Ltmp149, .LFT148, .Ltmp147, .Ltmp146, .LFT149, .LFT150, .Ltmp144, .Ltmp142, .LFT151, .LFT152, .LFT153, .Ltmp151, .Ltmp150, .Ltmp102, .LFT156, .Ltmp154, .Ltmp155, .LFT160, .LFT161, .LFT162, .Ltmp162, .Ltmp161, .Ltmp158, .Ltmp163, .LFT163, .LFT164, .LFT166, .Ltmp165"
+      },
+      "flush_pending": {
+        "blocks": 4,
+        "input_size": "0x94",
+        "candidate_order": ".LBB019, .LFT168, .LFT169, .Ltmp169"
+      },
+      "deflate_slow": {
+        "blocks": 63,
+        "input_size": "0x6d4",
+        "candidate_order": ".LBB020, .LFT180, .LFT181, .Ltmp181, .LFT182, .Ltmp183, .Ltmp182, .Ltmp184, .Ltmp177, .Ltmp176, .Ltmp180, .LFT183, .Ltmp185, .Ltmp170, .Ltmp172, .Ltmp175, .LFT174, .LFT175, .LFT176, .LFT177, .Ltmp178, .LFT178, .LFT179, .Ltmp179, .LFT170, .Ltmp173, .LFT172, .LFT184, .Ltmp186, .LFT185, .Ltmp187, .LFT190, .LFT191, .Ltmp174, .Ltmp191, .LFT193, .LFT194, .Ltmp194, .LFT197, .LFT198, .Ltmp198, .Ltmp199, .LFT171, .Ltmp171, .LFT173, .LFT186, .LFT187, .Ltmp189, .LFT188, .LFT189, .Ltmp190, .Ltmp188, .LFT192, .Ltmp192, .LFT195, .LFT196, .Ltmp197, .LFT199, .LFT200, .Ltmp200, .Ltmp195, .Ltmp193, .Ltmp196"
+      },
+      "longest_match": {
+        "blocks": 30,
+        "input_size": "0x208",
+        "candidate_order": ".LBB021, .Ltmp205, .Ltmp213, .Ltmp203, .Ltmp206, .Ltmp204, .Ltmp208, .Ltmp202, .Ltmp211, .LFT213, .LFT214, .Ltmp201, .LFT215, .Ltmp214, .LFT201, .LFT202, .LFT203, .LFT204, .Ltmp210, .LFT205, .LFT206, .LFT207, .LFT208, .LFT209, .LFT210, .LFT211, .LFT212, .Ltmp209, .Ltmp207, .Ltmp212"
+      },
+      "inflateReset2": {
+        "blocks": 26,
+        "input_size": "0x188",
+        "candidate_order": ".LBB022, .LFT216, .LFT217, .LFT218, .LFT219, .LFT220, .LFT221, .LFT222, .Ltmp218, .Ltmp225, .Ltmp220, .Ltmp222, .LFT225, .LFT226, .LFT227, .LFT228, .LFT229, .Ltmp223, .Ltmp224, .Ltmp215, .Ltmp217, .LFT223, .LFT224, .Ltmp221, .Ltmp216, .Ltmp219"
+      },
+      "inflateInit_": {
+        "blocks": 15,
+        "input_size": "0xec",
+        "candidate_order": ".LBB023, .LFT230, .LFT231, .LFT232, .LFT233, .Ltmp229, .Ltmp230, .Ltmp232, .LFT235, .Ltmp227, .LFT234, .LFT236, .Ltmp226, .Ltmp228, .Ltmp231"
+      },
+      "inflateEnd": {
+        "blocks": 10,
+        "input_size": "0x9c",
+        "candidate_order": ".LBB025, .LFT481, .LFT482, .LFT483, .LFT484, .LFT485, .LFT486, .Ltmp444, .LFT487, .Ltmp443"
+      },
+      "inflate_table": {
+        "blocks": 102,
+        "input_size": "0x620",
+        "candidate_order": ".LBB026, .LFT488, .Ltmp446, .LFT489, .Ltmp447, .Ltmp449, .Ltmp450, .Ltmp451, .Ltmp452, .Ltmp453, .Ltmp454, .Ltmp455, .LFT498, .Ltmp448, .Ltmp463, .LFT504, .LFT492, .LFT495, .Ltmp462, .Ltmp464, .LFT506, .LFT507, .LFT508, .LFT509, .LFT510, .LFT511, .LFT512, .LFT513, .LFT514, .LFT515, .LFT516, .LFT517, .LFT518, .LFT519, .LFT520, .Ltmp466, .LFT522, .LFT523, .Ltmp469, .Ltmp468, .Ltmp467, .LFT524, .Ltmp471, .LFT540, .LFT525, .LFT526, .Ltmp470, .Ltmp473, .Ltmp486, .LFT528, .LFT527, .Ltmp475, .Ltmp477, .LFT529, .Ltmp478, .LFT530, .Ltmp479, .Ltmp481, .Ltmp474, .Ltmp476, .LFT531, .LFT532, .LFT533, .LFT534, .LFT535, .Ltmp484, .LFT536, .Ltmp485, .Ltmp482, .LFT537, .LFT538, .Ltmp483, .Ltmp480, .Ltmp487, .Ltmp490, .Ltmp472, .LFT496, .Ltmp456, .LFT499, .LFT491, .LFT493, .LFT490, .LFT497, .Ltmp445, .LFT494, .Ltmp457, .LFT500, .Ltmp458, .LFT501, .Ltmp459, .LFT502, .Ltmp460, .LFT503, .LFT505, .LFT521, .Ltmp465, .LFT539, .LFT541, .Ltmp461, .LFT542, .Ltmp488, .Ltmp489"
+      },
+      "_tr_init": {
+        "blocks": 1,
+        "input_size": "0x48",
+        "candidate_order": ".LBB027"
+      },
+      "init_block": {
+        "blocks": 3,
+        "input_size": "0x100",
+        "candidate_order": ".LBB028, .Ltmp491, .LFT543"
+      },
+      "_tr_flush_bits": {
+        "blocks": 6,
+        "input_size": "0x90",
+        "candidate_order": ".LBB029, .Ltmp492, .LFT545, .Ltmp493, .Ltmp494, .LFT544"
+      },
+      "_tr_flush_block": {
+        "blocks": 119,
+        "input_size": "0x864",
+        "candidate_order": ".LBB030, .LFT546, .Ltmp496, .LFT552, .Ltmp511, .LFT557, .Ltmp508, .LFT555, .LFT556, .Ltmp512, .Ltmp506, .LFT554, .Ltmp513, .Ltmp510, .Ltmp505, .LFT553, .Ltmp507, .Ltmp509, .Ltmp504, .LFT558, .Ltmp520, .Ltmp518, .Ltmp521, .Ltmp516, .LFT559, .Ltmp517, .LFT560, .Ltmp524, .Ltmp519, .Ltmp522, .LFT563, .Ltmp515, .Ltmp526, .LFT565, .Ltmp527, .LFT580, .Ltmp543, .LFT581, .Ltmp544, .Ltmp546, .Ltmp549, .Ltmp550, .Ltmp552, .Ltmp553, .LFT587, .Ltmp555, .Ltmp556, .Ltmp557, .Ltmp554, .Ltmp560, .Ltmp561, .Ltmp558, .LFT589, .Ltmp559, .Ltmp551, .Ltmp545, .Ltmp562, .Ltmp528, .LFT566, .LFT564, .LFT547, .Ltmp497, .LFT548, .LFT549, .Ltmp500, .LFT588, .LFT590, .LFT591, .Ltmp564, .Ltmp565, .Ltmp499, .Ltmp498, .LFT550, .LFT551, .Ltmp502, .Ltmp495, .Ltmp501, .Ltmp514, .LFT561, .LFT562, .Ltmp523, .Ltmp525, .Ltmp529, .LFT567, .Ltmp530, .LFT568, .Ltmp503, .Ltmp532, .LFT569, .Ltmp531, .LFT570, .Ltmp533, .LFT571, .Ltmp534, .LFT572, .Ltmp535, .LFT573, .Ltmp536, .LFT574, .Ltmp537, .LFT575, .Ltmp538, .LFT576, .Ltmp539, .LFT577, .Ltmp540, .LFT578, .Ltmp541, .LFT579, .Ltmp542, .LFT582, .LFT583, .LFT584, .Ltmp548, .LFT585, .Ltmp547, .LFT586, .Ltmp563, .LFT592"
+      },
+      "build_tree": {
+        "blocks": 77,
+        "input_size": "0x714",
+        "candidate_order": ".LBB031, .LFT593, .LFT617, .Ltmp611, .LFT618, .Ltmp610, .Ltmp609, .Ltmp578, .LFT600, .Ltmp584, .Ltmp580, .LFT598, .Ltmp582, .Ltmp577, .LFT597, .Ltmp579, .Ltmp583, .Ltmp581, .Ltmp576, .LFT601, .LFT605, .Ltmp594, .Ltmp590, .LFT603, .Ltmp592, .Ltmp586, .LFT602, .Ltmp589, .Ltmp593, .Ltmp591, .Ltmp587, .Ltmp573, .Ltmp575, .Ltmp588, .Ltmp585, .LFT596, .Ltmp569, .Ltmp570, .Ltmp567, .LFT594, .Ltmp568, .Ltmp613, .Ltmp572, .LFT595, .LFT608, .Ltmp600, .LFT609, .Ltmp598, .Ltmp596, .LFT607, .Ltmp599, .LFT599, .LFT604, .Ltmp608, .Ltmp574, .LFT606, .LFT610, .Ltmp602, .Ltmp601, .LFT611, .LFT612, .LFT613, .Ltmp603, .Ltmp604, .Ltmp606, .LFT614, .Ltmp607, .Ltmp605, .LFT615, .Ltmp597, .Ltmp595, .LFT616, .Ltmp566, .Ltmp571, .Ltmp612, .LFT619, .Ltmp614"
+      },
+      "compress_block": {
+        "blocks": 29,
+        "input_size": "0x3b0",
+        "candidate_order": ".LBB032, .LFT620, .LFT622, .LFT623, .Ltmp622, .Ltmp630, .Ltmp628, .Ltmp616, .Ltmp618, .Ltmp621, .Ltmp629, .LFT621, .Ltmp619, .Ltmp620, .Ltmp623, .Ltmp626, .Ltmp627, .LFT627, .LFT628, .LFT624, .Ltmp624, .Ltmp625, .LFT626, .LFT625, .Ltmp617, .LFT629, .Ltmp632, .Ltmp631, .Ltmp615"
+      },
+      "pqdownheap": {
+        "blocks": 15,
+        "input_size": "0x108",
+        "candidate_order": ".LBB033, .Ltmp633, .Ltmp634, .LFT630, .Ltmp637, .Ltmp641, .Ltmp638, .LFT631, .Ltmp640, .Ltmp635, .LFT632, .Ltmp639, .LFT633, .Ltmp642, .Ltmp636"
+      },
+      "send_tree": {
+        "blocks": 43,
+        "input_size": "0x49c",
+        "candidate_order": ".LBB034, .LFT634, .LFT640, .Ltmp653, .LFT641, .Ltmp658, .Ltmp659, .Ltmp666, .LFT644, .Ltmp648, .LFT638, .LFT639, .Ltmp655, .Ltmp656, .Ltmp654, .Ltmp662, .Ltmp663, .Ltmp664, .Ltmp665, .Ltmp646, .LFT636, .Ltmp649, .LFT637, .Ltmp652, .Ltmp650, .LFT648, .Ltmp669, .Ltmp644, .LFT635, .Ltmp647, .Ltmp668, .Ltmp651, .Ltmp645, .Ltmp643, .LFT645, .LFT646, .LFT642, .Ltmp657, .LFT643, .Ltmp661, .LFT647, .Ltmp660, .Ltmp667"
+      },
+      "zcalloc": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB035"
+      },
+      "zcfree": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB036"
+      },
+      "adler32_z": {
+        "blocks": 20,
+        "input_size": "0x330",
+        "candidate_order": ".LBB037, .Ltmp670, .LFT650, .Ltmp672, .LFT652, .Ltmp671, .Ltmp677, .Ltmp676, .LFT653, .LFT654, .LFT655, .Ltmp675, .LFT656, .Ltmp680, .Ltmp678, .LFT649, .LFT651, .Ltmp674, .Ltmp673, .Ltmp679"
+      },
+      "adler32": {
+        "blocks": 1,
+        "input_size": "0x8",
+        "candidate_order": ".LBB038"
+      },
+      "inflate_fast": {
+        "blocks": 137,
+        "input_size": "0xb38",
+        "candidate_order": ".LBB039, .LFT661, .Ltmp689, .LFT657, .Ltmp681, .Ltmp682, .Ltmp720, .LFT660, .Ltmp687, .Ltmp685, .Ltmp683, .Ltmp688, .LFT663, .Ltmp690, .Ltmp691, .Ltmp694, .Ltmp696, .Ltmp697, .Ltmp712, .Ltmp726, .LFT694, .Ltmp719, .Ltmp728, .Ltmp727, .LFT695, .LFT675, .Ltmp713, .Ltmp693, .LFT664, .LFT658, .LFT659, .Ltmp684, .Ltmp753, .Ltmp754, .Ltmp686, .LFT665, .Ltmp695, .LFT662, .LFT666, .LFT667, .LFT668, .Ltmp698, .LFT669, .LFT670, .LFT671, .LFT672, .Ltmp703, .Ltmp734, .Ltmp705, .LFT673, .Ltmp735, .LFT674, .Ltmp707, .Ltmp709, .Ltmp749, .Ltmp711, .Ltmp751, .Ltmp747, .LFT676, .LFT677, .LFT678, .LFT679, .LFT680, .LFT681, .LFT682, .LFT683, .LFT684, .LFT685, .LFT686, .LFT687, .Ltmp717, .LFT688, .LFT689, .Ltmp700, .LFT690, .LFT691, .Ltmp723, .Ltmp701, .LFT692, .LFT693, .Ltmp725, .Ltmp716, .Ltmp702, .Ltmp710, .LFT701, .LFT702, .LFT703, .LFT704, .LFT705, .LFT706, .LFT707, .LFT708, .LFT709, .LFT710, .LFT711, .LFT712, .LFT713, .Ltmp742, .LFT714, .Ltmp744, .Ltmp746, .LFT717, .Ltmp718, .Ltmp722, .LFT696, .Ltmp724, .LFT697, .Ltmp729, .Ltmp731, .LFT698, .Ltmp732, .Ltmp704, .Ltmp733, .LFT699, .LFT700, .Ltmp706, .Ltmp721, .Ltmp730, .Ltmp745, .LFT715, .Ltmp715, .Ltmp708, .Ltmp748, .LFT716, .Ltmp740, .Ltmp741, .Ltmp736, .Ltmp752, .Ltmp743, .Ltmp750, .Ltmp714, .Ltmp739, .Ltmp738, .Ltmp737, .LFT718, .Ltmp699, .Ltmp692"
+      },
+      "_fini": {
+        "blocks": 1,
+        "input_size": "0x14",
+        "candidate_order": ".LBB040"
+      }
+    }
+  },
+  "all_function_counters": {
+    "a": {
+      "accepted": 1,
+      "preserved-disagreement": 4,
+      "preserved-missing-counts": 18,
+      "skipped-no-swap": 15
+    },
+    "b": {
+      "accepted": 1,
+      "preserved-disagreement": 6,
+      "preserved-missing-counts": 16,
+      "skipped-no-swap": 15
+    }
+  },
+  "interpretation": "gprof percentages refer only to an independent -pg build. They identify candidate hotspots, not time shares of measured binaries. Focus runs isolate named functions; whole-program runs determine timed layouts. Counters give the first rejection reason per function, not every candidate branch. Whole-program normalized instruction comparisons remove encoded instruction bytes and absolute addresses next to symbolic targets, while retaining mnemonics and relative symbolic offsets. Missing candidate entries mean print-reordered did not report a layout modification, not proof of an absent function."
+}

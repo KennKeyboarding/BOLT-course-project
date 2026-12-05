@@ -1,0 +1,22 @@
+{
+  "tag": "bolt-layout-course-project:2026",
+  "platform": "linux/arm64",
+  "upstream_commit": "9f73ca30c16e43c7b93552bb2c31ca7ef5f3ec58",
+  "image_id": "sha256:bbb5bfe9038f1cd158613425b0dcd23a877996e916d30e616788a2d17406acfd",
+  "archive": "bolt-layout-course-project-linux-arm64.tar.gz",
+  "archive_bytes": 87864073,
+  "archive_sha256": "26bc47b2b4ba6aa11d9d8c3c80794971aadb287590d7cf86d32667f37372eed9",
+  "patch_sha256": "e9611b1098d146980b3fa6515dbe7e35a13e8aecd4046f8e319b4771916cca60",
+  "validated": [
+    "git apply --check in clean pinned source",
+    "build upstream and modified BOLT",
+    "4 related lit tests passed",
+    "docker save | gzip -n -6",
+    "gzip -t",
+    "sha256sum -c",
+    "docker image rm project tag",
+    "docker load",
+    "fresh network-none container verify",
+    "fresh network-none container bench"
+  ]
+}

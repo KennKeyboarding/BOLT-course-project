@@ -1,0 +1,51 @@
+{
+  "test": "reorder-blocks-profile-agreement",
+  "source_sha256": "6f3765405ccd1e3fd1255fb3db0c18f40c701db6f62d7b815b039d6834c54f24",
+  "run_directives_passed": 31,
+  "native_executions": [
+    {
+      "variant": "exe",
+      "exit_status": 11
+    },
+    {
+      "variant": "off",
+      "exit_status": 11
+    },
+    {
+      "variant": "conflict",
+      "exit_status": 11
+    },
+    {
+      "variant": "agreed",
+      "exit_status": 11
+    },
+    {
+      "variant": "single",
+      "exit_status": 11
+    },
+    {
+      "variant": "tied",
+      "exit_status": 11
+    },
+    {
+      "variant": "incomplete",
+      "exit_status": 11
+    },
+    {
+      "variant": "absent-edge",
+      "exit_status": 11
+    },
+    {
+      "variant": "zero-edge",
+      "exit_status": 11
+    },
+    {
+      "variant": "both-zero-edges",
+      "exit_status": 11
+    },
+    {
+      "variant": "unchanged",
+      "exit_status": 11
+    }
+  ]
+}

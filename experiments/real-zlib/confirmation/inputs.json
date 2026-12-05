@@ -1,0 +1,38 @@
+{
+  "train-a": {
+    "size": 1017400,
+    "sha256": "54c541e260353256b114eefeee0a94d7934fef8b662ee24f27c99789b201cf10",
+    "compressed": 55057,
+    "hash": 14547271498474490527
+  },
+  "train-b": {
+    "size": 917504,
+    "sha256": "52852fce2cab2bf991fc7e81743edc8e6af660ffb7b7ed1fd174ed036a4e0d33",
+    "compressed": 340322,
+    "hash": 7169884893834923068
+  },
+  "access-log": {
+    "size": 786072,
+    "sha256": "54a144af070b9a0990e23eeb45f65b1bba9abe157126ac45ca6874c9a0af731f",
+    "compressed": 67747,
+    "hash": 5038710791538522770
+  },
+  "source-code": {
+    "size": 1089703,
+    "sha256": "70e62433cf7da23c53523d5a33e1da66f903275f2e0f7fddb5f063b5dfb4a180",
+    "compressed": 350631,
+    "hash": 8719325250614465633
+  },
+  "telemetry": {
+    "size": 786432,
+    "sha256": "b37c1c7357a252cbf0883089e19c60073a24fae70cf94d8531e6c9a78f8ec58e",
+    "compressed": 631619,
+    "hash": 16296258757401056727
+  },
+  "mixed-backup": {
+    "size": 1048576,
+    "sha256": "8b61188bcb76233099a16611d81d0f1332fea7b7f756e95959d042c3fdecf32b",
+    "compressed": 629290,
+    "hash": 9251771626689341096
+  }
+}

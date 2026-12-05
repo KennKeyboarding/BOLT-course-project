@@ -1,0 +1,23 @@
+{
+  "test": "reorder-blocks-profile-agreement-multiple",
+  "source_sha256": "e36602af40c038d5c3147a38cd91776e4bfb69d1937d056dafb4766d33ee8803",
+  "run_directives_passed": 14,
+  "native_executions": [
+    {
+      "variant": "exe",
+      "exit_status": 0
+    },
+    {
+      "variant": "off",
+      "exit_status": 0
+    },
+    {
+      "variant": "on",
+      "exit_status": 0
+    },
+    {
+      "variant": "agreed",
+      "exit_status": 0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+llvm-lit: /llvm-project/bolt/test/lit.cfg.py:63: warning: Setting a timeout per test not supported. Requires the Python psutil module but it could not be found. Try installing it via pip or via your operating system's package manager. Some tests will be skipped.
+llvm-lit: /llvm-project/llvm/utils/lit/lit/llvm/config.py:578: note: using clang: /usr/bin/clang
+llvm-lit: /llvm-project/llvm/utils/lit/lit/llvm/config.py:578: note: using ld.lld: /usr/bin/ld.lld
+-- Testing: 4 of 771 tests, 4 workers --
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90.. 
+
+1 warning(s) in tests
+
+Testing Time: 0.28s
+
+Total Discovered Tests: 754
+  Excluded: 750 (99.47%)
+  Passed  :   4 (0.53%)

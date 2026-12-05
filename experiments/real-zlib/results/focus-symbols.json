@@ -1,0 +1,30 @@
+{
+  "deflate_slow": [
+    "deflate_slow/1"
+  ],
+  "longest_match": [
+    "longest_match/1"
+  ],
+  "inflate": [],
+  "inflate_fast": [
+    "inflate_fast"
+  ],
+  "_tr_flush_block": [
+    "_tr_flush_block"
+  ],
+  "compress2": [
+    "compress2"
+  ],
+  "uncompress2": [
+    "uncompress2"
+  ],
+  "adler32_z": [
+    "adler32_z"
+  ],
+  "compress_block": [
+    "compress_block/1"
+  ],
+  "build_tree": [
+    "build_tree/1"
+  ]
+}
